@@ -130,6 +130,7 @@
             font-weight: 700;
             background: linear-gradient(135deg, #FFF0B3 0%, var(--gold-bright) 50%, var(--gold-main) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             line-height: 1.05;
         }
@@ -511,32 +512,64 @@
             margin-top: auto;
         }
 
-        .btn-customize {
-            flex: 1;
-            padding: 10px 12px;
-            border-radius: 12px;
+        .btn-customize-add {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 13px;
             border: 2px solid var(--gold-main);
-            background: var(--amber-soft);
-            color: var(--black-luxe);
+            background: linear-gradient(135deg, var(--black-luxe) 0%, #27272A 100%);
+            color: var(--gold-bright);
             font-weight: 800;
-            font-size: 0.83rem;
+            font-size: 0.88rem;
             cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease;
         }
+        .btn-customize-add:hover { transform: translateY(-1px); }
 
         .btn-quick-add {
-            padding: 10px 14px;
-            border-radius: 12px;
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 13px;
             border: none;
             background: linear-gradient(135deg, var(--rose-pop), var(--rose-hover));
             color: white;
             font-weight: 800;
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             cursor: pointer;
+            transition: transform 0.15s ease;
         }
+        .btn-quick-add:hover { transform: translateY(-1px); }
 
         .btn-quick-add:disabled {
             background: #71717A;
             cursor: not-allowed;
+            transform: none;
+        }
+
+        .tip-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .tip-pill {
+            padding: 9px 6px;
+            border-radius: 12px;
+            border: 2px solid var(--border-pop);
+            background: #FFFBF5;
+            color: var(--text-dark);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tip-pill.selected {
+            background: var(--black-luxe);
+            color: var(--gold-bright);
+            border-color: var(--gold-main);
         }
 
         .modal-overlay {
@@ -1170,12 +1203,12 @@
 
             <div class="modal-qty-bar">
                 <div class="qty-stepper">
-                    <button onclick="changeModalQty(-1)">-</button>
+                    <button type="button" onclick="changeModalQty(-1)">-</button>
                     <strong id="modalQty">1</strong>
-                    <button onclick="changeModalQty(1)">+</button>
+                    <button type="button" onclick="changeModalQty(1)">+</button>
                 </div>
-                <button class="btn-confirm-add" onclick="confirmAddToCart()">
-                    Agregar 🛒 &bull; <span id="modalSubtotal">$0</span>
+                <button type="button" class="btn-confirm-add" onclick="confirmAddToCart()">
+                    Agregar al pedido 🛒 &bull; <span id="modalSubtotal">$0</span>
                 </button>
             </div>
         </div>
@@ -1214,8 +1247,13 @@
             </div>
 
             <div class="custom-section" id="tipGroup" style="display: none;">
-                <label class="custom-label">🤝 Propina para el repartidor ($ MXN)</label>
-                <input type="number" class="note-input" id="driverTip" min="0" step="5" value="0" oninput="renderCartTotals()">
+                <label class="custom-label">🤝 Propina para el repartidor <span class="custom-hint">(opcional)</span></label>
+                <div class="tip-pills-grid" id="tipPercentOptions">
+                    <button type="button" class="tip-pill selected" data-percent="0" onclick="selectTipPercent(0)">Sin propina</button>
+                    <button type="button" class="tip-pill" data-percent="5" onclick="selectTipPercent(5)">5%</button>
+                    <button type="button" class="tip-pill" data-percent="10" onclick="selectTipPercent(10)">10%</button>
+                    <button type="button" class="tip-pill" data-percent="15" onclick="selectTipPercent(15)">15%</button>
+                </div>
             </div>
 
             <div class="custom-section">
@@ -1230,7 +1268,7 @@
 
             <div class="checkout-summary-box" id="checkoutBreakdown"></div>
 
-            <button class="btn-whatsapp" onclick="processAndSendOrder()">
+            <button type="button" class="btn-whatsapp" id="btnSendWhatsApp" onclick="processAndSendOrder()">
                 📲 Confirmar y enviar pedido por WhatsApp
             </button>
         </div>
@@ -1247,22 +1285,22 @@
             </div>
 
             <nav class="adm-nav">
-                <button class="adm-nav-btn active" onclick="switchAdminTab('dashboard', this)">📊 Dashboard</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('pedidos', this)">
+                <button type="button" class="adm-nav-btn active" onclick="switchAdminTab('dashboard', this)">📊 Dashboard</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('pedidos', this)">
                     <span>🛎️ Pedidos</span>
                     <span class="adm-badge-count" id="badgePendingCount">0</span>
                 </button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('historial', this)">📚 Historial y Ventas</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('productos', this)">🍔 Productos y Categorías</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('promociones', this)">🏷️ Promociones</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('servicios', this)">🛵 Servicios y Pagos</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('restaurante', this)">🏪 Restaurante y Horarios</button>
-                <button class="adm-nav-btn" onclick="switchAdminTab('apariencia', this)">🎨 Personalización Sitio</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('historial', this)">📚 Historial y Ventas</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('productos', this)">🍔 Productos y Categorías</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('promociones', this)">🏷️ Promociones</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('servicios', this)">🛵 Servicios y Pagos</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('restaurante', this)">🏪 Restaurante y Horarios</button>
+                <button type="button" class="adm-nav-btn" onclick="switchAdminTab('apariencia', this)">🎨 Personalización Sitio</button>
             </nav>
 
             <div class="adm-sidebar-footer">
-                <button class="adm-btn" style="justify-content:center;" onclick="hideAdminPanel()">👁️ Ver Menú Público</button>
-                <button class="adm-btn danger" style="justify-content:center;" onclick="logoutAdmin()">🚪 Salir del Panel</button>
+                <button type="button" class="adm-btn" style="justify-content:center;" onclick="hideAdminPanel()">👁️ Ver Menú Público</button>
+                <button type="button" class="adm-btn danger" style="justify-content:center;" onclick="logoutAdmin()">🚪 Salir del Panel</button>
             </div>
         </aside>
 
@@ -1271,7 +1309,7 @@
                 <h2 id="admPageTitle" style="font-family:'Fredoka',sans-serif; font-size:1.35rem; color:#0F172A;">Dashboard Principal</h2>
                 <div style="display:flex; align-items:center; gap:10px;">
                     <span id="topStoreStatusPill" class="status-pill st-Completado">ABIERTO</span>
-                    <button class="adm-btn dark" onclick="hideAdminPanel()">Volver al Sitio</button>
+                    <button type="button" class="adm-btn dark" onclick="hideAdminPanel()">Volver al Sitio</button>
                 </div>
             </div>
 
@@ -1296,7 +1334,7 @@
                         <div class="kpi-card">
                             <small>Ticket Promedio</small>
                             <div class="kpi-val" id="kpiTicket">$0</div>
-                            <div class="kpi-sub" id="kpiOrdersSummary">0 pedidos totales</div>
+                            <div class="kpi-sub" id="kpiOrdersSummary">0 pedidos válidos</div>
                         </div>
                     </div>
 
@@ -1349,7 +1387,7 @@
                     <div class="adm-panel-card">
                         <div class="adm-panel-header">
                             <h3>📚 Historial Permanente de Ventas</h3>
-                            <button class="adm-btn success" onclick="exportSalesCSV()">📥 Exportar Reporte CSV</button>
+                            <button type="button" class="adm-btn success" onclick="exportSalesCSV()">📥 Exportar Reporte CSV</button>
                         </div>
                         <div class="form-grid-2" style="margin-bottom:16px;">
                             <select id="histPeriod" class="note-input" onchange="renderSalesHistory()">
@@ -1395,8 +1433,8 @@
                         <div class="adm-panel-header">
                             <h3>🍔 Catálogo de Productos</h3>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button class="adm-btn dark" onclick="openCategoryManager()">📂 Categorías</button>
-                                <button class="adm-btn primary" onclick="openProductEditor(null)">+ Nuevo Producto</button>
+                                <button type="button" class="adm-btn dark" onclick="openCategoryManager()">📂 Categorías</button>
+                                <button type="button" class="adm-btn primary" onclick="openProductEditor(null)">+ Nuevo Producto</button>
                             </div>
                         </div>
                         <div class="form-grid-2" style="margin-bottom:16px;">
@@ -1425,7 +1463,7 @@
                     <div class="adm-panel-card">
                         <div class="adm-panel-header">
                             <h3>🏷️ Promociones y Descuentos</h3>
-                            <button class="adm-btn primary" onclick="openPromoModal(null)">+ Nueva Promoción</button>
+                            <button type="button" class="adm-btn primary" onclick="openPromoModal(null)">+ Nueva Promoción</button>
                         </div>
                         <div id="adminPromosList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px;"></div>
                     </div>
@@ -1447,8 +1485,13 @@
                                 <input type="number" id="srvDeliveryCost" class="note-input" min="0">
                             </div>
                             <div>
-                                <label class="custom-label">Propina Sugerida Repartidor ($ MXN)</label>
-                                <input type="number" id="srvSuggestedTip" class="note-input" min="0">
+                                <label class="custom-label">Propina Sugerida (%)</label>
+                                <select id="srvSuggestedTip" class="note-input">
+                                    <option value="0">Sin propina por defecto (0%)</option>
+                                    <option value="5">5%</option>
+                                    <option value="10">10%</option>
+                                    <option value="15">15%</option>
+                                </select>
                             </div>
                         </div>
 
@@ -1479,7 +1522,7 @@
                         <div class="switch-row"><strong>🏦 Transferencia Bancaria</strong><input type="checkbox" id="payTransfer" style="width:20px; height:20px;"></div>
                         <div class="switch-row"><strong>💳 Tarjeta (Terminal)</strong><input type="checkbox" id="payCard" style="width:20px; height:20px;"></div>
 
-                        <button class="adm-btn primary" style="margin-top:12px;" onclick="saveServicesAndPayments()">💾 Guardar Servicios y Pagos</button>
+                        <button type="button" class="adm-btn primary" style="margin-top:12px;" onclick="saveServicesAndPayments()">💾 Guardar Servicios y Pagos</button>
                     </div>
                 </section>
 
@@ -1491,7 +1534,7 @@
                                 <strong id="cfgOpenLabel" style="font-size:1rem;">🟢 RESTAURANTE ABIERTO</strong>
                                 <div style="font-size:0.8rem; color:#64748B;">Si lo apagas, se mostrará el aviso de CERRADO en el menú público</div>
                             </div>
-                            <input type="checkbox" id="cfgIsOpen" style="width:24px; height:24px;">
+                            <input type="checkbox" id="cfgIsOpen" style="width:24px; height:24px;" onchange="updateOpenSwitchLabel()">
                         </div>
                         <div class="switch-row">
                             <div>
@@ -1544,7 +1587,7 @@
                             <textarea id="cfgDesc" class="note-input" rows="2"></textarea>
                         </div>
 
-                        <button class="adm-btn primary" style="margin-top:16px;" onclick="saveRestaurantConfig()">💾 Guardar Configuración</button>
+                        <button type="button" class="adm-btn primary" style="margin-top:16px;" onclick="saveRestaurantConfig()">💾 Guardar Configuración</button>
                     </div>
                 </section>
 
@@ -1577,7 +1620,7 @@
                             <strong>Mostrar dibujitos decorativos de fondo</strong>
                             <input type="checkbox" id="uiShowDoodles" style="width:20px; height:20px;">
                         </div>
-                        <button class="adm-btn primary" style="margin-top:14px;" onclick="saveAppearanceConfig()">💾 Aplicar Diseño al Menú Público</button>
+                        <button type="button" class="adm-btn primary" style="margin-top:14px;" onclick="saveAppearanceConfig()">💾 Aplicar Diseño al Menú Público</button>
                     </div>
                 </section>
             </div>
@@ -1588,7 +1631,7 @@
         <div class="modal-sheet">
             <div class="modal-header">
                 <h3 id="prodEditorTitle">Editar Producto</h3>
-                <button class="btn-close" onclick="closeModal('prodEditorModal')">✕</button>
+                <button type="button" class="btn-close" onclick="closeModal('prodEditorModal')">✕</button>
             </div>
             <input type="hidden" id="editProdId">
             <div class="custom-section">
@@ -1602,7 +1645,7 @@
                 </div>
                 <div class="custom-section">
                     <label class="custom-label">Precio Base ($ MXN) *</label>
-                    <input type="number" id="editProdPrice" class="note-input" min="0">
+                    <input type="number" id="editProdPrice" class="note-input" min="0" step="any">
                 </div>
             </div>
             <div class="custom-section">
@@ -1621,11 +1664,12 @@
                 <label class="custom-label">Variantes opcionales <span class="custom-hint">(Formato: Caliente:65, Frío:75)</span></label>
                 <input type="text" id="editProdVariants" class="note-input" placeholder="Ej. Individual:119, Grande:229">
             </div>
+            <div class="switch-row"><strong>✨ Permitir personalizar ingredientes/variantes</strong><input type="checkbox" id="editProdCustomizable" checked></div>
             <div class="switch-row"><strong>⭐ Producto Destacado</strong><input type="checkbox" id="editProdFeatured"></div>
             <div class="switch-row"><strong>🚫 Marcar como AGOTADO</strong><input type="checkbox" id="editProdSoldOut"></div>
             <div class="switch-row"><strong>👁️ Producto Activo (visible)</strong><input type="checkbox" id="editProdActive" checked></div>
 
-            <button class="btn-confirm-add" style="width:100%; margin-top:10px;" onclick="saveProductFromModal()">
+            <button type="button" class="btn-confirm-add" style="width:100%; margin-top:10px;" onclick="saveProductFromModal()">
                 💾 Guardar Producto
             </button>
         </div>
@@ -1635,11 +1679,11 @@
         <div class="modal-sheet">
             <div class="modal-header">
                 <h3>📂 Categorías del Menú</h3>
-                <button class="btn-close" onclick="closeModal('catManagerModal')">✕</button>
+                <button type="button" class="btn-close" onclick="closeModal('catManagerModal')">✕</button>
             </div>
             <div style="display:flex; gap:8px; margin-bottom:14px;">
                 <input type="text" id="newCatName" class="note-input" placeholder="Nueva categoría...">
-                <button class="adm-btn primary" onclick="addNewCategory()">+ Crear</button>
+                <button type="button" class="adm-btn primary" onclick="addNewCategory()">+ Crear</button>
             </div>
             <div id="catManagerList"></div>
         </div>
@@ -1649,7 +1693,7 @@
         <div class="modal-sheet">
             <div class="modal-header">
                 <h3 id="promoModalTitle">Nueva Promoción</h3>
-                <button class="btn-close" onclick="closeModal('promoModal')">✕</button>
+                <button type="button" class="btn-close" onclick="closeModal('promoModal')">✕</button>
             </div>
             <input type="hidden" id="editPromoId">
             <div class="custom-section">
@@ -1675,7 +1719,7 @@
                 </div>
             </div>
             <div class="switch-row"><strong>Promoción Activa</strong><input type="checkbox" id="promoActive" checked></div>
-            <button class="btn-confirm-add" style="width:100%; margin-top:10px;" onclick="savePromoFromModal()">💾 Guardar Promoción</button>
+            <button type="button" class="btn-confirm-add" style="width:100%; margin-top:10px;" onclick="savePromoFromModal()">💾 Guardar Promoción</button>
         </div>
     </div>
 
@@ -1686,10 +1730,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
     getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc,
-    addDoc, onSnapshot, query, orderBy
+    onSnapshot, query, orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAH7r-pH3gUVKGBfWJrronM6vZGNOhMITg",
   authDomain: "rio-rosa-75f5b.firebaseapp.com",
@@ -1710,6 +1753,40 @@ try {
     }
 } catch (e) {
     console.error("Error inicializando Firebase:", e);
+}
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function escapeJsArg(value) {
+    return String(value ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
+}
+
+function safeReadStorage(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+    } catch (_) {
+        return fallback;
+    }
+}
+
+function safeWriteStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {
+        // Ignorar errores de cuota de almacenamiento
+    }
 }
 
 const GALERIA_IMAGENES = {
@@ -1798,6 +1875,20 @@ const GALERIA_IMAGENES = {
 
 const SECRET_ADMIN_COMMAND = "/adminriorosa1928";
 
+const ORDERED_CATEGORIES = [
+    "Entradas y Ensaladas",
+    "Alitas y Boneless",
+    "Pizzas",
+    "Hamburguesas",
+    "Hotdogs",
+    "Pastas",
+    "Sushi",
+    "Cortes",
+    "Bebidas",
+    "Cafés",
+    "Postres"
+];
+
 const DEFAULT_SITE_CONFIG = {
     restaurante: "Rio Rosa",
     eslogan: "Más que un café ☕✨",
@@ -1811,22 +1902,11 @@ const DEFAULT_SITE_CONFIG = {
     descripcion: "Cafetería y cocina de especialidad.",
     abierto: true,
     bloquearSiCerrado: true,
-    categoriasLista: [
-        "Cafés y Postres",
-        "Hamburguesas",
-        "Alitas y Boneless",
-        "Pizzas",
-        "Cortes",
-        "Hotdogs",
-        "Sushi y Pastas",
-        "Entradas y Ensaladas",
-        "Especiales y Frappés",
-        "Bebidas"
-    ],
+    categoriasLista: [...ORDERED_CATEGORIES],
     servicios: {
         domicilioActivo: true,
         costoEnvio: 0,
-        propinaSugerida: 15,
+        propinaSugerida: 0,
         comerEnLocalActivo: true,
         pedirMesa: true,
         recogerActivo: true
@@ -1847,112 +1927,178 @@ const DEFAULT_SITE_CONFIG = {
 };
 
 const INITIAL_PRODUCTS = [
-    { id: "caf-1", orden: 1, categoria: "Cafés y Postres", nombre: "Cappuccino", destacado: true, agotado: false, activo: true, descripcion: "Clásico cappuccino cremoso preparado con espresso y leche vaporizada.", precio: 65, variantes: [{ nombre: "Caliente", precio: 65 }, { nombre: "Frío", precio: 75 }], ingredientes: ["Canela en polvo", "Espuma de leche", "Azúcar / Endulzante"], imgKey: "cappuccino" },
-    { id: "caf-2", orden: 2, categoria: "Cafés y Postres", nombre: "Expresso", destacado: false, agotado: false, activo: true, descripcion: "Shot concentrado de café espresso caliente.", precio: 40, ingredientes: [], imgKey: "expresso" },
-    { id: "caf-3", orden: 3, categoria: "Cafés y Postres", nombre: "Café Americano", destacado: false, agotado: false, activo: true, descripcion: "Café americano caliente recién filtrado.", precio: 49, ingredientes: [], imgKey: "cafe_americano" },
-    { id: "caf-4", orden: 4, categoria: "Cafés y Postres", nombre: "Cappuccino Caramel", destacado: false, agotado: false, activo: true, descripcion: "Cappuccino cremoso con jarabe dulce de caramelo.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de caramelo", "Canela en polvo", "Espuma de leche"], imgKey: "cappuccino_caramel" },
-    { id: "caf-5", orden: 5, categoria: "Cafés y Postres", nombre: "Cappuccino Vainilla", destacado: false, agotado: false, activo: true, descripcion: "Cappuccino aromatizado con esencia de vainilla.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de vainilla", "Canela en polvo", "Espuma de leche"], imgKey: "cappuccino_vainilla" },
-    { id: "caf-6", orden: 6, categoria: "Cafés y Postres", nombre: "Latte", destacado: false, agotado: false, activo: true, descripcion: "Espresso suave con abundante leche vaporizada.", precio: 60, variantes: [{ nombre: "Caliente", precio: 60 }, { nombre: "Frío", precio: 75 }], ingredientes: ["Leche entera", "Espuma ligera"], imgKey: "latte" },
-    { id: "caf-7", orden: 7, categoria: "Cafés y Postres", nombre: "Latte Caramel", destacado: false, agotado: false, activo: true, descripcion: "Latte con un toque dulce de caramelo.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de caramelo", "Leche"], imgKey: "latte_caramel" },
-    { id: "caf-8", orden: 8, categoria: "Cafés y Postres", nombre: "Latte Vainilla", destacado: false, agotado: false, activo: true, descripcion: "Latte aromático con vainilla.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de vainilla", "Leche"], imgKey: "latte_vainilla" },
-    { id: "caf-9", orden: 9, categoria: "Cafés y Postres", nombre: "Moka", destacado: false, agotado: false, activo: true, descripcion: "Mezcla equilibrada de espresso, cacao y leche.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Chocolate / Cacao", "Crema / Espuma"], imgKey: "moka" },
-    { id: "caf-10", orden: 10, categoria: "Cafés y Postres", nombre: "Chocolate", destacado: false, agotado: false, activo: true, descripcion: "Bebida cremosa de chocolate tradicional.", precio: 50, variantes: [{ nombre: "Caliente", precio: 50 }, { nombre: "Frío", precio: 59 }], ingredientes: ["Canela", "Espuma de leche"], imgKey: "chocolate" },
-    { id: "pos-1", orden: 11, categoria: "Cafés y Postres", nombre: "Cheesecake de Zarzamora", destacado: false, agotado: false, activo: true, descripcion: "Rebanada cremosa con mermelada artesanal de zarzamora.", precio: 59, ingredientes: ["Cobertura de zarzamora", "Crema batida"], imgKey: "cheesecake" },
-    { id: "pos-2", orden: 12, categoria: "Cafés y Postres", nombre: "Pastel Imposible", destacado: false, agotado: false, activo: true, descripcion: "Clásico chocoflan casero bañado en cajeta/caramelo.", precio: 49, ingredientes: ["Caramelo líquido"], imgKey: "pastel_imposible" },
-    { id: "pos-3", orden: 13, categoria: "Cafés y Postres", nombre: "Pastel de Chocolate", destacado: false, agotado: false, activo: true, descripcion: "Rebanada de pastel húmedo de chocolate.", precio: 69, ingredientes: ["Betún de chocolate"], imgKey: "pastel_chocolate" },
-    { id: "pos-4", orden: 14, categoria: "Cafés y Postres", nombre: "Copa de Helado", destacado: false, agotado: false, activo: true, descripcion: "Elige el sabor de tu copa de helado.", precio: 59, variantes: [{ nombre: "Vainilla", precio: 59 }, { nombre: "Chocolate", precio: 59 }, { nombre: "Fresa", precio: 59 }, { nombre: "Napolitano", precio: 59 }], ingredientes: ["Jarabe de chocolate", "Crema batida"], imgKey: "copa_helado" },
+    // 1. Entradas y Ensaladas
+    { id: "ent-1", orden: 1, categoria: "Entradas y Ensaladas", nombre: "Platón de Amigos", destacado: true, agotado: false, activo: true, descripcion: "Ideal para compartir entre varios.", precio: 419, ingredientes: ["½ Orden alita botanera", "½ Orden boneless", "½ Orden dedos de queso", "6 Aros de cebolla", "4 Rebanadas pizza pepperoni", "Papas gajo", "Papas a la francesa", "Aderezos"], imgKey: "platon_amigos" },
+    { id: "ent-2", orden: 2, categoria: "Entradas y Ensaladas", nombre: "Nachos al Pastor", destacado: false, agotado: false, activo: true, descripcion: "Totopos crujientes preparados con carne al pastor.", precio: 159, ingredientes: ["Frijoles negros", "Carne al pastor", "Piña", "Queso mozzarella", "Cebolla", "Tomate", "Chiles jalapeños picados"], imgKey: "nachos_pastor" },
+    { id: "ent-3", orden: 3, categoria: "Entradas y Ensaladas", nombre: "Queso Fundido (150 gr)", destacado: false, agotado: false, activo: true, descripcion: "Queso derretido con tortillas.", precio: 100, variantes: [{ nombre: "Natural", precio: 100 }, { nombre: "Con Champiñones", precio: 119 }, { nombre: "Con Chorizo", precio: 129 }, { nombre: "Con Pastor", precio: 149 }, { nombre: "Con Arrachera", precio: 159 }], ingredientes: ["Tortillas"], imgKey: "queso_fundido" },
+    { id: "ent-4", orden: 4, categoria: "Entradas y Ensaladas", nombre: "Vampiros (3 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Tortillas horneadas crujientes con queso y carne a elegir.", precio: 129, variantes: [{ nombre: "Carne: Pastor", precio: 129 }, { nombre: "Carne: Arrachera", precio: 129 }], ingredientes: ["Queso mozzarella fundido", "Cebolla caramelizada", "Salsa bandera", "Guacamole"], imgKey: "vampiros" },
+    { id: "ent-5", orden: 5, categoria: "Entradas y Ensaladas", nombre: "Ensalada Chary", destacado: false, agotado: false, activo: true, descripcion: "Ensalada italiana fresca con pollo.", precio: 179, variantes: [{ nombre: "Con Pechuga a la Plancha", precio: 179 }, { nombre: "Con Pechuga Empanizada", precio: 214 }], ingredientes: ["Lechuga italiana", "Tomate", "Zanahoria rayada", "Jamón", "Crutones", "Queso parmesano"], imgKey: "ensalada_chary" },
+    { id: "ent-6", orden: 6, categoria: "Entradas y Ensaladas", nombre: "Papas a la Francesa", destacado: false, agotado: false, activo: true, descripcion: "Orden de papas a la francesa.", precio: 60, ingredientes: ["Catsup / Aderezo"], imgKey: "papas_francesa" },
+    { id: "ent-7", orden: 7, categoria: "Entradas y Ensaladas", nombre: "Papas Gajo", destacado: false, agotado: false, activo: true, descripcion: "Orden de papas gajo sazonadas.", precio: 69, ingredientes: ["Catsup / Aderezo"], imgKey: "papas_gajo" },
+    { id: "ent-8", orden: 8, categoria: "Entradas y Ensaladas", nombre: "Pan con Ajo (4 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Pan tostado con mantequilla de ajo y especias.", precio: 59, ingredientes: [], imgKey: "pan_ajo" },
+    { id: "ent-9", orden: 9, categoria: "Entradas y Ensaladas", nombre: "Aros de Cebolla (8 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Aros de cebolla empanizados crujientes.", precio: 79, ingredientes: ["Aderezo"], imgKey: "aros_cebolla" },
+    { id: "ent-10", orden: 10, categoria: "Entradas y Ensaladas", nombre: "Guacamole", destacado: false, agotado: false, activo: true, descripcion: "Guacamole fresco preparado al momento.", precio: 89, ingredientes: ["Cebolla", "Tomate", "Cilantro / Chile", "Totopos"], imgKey: "guacamole" },
+    { id: "ent-11", orden: 11, categoria: "Entradas y Ensaladas", nombre: "Dedos de Queso (6 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Dedos de queso empanizados.", precio: 89, ingredientes: ["Aderezo"], imgKey: "dedos_queso" },
 
-    { id: "ham-1", orden: 15, categoria: "Hamburguesas", nombre: "Rosa Burger", destacado: true, agotado: false, activo: true, descripcion: "Nuestra hamburguesa especial de la casa acompañada con papas a la francesa.", precio: 149, ingredientes: ["Doble carne de res", "Tocino", "Queso amarillo", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "rosa_burger" },
-    { id: "ham-2", orden: 16, categoria: "Hamburguesas", nombre: "Arrachera Suprema", destacado: true, agotado: false, activo: true, descripcion: "Corte de arrachera con guacamole y tocino, acompañada con papas a la francesa.", precio: 189, ingredientes: ["Carne de arrachera", "Queso amarillo", "Tocino", "Cebolla caramelizada", "Guacamole", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "arrachera_suprema" },
-    { id: "ham-3", orden: 17, categoria: "Hamburguesas", nombre: "Sirloin Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa jugosa de Sirloin acompañada con papas a la francesa.", precio: 159, ingredientes: ["Carne Sirloin", "Queso amarillo", "Tocino", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "sirloin_burger" },
-    { id: "ham-4", orden: 18, categoria: "Hamburguesas", nombre: "Pastor Burger", destacado: false, agotado: false, activo: true, descripcion: "Con nuestra carne al pastor y piña, acompañada con papas a la francesa.", precio: 169, ingredientes: ["Carne al pastor", "Piña", "Queso mozzarella", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "pastor_burger" },
-    { id: "ham-5", orden: 19, categoria: "Hamburguesas", nombre: "Cheese Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa con tocino bañada en queso cheddar y papas a la francesa.", precio: 149, ingredientes: ["Carne de res", "Tocino", "Queso amarillo", "Baño de queso cheddar", "Cebolla morada", "Lechuga", "Tomate", "Pepinillos", "Papas a la francesa"], imgKey: "cheese_burger" },
-    { id: "ham-6", orden: 20, categoria: "Hamburguesas", nombre: "Honolulu", destacado: false, agotado: false, activo: true, descripcion: "Jugosa hamburguesa tropical con jamón y piña caramelizada.", precio: 130, ingredientes: ["Carne de res", "Jamón", "Queso amarillo", "Piña caramelizada", "Lechuga", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "honolulu_burger" },
-    { id: "ham-7", orden: 21, categoria: "Hamburguesas", nombre: "Tociburger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa clásica con extra tocino crujiente.", precio: 120, ingredientes: ["Carne de res", "Tocino crujiente", "Queso amarillo", "Lechuga", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "tociburger" },
-    { id: "ham-8", orden: 22, categoria: "Hamburguesas", nombre: "Aros Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa coronada con aros de cebolla empanizados.", precio: 120, ingredientes: ["Carne de res", "Aros de cebolla empanizados", "Queso amarillo", "Lechuga", "Tomate", "Pepinillos", "Papas a la francesa"], imgKey: "aros_burger" },
-    { id: "ham-9", orden: 23, categoria: "Hamburguesas", nombre: "Rio Burger", destacado: false, agotado: false, activo: true, descripcion: "Nuestra hamburguesa clásica de res con papas a la francesa.", precio: 99, ingredientes: ["Carne de res", "Queso amarillo", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "rio_burger" },
-    { id: "ham-10", orden: 24, categoria: "Hamburguesas", nombre: "Chicken Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa de pollo empanizado crujiente con papas a la francesa.", precio: 129, ingredientes: ["Pollo empanizado", "Queso amarillo", "Lechuga", "Tomate", "Cebolla", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "chicken_burger" },
+    // 2. Alitas y Boneless
+    { id: "ali-1", orden: 12, categoria: "Alitas y Boneless", nombre: "Alita Botanera (10 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Puedes combinar hasta 2 salsas. Acompañadas con guarnición.", precio: 159, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "alita_botanera" },
+    { id: "ali-2", orden: 13, categoria: "Alitas y Boneless", nombre: "Alita Jumbo (1 kg)", destacado: false, agotado: false, activo: true, descripcion: "Orden grande de 1 kg. Puedes combinar hasta 2 salsas.", precio: 249, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "alita_jumbo" },
+    { id: "ali-3", orden: 14, categoria: "Alitas y Boneless", nombre: "Boneless (12 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Trozos de pechuga empanizados. Puedes combinar hasta 2 salsas.", precio: 169, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "boneless" },
 
-    { id: "ali-1", orden: 25, categoria: "Alitas y Boneless", nombre: "Alita Botanera (10 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Puedes combinar hasta 2 salsas. Acompañadas con guarnición.", precio: 159, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "alita_botanera" },
-    { id: "ali-2", orden: 26, categoria: "Alitas y Boneless", nombre: "Alita Jumbo (1 kg)", destacado: false, agotado: false, activo: true, descripcion: "Orden grande de 1 kg. Puedes combinar hasta 2 salsas.", precio: 249, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "alita_jumbo" },
-    { id: "ali-3", orden: 27, categoria: "Alitas y Boneless", nombre: "Boneless (12 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Trozos de pechuga empanizados. Puedes combinar hasta 2 salsas.", precio: 169, elegirSabores: { titulo: "Elige tus salsas (máximo 2)", max: 2, opciones: ["Mango Habanero", "BBQ Picante", "Búfalo", "Pelón Pelo Rico", "BBQ"] }, ingredientes: ["Papas a la francesa", "Aderezo Ranch", "Palitos de zanahoria", "Palitos de pepino"], imgKey: "boneless" },
+    // 3. Pizzas
+    { id: "piz-1", orden: 15, categoria: "Pizzas", nombre: "Pizza 4 x 4 (8 Rebanadas)", destacado: true, agotado: false, activo: true, descripcion: "Ármala a tu gusto: selecciona hasta 4 de nuestras especialidades.", precio: 299, elegirSabores: { titulo: "Elige hasta 4 especialidades", max: 4, opciones: ["Arrachera", "Pastor", "Mexicana", "Hawaiana", "Champiñón", "Pepperoni"] }, ingredientes: ["Queso mozzarella"], imgKey: "pizza_4x4" },
+    { id: "piz-2", orden: 16, categoria: "Pizzas", nombre: "Pizza de Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Especialidad de arrachera con vegetales frescos.", precio: 159, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 159 }, { nombre: "Grande (8 rebanadas)", precio: 279 }], ingredientes: ["Arrachera", "Cebolla morada", "Pimiento morrón", "Chile jalapeño", "Queso mozzarella"], imgKey: "pizza_arrachera" },
+    { id: "piz-3", orden: 17, categoria: "Pizzas", nombre: "Pizza de Pastor", destacado: false, agotado: false, activo: true, descripcion: "Especialidad al pastor con piña dulce.", precio: 129, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 129 }, { nombre: "Grande (8 rebanadas)", precio: 259 }], ingredientes: ["Carne al pastor", "Cebolla morada", "Piña", "Queso mozzarella"], imgKey: "pizza_pastor" },
+    { id: "piz-4", orden: 18, categoria: "Pizzas", nombre: "Pizza Mexicana", destacado: false, agotado: false, activo: true, descripcion: "Combinación tradicional mexicana.", precio: 129, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 129 }, { nombre: "Grande (8 rebanadas)", precio: 259 }], ingredientes: ["Chorizo", "Pimiento morrón", "Champiñones", "Chile jalapeño", "Queso mozzarella"], imgKey: "pizza_mexicana" },
+    { id: "piz-5", orden: 19, categoria: "Pizzas", nombre: "Pizza Hawaiana", destacado: false, agotado: false, activo: true, descripcion: "La favorita dulce y salada.", precio: 119, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 119 }, { nombre: "Grande (8 rebanadas)", precio: 229 }], ingredientes: ["Jamón", "Piña", "Queso mozzarella"], imgKey: "pizza_hawaiana" },
+    { id: "piz-6", orden: 20, categoria: "Pizzas", nombre: "Pizza de Champiñón", destacado: false, agotado: false, activo: true, descripcion: "Clásica de champiñones rebanados.", precio: 110, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 110 }, { nombre: "Grande (8 rebanadas)", precio: 160 }], ingredientes: ["Champiñones", "Queso mozzarella"], imgKey: "pizza_champinon" },
+    { id: "piz-7", orden: 21, categoria: "Pizzas", nombre: "Pizza de Pepperoni", destacado: false, agotado: false, activo: true, descripcion: "Clásica de pepperoni dorado.", precio: 110, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 110 }, { nombre: "Grande (8 rebanadas)", precio: 160 }], ingredientes: ["Pepperoni", "Queso mozzarella"], imgKey: "pizza_pepperoni" },
 
-    { id: "piz-1", orden: 28, categoria: "Pizzas", nombre: "Pizza 4 x 4 (8 Rebanadas)", destacado: true, agotado: false, activo: true, descripcion: "Ármala a tu gusto: selecciona hasta 4 de nuestras especialidades.", precio: 299, elegirSabores: { titulo: "Elige hasta 4 especialidades", max: 4, opciones: ["Arrachera", "Pastor", "Mexicana", "Hawaiana", "Champiñón", "Pepperoni"] }, ingredientes: ["Queso mozzarella"], imgKey: "pizza_4x4" },
-    { id: "piz-2", orden: 29, categoria: "Pizzas", nombre: "Pizza de Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Especialidad de arrachera con vegetales frescos.", precio: 159, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 159 }, { nombre: "Grande (8 rebanadas)", precio: 279 }], ingredientes: ["Arrachera", "Cebolla morada", "Pimiento morrón", "Chile jalapeño", "Queso mozzarella"], imgKey: "pizza_arrachera" },
-    { id: "piz-3", orden: 30, categoria: "Pizzas", nombre: "Pizza de Pastor", destacado: false, agotado: false, activo: true, descripcion: "Especialidad al pastor con piña dulce.", precio: 129, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 129 }, { nombre: "Grande (8 rebanadas)", precio: 259 }], ingredientes: ["Carne al pastor", "Cebolla morada", "Piña", "Queso mozzarella"], imgKey: "pizza_pastor" },
-    { id: "piz-4", orden: 31, categoria: "Pizzas", nombre: "Pizza Mexicana", destacado: false, agotado: false, activo: true, descripcion: "Combinación tradicional mexicana.", precio: 129, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 129 }, { nombre: "Grande (8 rebanadas)", precio: 259 }], ingredientes: ["Chorizo", "Pimiento morrón", "Champiñones", "Chile jalapeño", "Queso mozzarella"], imgKey: "pizza_mexicana" },
-    { id: "piz-5", orden: 32, categoria: "Pizzas", nombre: "Pizza Hawaiana", destacado: false, agotado: false, activo: true, descripcion: "La favorita dulce y salada.", precio: 119, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 119 }, { nombre: "Grande (8 rebanadas)", precio: 229 }], ingredientes: ["Jamón", "Piña", "Queso mozzarella"], imgKey: "pizza_hawaiana" },
-    { id: "piz-6", orden: 33, categoria: "Pizzas", nombre: "Pizza de Champiñón", destacado: false, agotado: false, activo: true, descripcion: "Clásica de champiñones rebanados.", precio: 110, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 110 }, { nombre: "Grande (8 rebanadas)", precio: 160 }], ingredientes: ["Champiñones", "Queso mozzarella"], imgKey: "pizza_champinon" },
-    { id: "piz-7", orden: 34, categoria: "Pizzas", nombre: "Pizza de Pepperoni", destacado: false, agotado: false, activo: true, descripcion: "Clásica de pepperoni dorado.", precio: 110, variantes: [{ nombre: "Individual (4 rebanadas)", precio: 110 }, { nombre: "Grande (8 rebanadas)", precio: 160 }], ingredientes: ["Pepperoni", "Queso mozzarella"], imgKey: "pizza_pepperoni" },
+    // 4. Hamburguesas
+    { id: "ham-1", orden: 22, categoria: "Hamburguesas", nombre: "Rosa Burger", destacado: true, agotado: false, activo: true, descripcion: "Nuestra hamburguesa especial de la casa acompañada con papas a la francesa.", precio: 149, ingredientes: ["Doble carne de res", "Tocino", "Queso amarillo", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "rosa_burger" },
+    { id: "ham-2", orden: 23, categoria: "Hamburguesas", nombre: "Arrachera Suprema", destacado: true, agotado: false, activo: true, descripcion: "Corte de arrachera con guacamole y tocino, acompañada con papas a la francesa.", precio: 189, ingredientes: ["Carne de arrachera", "Queso amarillo", "Tocino", "Cebolla caramelizada", "Guacamole", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "arrachera_suprema" },
+    { id: "ham-3", orden: 24, categoria: "Hamburguesas", nombre: "Sirloin Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa jugosa de Sirloin acompañada con papas a la francesa.", precio: 159, ingredientes: ["Carne Sirloin", "Queso amarillo", "Tocino", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "sirloin_burger" },
+    { id: "ham-4", orden: 25, categoria: "Hamburguesas", nombre: "Pastor Burger", destacado: false, agotado: false, activo: true, descripcion: "Con nuestra carne al pastor y piña, acompañada con papas a la francesa.", precio: 169, ingredientes: ["Carne al pastor", "Piña", "Queso mozzarella", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "pastor_burger" },
+    { id: "ham-5", orden: 26, categoria: "Hamburguesas", nombre: "Cheese Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa con tocino bañada en queso cheddar y papas a la francesa.", precio: 149, ingredientes: ["Carne de res", "Tocino", "Queso amarillo", "Baño de queso cheddar", "Cebolla morada", "Lechuga", "Tomate", "Pepinillos", "Papas a la francesa"], imgKey: "cheese_burger" },
+    { id: "ham-6", orden: 27, categoria: "Hamburguesas", nombre: "Honolulu", destacado: false, agotado: false, activo: true, descripcion: "Jugosa hamburguesa tropical con jamón y piña caramelizada.", precio: 130, ingredientes: ["Carne de res", "Jamón", "Queso amarillo", "Piña caramelizada", "Lechuga", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "honolulu_burger" },
+    { id: "ham-7", orden: 28, categoria: "Hamburguesas", nombre: "Tociburger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa clásica con extra tocino crujiente.", precio: 120, ingredientes: ["Carne de res", "Tocino crujiente", "Queso amarillo", "Lechuga", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "tociburger" },
+    { id: "ham-8", orden: 29, categoria: "Hamburguesas", nombre: "Aros Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa coronada con aros de cebolla empanizados.", precio: 120, ingredientes: ["Carne de res", "Aros de cebolla empanizados", "Queso amarillo", "Lechuga", "Tomate", "Pepinillos", "Papas a la francesa"], imgKey: "aros_burger" },
+    { id: "ham-9", orden: 30, categoria: "Hamburguesas", nombre: "Rio Burger", destacado: false, agotado: false, activo: true, descripcion: "Nuestra hamburguesa clásica de res con papas a la francesa.", precio: 99, ingredientes: ["Carne de res", "Queso amarillo", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "rio_burger" },
+    { id: "ham-10", orden: 31, categoria: "Hamburguesas", nombre: "Chicken Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa de pollo empanizado crujiente con papas a la francesa.", precio: 129, ingredientes: ["Pollo empanizado", "Queso amarillo", "Lechuga", "Tomate", "Cebolla", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "chicken_burger" },
 
-    { id: "cor-1", orden: 35, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ", precio: 299 }, { nombre: "Salsa BBQ Picante", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
-    { id: "cor-2", orden: 36, categoria: "Cortes", nombre: "Rib-Eye (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte fino a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "rib_eye" },
-    { id: "cor-3", orden: 37, categoria: "Cortes", nombre: "New York (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte jugoso a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "new_york" },
-    { id: "cor-4", orden: 38, categoria: "Cortes", nombre: "T-Bone (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte clásico con hueso a la parrilla.", precio: 339, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "t_bone" },
-    { id: "cor-5", orden: 39, categoria: "Cortes", nombre: "Sirloin (400 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte magro de 400 gr a la parrilla.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "sirloin_corte" },
-    { id: "cor-6", orden: 40, categoria: "Cortes", nombre: "Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Arrachera marinada a la parrilla.", precio: 299, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "arrachera_corte" },
-    { id: "cor-7", orden: 41, categoria: "Cortes", nombre: "Pechuga a la Plancha", destacado: false, agotado: false, activo: true, descripcion: "Pechuga de pollo sazonada a la plancha.", precio: 149, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "pechuga_plancha" },
+    // 5. Hotdogs
+    { id: "hot-1", orden: 32, categoria: "Hotdogs", nombre: "Pastor Alemán", destacado: false, agotado: false, activo: true, descripcion: "Hotdog especial con carne al pastor y piña.", precio: 90, ingredientes: ["Tocino envuelto", "Carne al pastor", "Queso fundido", "Piña", "Salsa bandera", "Papas a la francesa"], imgKey: "pastor_aleman" },
+    { id: "hot-2", orden: 33, categoria: "Hotdogs", nombre: "San Bernardo", destacado: false, agotado: false, activo: true, descripcion: "Hotdog relleno de queso amarillo y empanizado.", precio: 90, ingredientes: ["Tocino envuelto", "Queso amarillo", "Empanizado", "Salsa bandera", "Papas a la francesa"], imgKey: "san_bernardo" },
+    { id: "hot-3", orden: 34, categoria: "Hotdogs", nombre: "Pizza Dog", destacado: false, agotado: false, activo: true, descripcion: "Con salsa de pizza, pepperoni y queso fundido.", precio: 90, ingredientes: ["Tocino envuelto", "Salsa de pizza", "Pepperoni", "Queso fundido", "Papas a la francesa"], imgKey: "pizza_dog" },
+    { id: "hot-4", orden: 35, categoria: "Hotdogs", nombre: "Perro Malix", destacado: false, agotado: false, activo: true, descripcion: "Clásico estilo mexicano con pico de gallo.", precio: 75, ingredientes: ["Tocino envuelto", "Chiles jalapeños", "Tomate picado", "Cebolla picada", "Papas a la francesa"], imgKey: "perro_malix" },
 
-    { id: "hot-1", orden: 42, categoria: "Hotdogs", nombre: "Pastor Alemán", destacado: false, agotado: false, activo: true, descripcion: "Hotdog especial con carne al pastor y piña.", precio: 90, ingredientes: ["Tocino envuelto", "Carne al pastor", "Queso fundido", "Piña", "Salsa bandera", "Papas a la francesa"], imgKey: "pastor_aleman" },
-    { id: "hot-2", orden: 43, categoria: "Hotdogs", nombre: "San Bernardo", destacado: false, agotado: false, activo: true, descripcion: "Hotdog relleno de queso amarillo y empanizado.", precio: 90, ingredientes: ["Tocino envuelto", "Queso amarillo", "Empanizado", "Salsa bandera", "Papas a la francesa"], imgKey: "san_bernardo" },
-    { id: "hot-3", orden: 44, categoria: "Hotdogs", nombre: "Pizza Dog", destacado: false, agotado: false, activo: true, descripcion: "Con salsa de pizza, pepperoni y queso fundido.", precio: 90, ingredientes: ["Tocino envuelto", "Salsa de pizza", "Pepperoni", "Queso fundido", "Papas a la francesa"], imgKey: "pizza_dog" },
-    { id: "hot-4", orden: 45, categoria: "Hotdogs", nombre: "Perro Malix", destacado: false, agotado: false, activo: true, descripcion: "Clásico estilo mexicano con pico de gallo.", precio: 75, ingredientes: ["Tocino envuelto", "Chiles jalapeños", "Tomate picado", "Cebolla picada", "Papas a la francesa"], imgKey: "perro_malix" },
+    // 6. Pastas
+    { id: "pas-1", orden: 36, categoria: "Pastas", nombre: "Pasta Alfredo", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini cremoso con jamón, tocino y champiñones.", precio: 129, variantes: [{ nombre: "Con Pollo", precio: 129 }, { nombre: "Con Camarón", precio: 149 }], ingredientes: ["Jamón", "Tocino", "Champiñones", "Crema de la casa", "Queso parmesano"], imgKey: "pasta_alfredo" },
+    { id: "pas-2", orden: 37, categoria: "Pastas", nombre: "Pasta a la Carbonara", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini salteado con tocino y ajo en salsa cremosa.", precio: 129, variantes: [{ nombre: "Con Pollo", precio: 129 }, { nombre: "Con Camarón", precio: 149 }], ingredientes: ["Tocino", "Ajo", "Salsa de crema y huevo", "Queso parmesano"], imgKey: "pasta_carbonara" },
+    { id: "pas-3", orden: 38, categoria: "Pastas", nombre: "Pasta a la Boloñesa", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini en salsa boloñesa con especias italianas.", precio: 149, ingredientes: ["Carne boloñesa", "Especias italianas", "Queso parmesano"], imgKey: "pasta_bolonesa" },
 
-    { id: "sus-1", orden: 46, categoria: "Sushi y Pastas", nombre: "Sushi (10 rollos)", destacado: true, agotado: false, activo: true, descripcion: "Rollo de arroz con alga nori y proteína a elegir.", precio: 149, variantes: [{ nombre: "Proteína: Arrachera", precio: 149 }, { nombre: "Proteína: Camarón", precio: 149 }, { nombre: "Proteína: Pollo", precio: 149 }], ingredientes: ["Queso Philadelphia", "Zanahoria", "Pepino", "Alga nori"], imgKey: "sushi_rollos" },
-    { id: "pas-1", orden: 47, categoria: "Sushi y Pastas", nombre: "Pasta Alfredo", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini cremoso con jamón, tocino y champiñones.", precio: 129, variantes: [{ nombre: "Con Pollo", precio: 129 }, { nombre: "Con Camarón", precio: 149 }], ingredientes: ["Jamón", "Tocino", "Champiñones", "Crema de la casa", "Queso parmesano"], imgKey: "pasta_alfredo" },
-    { id: "pas-2", orden: 48, categoria: "Sushi y Pastas", nombre: "Pasta a la Carbonara", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini salteado con tocino y ajo en salsa cremosa.", precio: 129, variantes: [{ nombre: "Con Pollo", precio: 129 }, { nombre: "Con Camarón", precio: 149 }], ingredientes: ["Tocino", "Ajo", "Salsa de crema y huevo", "Queso parmesano"], imgKey: "pasta_carbonara" },
-    { id: "pas-3", orden: 49, categoria: "Sushi y Pastas", nombre: "Pasta a la Boloñesa", destacado: false, agotado: false, activo: true, descripcion: "Fetuccini en salsa boloñesa con especias italianas.", precio: 149, ingredientes: ["Carne boloñesa", "Especias italianas", "Queso parmesano"], imgKey: "pasta_bolonesa" },
+    // 7. Sushi
+    { id: "sus-1", orden: 39, categoria: "Sushi", nombre: "Sushi (10 rollos)", destacado: true, agotado: false, activo: true, descripcion: "Rollo de arroz con alga nori y proteína a elegir.", precio: 149, variantes: [{ nombre: "Proteína: Arrachera", precio: 149 }, { nombre: "Proteína: Camarón", precio: 149 }, { nombre: "Proteína: Pollo", precio: 149 }], ingredientes: ["Queso Philadelphia", "Zanahoria", "Pepino", "Alga nori"], imgKey: "sushi_rollos" },
 
-    { id: "ent-1", orden: 50, categoria: "Entradas y Ensaladas", nombre: "Platón de Amigos", destacado: true, agotado: false, activo: true, descripcion: "Ideal para compartir entre varios.", precio: 419, ingredientes: ["½ Orden alita botanera", "½ Orden boneless", "½ Orden dedos de queso", "6 Aros de cebolla", "4 Rebanadas pizza pepperoni", "Papas gajo", "Papas a la francesa", "Aderezos"], imgKey: "platon_amigos" },
-    { id: "ent-2", orden: 51, categoria: "Entradas y Ensaladas", nombre: "Nachos al Pastor", destacado: false, agotado: false, activo: true, descripcion: "Totopos crujientes preparados con carne al pastor.", precio: 159, ingredientes: ["Frijoles negros", "Carne al pastor", "Piña", "Queso mozzarella", "Cebolla", "Tomate", "Chiles jalapeños picados"], imgKey: "nachos_pastor" },
-    { id: "ent-3", orden: 52, categoria: "Entradas y Ensaladas", nombre: "Queso Fundido (150 gr)", destacado: false, agotado: false, activo: true, descripcion: "Queso derretido con tortillas.", precio: 100, variantes: [{ nombre: "Natural", precio: 100 }, { nombre: "Con Champiñones", precio: 119 }, { nombre: "Con Chorizo", precio: 129 }, { nombre: "Con Pastor", precio: 149 }, { nombre: "Con Arrachera", precio: 159 }], ingredientes: ["Tortillas"], imgKey: "queso_fundido" },
-    { id: "ent-4", orden: 53, categoria: "Entradas y Ensaladas", nombre: "Vampiros (3 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Tortillas horneadas crujientes con queso y carne a elegir.", precio: 129, variantes: [{ nombre: "Carne: Pastor", precio: 129 }, { nombre: "Carne: Arrachera", precio: 129 }], ingredientes: ["Queso mozzarella fundido", "Cebolla caramelizada", "Salsa bandera", "Guacamole"], imgKey: "vampiros" },
-    { id: "ent-5", orden: 54, categoria: "Entradas y Ensaladas", nombre: "Ensalada Chary", destacado: false, agotado: false, activo: true, descripcion: "Ensalada italiana fresca con pollo.", precio: 179, variantes: [{ nombre: "Con Pechuga a la Plancha", precio: 179 }, { nombre: "Con Pechuga Empanizada", precio: 214 }], ingredientes: ["Lechuga italiana", "Tomate", "Zanahoria rayada", "Jamón", "Crutones", "Queso parmesano"], imgKey: "ensalada_chary" },
-    { id: "ent-6", orden: 55, categoria: "Entradas y Ensaladas", nombre: "Papas a la Francesa", destacado: false, agotado: false, activo: true, descripcion: "Orden de papas a la francesa.", precio: 60, ingredientes: ["Catsup / Aderezo"], imgKey: "papas_francesa" },
-    { id: "ent-7", orden: 56, categoria: "Entradas y Ensaladas", nombre: "Papas Gajo", destacado: false, agotado: false, activo: true, descripcion: "Orden de papas gajo sazonadas.", precio: 69, ingredientes: ["Catsup / Aderezo"], imgKey: "papas_gajo" },
-    { id: "ent-8", orden: 57, categoria: "Entradas y Ensaladas", nombre: "Pan con Ajo (4 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Pan tostado con mantequilla de ajo y especias.", precio: 59, ingredientes: [], imgKey: "pan_ajo" },
-    { id: "ent-9", orden: 58, categoria: "Entradas y Ensaladas", nombre: "Aros de Cebolla (8 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Aros de cebolla empanizados crujientes.", precio: 79, ingredientes: ["Aderezo"], imgKey: "aros_cebolla" },
-    { id: "ent-10", orden: 59, categoria: "Entradas y Ensaladas", nombre: "Guacamole", destacado: false, agotado: false, activo: true, descripcion: "Guacamole fresco preparado al momento.", precio: 89, ingredientes: ["Cebolla", "Tomate", "Cilantro / Chile", "Totopos"], imgKey: "guacamole" },
-    { id: "ent-11", orden: 60, categoria: "Entradas y Ensaladas", nombre: "Dedos de Queso (6 pzas)", destacado: false, agotado: false, activo: true, descripcion: "Dedos de queso empanizados.", precio: 89, ingredientes: ["Aderezo"], imgKey: "dedos_queso" },
+    // 8. Cortes
+    { id: "cor-1", orden: 40, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ", precio: 299 }, { nombre: "Salsa BBQ Picante", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
+    { id: "cor-2", orden: 41, categoria: "Cortes", nombre: "Rib-Eye (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte fino a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "rib_eye" },
+    { id: "cor-3", orden: 42, categoria: "Cortes", nombre: "New York (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte jugoso a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "new_york" },
+    { id: "cor-4", orden: 43, categoria: "Cortes", nombre: "T-Bone (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte clásico con hueso a la parrilla.", precio: 339, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "t_bone" },
+    { id: "cor-5", orden: 44, categoria: "Cortes", nombre: "Sirloin (400 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte magro de 400 gr a la parrilla.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "sirloin_corte" },
+    { id: "cor-6", orden: 45, categoria: "Cortes", nombre: "Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Arrachera marinada a la parrilla.", precio: 299, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "arrachera_corte" },
+    { id: "cor-7", orden: 46, categoria: "Cortes", nombre: "Pechuga a la Plancha", destacado: false, agotado: false, activo: true, descripcion: "Pechuga de pollo sazonada a la plancha.", precio: 149, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "pechuga_plancha" },
 
-    { id: "esp-1", orden: 61, categoria: "Especiales y Frappés", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], ingredientes: ["Hielo"], imgKey: "extintor_soda" },
-    { id: "esp-2", orden: 62, categoria: "Especiales y Frappés", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: [{ nombre: "473 ml - Blueberry", precio: 59 }, { nombre: "473 ml - Fresa", precio: 59 }, { nombre: "473 ml - Mango", precio: 59 }, { nombre: "473 ml - Taro", precio: 59 }, { nombre: "946 ml - Blueberry", precio: 79 }, { nombre: "946 ml - Fresa", precio: 79 }, { nombre: "946 ml - Mango", precio: 79 }, { nombre: "946 ml - Taro", precio: 79 }], ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
-    { id: "esp-3", orden: 63, categoria: "Especiales y Frappés", nombre: "Perlas Explosivas (Extra)", destacado: false, agotado: false, activo: true, descripcion: "Porción extra de perlas explosivas para tu bebida.", precio: 15, variantes: [{ nombre: "Blueberry", precio: 15 }, { nombre: "Chamoy", precio: 15 }, { nombre: "Piña Colada", precio: 15 }, { nombre: "Fresa", precio: 15 }], ingredientes: [], imgKey: "perlas_explosivas" },
-    { id: "esp-4", orden: 64, categoria: "Especiales y Frappés", nombre: "ICEE", destacado: false, agotado: false, activo: true, descripcion: "Bebida frozen clásica.", precio: 89, variantes: [{ nombre: "Cereza", precio: 89 }, { nombre: "Mora Azul", precio: 89 }], ingredientes: [], imgKey: "icee" },
-    { id: "esp-5", orden: 65, categoria: "Especiales y Frappés", nombre: "Fresas con Crema", destacado: true, agotado: false, activo: true, descripcion: "Fresas frescas bañadas en nuestra crema especial.", precio: 89, ingredientes: ["Crema batida", "Topping dulce"], imgKey: "fresas_crema" },
-    { id: "esp-6", orden: 66, categoria: "Especiales y Frappés", nombre: "Frappés", destacado: false, agotado: false, activo: true, descripcion: "Frappé cremoso preparado al momento.", precio: 85, variantes: [{ nombre: "Taro", precio: 85 }, { nombre: "Oreo", precio: 85 }, { nombre: "Mazapán", precio: 85 }, { nombre: "Cappuccino", precio: 85 }, { nombre: "Moka", precio: 85 }, { nombre: "Caramelo", precio: 85 }, { nombre: "Bubulubu", precio: 85 }, { nombre: "Chocolate Blanco", precio: 85 }, { nombre: "Mango", precio: 85 }, { nombre: "Fresa", precio: 85 }], ingredientes: ["Crema batida", "Topping"], imgKey: "frappes" },
+    // 9. Bebidas
+    { id: "esp-1", orden: 47, categoria: "Bebidas", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], ingredientes: ["Hielo"], imgKey: "extintor_soda" },
+    { id: "esp-2", orden: 48, categoria: "Bebidas", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: [{ nombre: "473 ml - Blueberry", precio: 59 }, { nombre: "473 ml - Fresa", precio: 59 }, { nombre: "473 ml - Mango", precio: 59 }, { nombre: "473 ml - Taro", precio: 59 }, { nombre: "946 ml - Blueberry", precio: 79 }, { nombre: "946 ml - Fresa", precio: 79 }, { nombre: "946 ml - Mango", precio: 79 }, { nombre: "946 ml - Taro", precio: 79 }], ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
+    { id: "esp-3", orden: 49, categoria: "Bebidas", nombre: "Perlas Explosivas (Extra)", destacado: false, agotado: false, activo: true, descripcion: "Porción extra de perlas explosivas para tu bebida.", precio: 15, variantes: [{ nombre: "Blueberry", precio: 15 }, { nombre: "Chamoy", precio: 15 }, { nombre: "Piña Colada", precio: 15 }, { nombre: "Fresa", precio: 15 }], ingredientes: [], imgKey: "perlas_explosivas" },
+    { id: "esp-4", orden: 50, categoria: "Bebidas", nombre: "ICEE", destacado: false, agotado: false, activo: true, descripcion: "Bebida frozen clásica.", precio: 89, variantes: [{ nombre: "Cereza", precio: 89 }, { nombre: "Mora Azul", precio: 89 }], ingredientes: [], imgKey: "icee" },
+    { id: "esp-6", orden: 51, categoria: "Bebidas", nombre: "Frappés", destacado: false, agotado: false, activo: true, descripcion: "Frappé cremoso preparado al momento.", precio: 85, variantes: [{ nombre: "Taro", precio: 85 }, { nombre: "Oreo", precio: 85 }, { nombre: "Mazapán", precio: 85 }, { nombre: "Cappuccino", precio: 85 }, { nombre: "Moka", precio: 85 }, { nombre: "Caramelo", precio: 85 }, { nombre: "Bubulubu", precio: 85 }, { nombre: "Chocolate Blanco", precio: 85 }, { nombre: "Mango", precio: 85 }, { nombre: "Fresa", precio: 85 }], ingredientes: ["Crema batida", "Topping"], imgKey: "frappes" },
+    { id: "beb-1", orden: 52, categoria: "Bebidas", nombre: "Limonada de Sabor", destacado: true, agotado: false, activo: true, descripcion: "Limonada fresca preparada con fruta y escarchado.", precio: 75, variantes: [{ nombre: "Fresa", precio: 75 }, { nombre: "Mango", precio: 75 }], ingredientes: ["Escarchado de chamoy", "Fruta picada", "Hielo"], imgKey: "limonada_sabor" },
+    { id: "beb-2", orden: 53, categoria: "Bebidas", nombre: "Sangría Preparada", destacado: false, agotado: false, activo: true, descripcion: "Preparada con salsas negras y limón.", precio: 69, ingredientes: ["Escarchado chamoy y tajín", "Salsa inglesa", "Jugo Maggi", "Salsa Valentina", "Limón", "Hielo"], imgKey: "sangria_preparada" },
+    { id: "beb-3", orden: 54, categoria: "Bebidas", nombre: "Sangría", destacado: false, agotado: false, activo: true, descripcion: "Sangría clásica fría.", precio: 39, ingredientes: ["Hielo"], imgKey: "sangria" },
+    { id: "beb-4", orden: 55, categoria: "Bebidas", nombre: "Agua Mineral Preparada", destacado: false, agotado: false, activo: true, descripcion: "Agua mineral fresca escarchada.", precio: 49, ingredientes: ["Escarchado limón y sal", "Rodajas de limón", "Hielo"], imgKey: "agua_mineral_preparada" },
+    { id: "beb-5", orden: 56, categoria: "Bebidas", nombre: "Agua Mineral", destacado: false, agotado: false, activo: true, descripcion: "Agua mineral fría.", precio: 35, ingredientes: ["Hielo"], imgKey: "agua_mineral" },
+    { id: "beb-6", orden: 57, categoria: "Bebidas", nombre: "Coca Cola", destacado: false, agotado: false, activo: true, descripcion: "Refresco Coca Cola.", precio: 39, ingredientes: ["Hielo"], imgKey: "coca_cola" },
+    { id: "beb-7", orden: 58, categoria: "Bebidas", nombre: "Coca Cola Zero", destacado: false, agotado: false, activo: true, descripcion: "Refresco Coca Cola Zero.", precio: 30, ingredientes: ["Hielo"], imgKey: "coca_zero" },
+    { id: "beb-8", orden: 59, categoria: "Bebidas", nombre: "Pepsi 400 ml", destacado: false, agotado: false, activo: true, descripcion: "Refresco Pepsi 400 ml.", precio: 29, ingredientes: ["Hielo"], imgKey: "pepsi" },
+    { id: "beb-9", orden: 60, categoria: "Bebidas", nombre: "Pepsi Black", destacado: false, agotado: false, activo: true, descripcion: "Refresco Pepsi Black.", precio: 29, ingredientes: ["Hielo"], imgKey: "pepsi_black" },
+    { id: "beb-10", orden: 61, categoria: "Bebidas", nombre: "Refresco de Sabor 400 ml", destacado: false, agotado: false, activo: true, descripcion: "Refresco de sabor 400 ml.", precio: 29, variantes: [{ nombre: "Manzanita", precio: 29 }, { nombre: "Squirt", precio: 29 }, { nombre: "7up", precio: 29 }, { nombre: "Mirinda", precio: 29 }], ingredientes: ["Hielo"], imgKey: "refresco_sabor" },
+    { id: "beb-11", orden: 62, categoria: "Bebidas", nombre: "Arizona", destacado: false, agotado: false, activo: true, descripcion: "Bebida refrescante Arizona.", precio: 39, variantes: [{ nombre: "Fresa-Kiwi", precio: 39 }, { nombre: "Mango", precio: 39 }, { nombre: "Sandía", precio: 39 }, { nombre: "Té Verde", precio: 39 }], ingredientes: [], imgKey: "arizona" },
+    { id: "beb-12", orden: 63, categoria: "Bebidas", nombre: "Rellenables (Solo en cafetería)", destacado: false, agotado: false, activo: true, descripcion: "Refill personal (si se comparte se rellena solo 1 vez). Permite cambiar de sabor.", precio: 45, variantes: [{ nombre: "Pepsi", precio: 45 }, { nombre: "Té Helado", precio: 45 }, { nombre: "Horchata", precio: 45 }, { nombre: "Naranja", precio: 45 }, { nombre: "Jamaica", precio: 45 }], ingredientes: ["Hielo"], imgKey: "rellenables" },
+    { id: "beb-13", orden: 64, categoria: "Bebidas", nombre: "Agua Natural", destacado: false, agotado: false, activo: true, descripcion: "Botella de agua natural.", precio: 15, ingredientes: [], imgKey: "agua_natural" },
+    { id: "beb-14", orden: 65, categoria: "Bebidas", nombre: "Juguito", destacado: false, agotado: false, activo: true, descripcion: "Jugo individual.", precio: 15, ingredientes: [], imgKey: "juguito" },
 
-    { id: "beb-1", orden: 67, categoria: "Bebidas", nombre: "Limonada de Sabor", destacado: true, agotado: false, activo: true, descripcion: "Limonada fresca preparada con fruta y escarchado.", precio: 75, variantes: [{ nombre: "Fresa", precio: 75 }, { nombre: "Mango", precio: 75 }], ingredientes: ["Escarchado de chamoy", "Fruta picada", "Hielo"], imgKey: "limonada_sabor" },
-    { id: "beb-2", orden: 68, categoria: "Bebidas", nombre: "Sangría Preparada", destacado: false, agotado: false, activo: true, descripcion: "Preparada con salsas negras y limón.", precio: 69, ingredientes: ["Escarchado chamoy y tajín", "Salsa inglesa", "Jugo Maggi", "Salsa Valentina", "Limón", "Hielo"], imgKey: "sangria_preparada" },
-    { id: "beb-3", orden: 69, categoria: "Bebidas", nombre: "Sangría", destacado: false, agotado: false, activo: true, descripcion: "Sangría clásica fría.", precio: 39, ingredientes: ["Hielo"], imgKey: "sangria" },
-    { id: "beb-4", orden: 70, categoria: "Bebidas", nombre: "Agua Mineral Preparada", destacado: false, agotado: false, activo: true, descripcion: "Agua mineral fresca escarchada.", precio: 49, ingredientes: ["Escarchado limón y sal", "Rodajas de limón", "Hielo"], imgKey: "agua_mineral_preparada" },
-    { id: "beb-5", orden: 71, categoria: "Bebidas", nombre: "Agua Mineral", destacado: false, agotado: false, activo: true, descripcion: "Agua mineral fría.", precio: 35, ingredientes: ["Hielo"], imgKey: "agua_mineral" },
-    { id: "beb-6", orden: 72, categoria: "Bebidas", nombre: "Coca Cola", destacado: false, agotado: false, activo: true, descripcion: "Refresco Coca Cola.", precio: 39, ingredientes: ["Hielo"], imgKey: "coca_cola" },
-    { id: "beb-7", orden: 73, categoria: "Bebidas", nombre: "Coca Cola Zero", destacado: false, agotado: false, activo: true, descripcion: "Refresco Coca Cola Zero.", precio: 30, ingredientes: ["Hielo"], imgKey: "coca_zero" },
-    { id: "beb-8", orden: 74, categoria: "Bebidas", nombre: "Pepsi 400 ml", destacado: false, agotado: false, activo: true, descripcion: "Refresco Pepsi 400 ml.", precio: 29, ingredientes: ["Hielo"], imgKey: "pepsi" },
-    { id: "beb-9", orden: 75, categoria: "Bebidas", nombre: "Pepsi Black", destacado: false, agotado: false, activo: true, descripcion: "Refresco Pepsi Black.", precio: 29, ingredientes: ["Hielo"], imgKey: "pepsi_black" },
-    { id: "beb-10", orden: 76, categoria: "Bebidas", nombre: "Refresco de Sabor 400 ml", destacado: false, agotado: false, activo: true, descripcion: "Refresco de sabor 400 ml.", precio: 29, variantes: [{ nombre: "Manzanita", precio: 29 }, { nombre: "Squirt", precio: 29 }, { nombre: "7up", precio: 29 }, { nombre: "Mirinda", precio: 29 }], ingredientes: ["Hielo"], imgKey: "refresco_sabor" },
-    { id: "beb-11", orden: 77, categoria: "Bebidas", nombre: "Arizona", destacado: false, agotado: false, activo: true, descripcion: "Bebida refrescante Arizona.", precio: 39, variantes: [{ nombre: "Fresa-Kiwi", precio: 39 }, { nombre: "Mango", precio: 39 }, { nombre: "Sandía", precio: 39 }, { nombre: "Té Verde", precio: 39 }], ingredientes: [], imgKey: "arizona" },
-    { id: "beb-12", orden: 78, categoria: "Bebidas", nombre: "Rellenables (Solo en cafetería)", destacado: false, agotado: false, activo: true, descripcion: "Refill personal (si se comparte se rellena solo 1 vez). Permite cambiar de sabor.", precio: 45, variantes: [{ nombre: "Pepsi", precio: 45 }, { nombre: "Té Helado", precio: 45 }, { nombre: "Horchata", precio: 45 }, { nombre: "Naranja", precio: 45 }, { nombre: "Jamaica", precio: 45 }], ingredientes: ["Hielo"], imgKey: "rellenables" },
-    { id: "beb-13", orden: 79, categoria: "Bebidas", nombre: "Agua Natural", destacado: false, agotado: false, activo: true, descripcion: "Botella de agua natural.", precio: 15, ingredientes: [], imgKey: "agua_natural" },
-    { id: "beb-14", orden: 80, categoria: "Bebidas", nombre: "Juguito", destacado: false, agotado: false, activo: true, descripcion: "Jugo individual.", precio: 15, ingredientes: [], imgKey: "juguito" }
+    // 10. Cafés
+    { id: "caf-1", orden: 66, categoria: "Cafés", nombre: "Cappuccino", destacado: true, agotado: false, activo: true, descripcion: "Clásico cappuccino cremoso preparado con espresso y leche vaporizada.", precio: 65, variantes: [{ nombre: "Caliente", precio: 65 }, { nombre: "Frío", precio: 75 }], ingredientes: ["Canela en polvo", "Espuma de leche", "Azúcar / Endulzante"], imgKey: "cappuccino" },
+    { id: "caf-2", orden: 67, categoria: "Cafés", nombre: "Expresso", destacado: false, agotado: false, activo: true, descripcion: "Shot concentrado de café espresso caliente.", precio: 40, ingredientes: [], imgKey: "expresso" },
+    { id: "caf-3", orden: 68, categoria: "Cafés", nombre: "Café Americano", destacado: false, agotado: false, activo: true, descripcion: "Café americano caliente recién filtrado.", precio: 49, ingredientes: [], imgKey: "cafe_americano" },
+    { id: "caf-4", orden: 69, categoria: "Cafés", nombre: "Cappuccino Caramel", destacado: false, agotado: false, activo: true, descripcion: "Cappuccino cremoso con jarabe dulce de caramelo.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de caramelo", "Canela en polvo", "Espuma de leche"], imgKey: "cappuccino_caramel" },
+    { id: "caf-5", orden: 70, categoria: "Cafés", nombre: "Cappuccino Vainilla", destacado: false, agotado: false, activo: true, descripcion: "Cappuccino aromatizado con esencia de vainilla.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de vainilla", "Canela en polvo", "Espuma de leche"], imgKey: "cappuccino_vainilla" },
+    { id: "caf-6", orden: 71, categoria: "Cafés", nombre: "Latte", destacado: false, agotado: false, activo: true, descripcion: "Espresso suave con abundante leche vaporizada.", precio: 60, variantes: [{ nombre: "Caliente", precio: 60 }, { nombre: "Frío", precio: 75 }], ingredientes: ["Leche entera", "Espuma ligera"], imgKey: "latte" },
+    { id: "caf-7", orden: 72, categoria: "Cafés", nombre: "Latte Caramel", destacado: false, agotado: false, activo: true, descripcion: "Latte con un toque dulce de caramelo.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de caramelo", "Leche"], imgKey: "latte_caramel" },
+    { id: "caf-8", orden: 73, categoria: "Cafés", nombre: "Latte Vainilla", destacado: false, agotado: false, activo: true, descripcion: "Latte aromático con vainilla.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Jarabe de vainilla", "Leche"], imgKey: "latte_vainilla" },
+    { id: "caf-9", orden: 74, categoria: "Cafés", nombre: "Moka", destacado: false, agotado: false, activo: true, descripcion: "Mezcla equilibrada de espresso, cacao y leche.", precio: 69, variantes: [{ nombre: "Caliente", precio: 69 }, { nombre: "Frío", precio: 79 }], ingredientes: ["Chocolate / Cacao", "Crema / Espuma"], imgKey: "moka" },
+    { id: "caf-10", orden: 75, categoria: "Cafés", nombre: "Chocolate", destacado: false, agotado: false, activo: true, descripcion: "Bebida cremosa de chocolate tradicional.", precio: 50, variantes: [{ nombre: "Caliente", precio: 50 }, { nombre: "Frío", precio: 59 }], ingredientes: ["Canela", "Espuma de leche"], imgKey: "chocolate" },
+
+    // 11. Postres
+    { id: "pos-1", orden: 76, categoria: "Postres", nombre: "Cheesecake de Zarzamora", destacado: false, agotado: false, activo: true, personalizable: false, descripcion: "Rebanada cremosa con mermelada artesanal de zarzamora.", precio: 59, ingredientes: ["Cobertura de zarzamora", "Crema batida"], imgKey: "cheesecake" },
+    { id: "pos-2", orden: 77, categoria: "Postres", nombre: "Pastel Imposible", destacado: false, agotado: false, activo: true, descripcion: "Clásico chocoflan casero bañado en cajeta/caramelo.", precio: 49, ingredientes: ["Caramelo líquido"], imgKey: "pastel_imposible" },
+    { id: "pos-3", orden: 78, categoria: "Postres", nombre: "Pastel de Chocolate", destacado: false, agotado: false, activo: true, descripcion: "Rebanada de pastel húmedo de chocolate.", precio: 69, ingredientes: ["Betún de chocolate"], imgKey: "pastel_chocolate" },
+    { id: "pos-4", orden: 79, categoria: "Postres", nombre: "Copa de Helado", destacado: false, agotado: false, activo: true, descripcion: "Elige el sabor de tu copa de helado.", precio: 59, variantes: [{ nombre: "Vainilla", precio: 59 }, { nombre: "Chocolate", precio: 59 }, { nombre: "Fresa", precio: 59 }, { nombre: "Napolitano", precio: 59 }], ingredientes: ["Jarabe de chocolate", "Crema batida"], imgKey: "copa_helado" },
+    { id: "esp-5", orden: 80, categoria: "Postres", nombre: "Fresas con Crema", destacado: true, agotado: false, activo: true, descripcion: "Fresas frescas bañadas en nuestra crema especial.", precio: 89, ingredientes: ["Crema batida", "Topping dulce"], imgKey: "fresas_crema" }
 ];
 
-let siteConfig = JSON.parse(localStorage.getItem("rr_siteConfig")) || structuredClone(DEFAULT_SITE_CONFIG);
-if (siteConfig.servicios && siteConfig.servicios.costoEnvio === 25) {
-    siteConfig.servicios.costoEnvio = 0;
-    localStorage.setItem("rr_siteConfig", JSON.stringify(siteConfig));
+function migrateProductCategories(prodList) {
+    if (!Array.isArray(prodList)) return { list: structuredClone(INITIAL_PRODUCTS), changed: false };
+    let changed = false;
+    const migrated = prodList.map(p => {
+        if (!p || typeof p !== "object") return p;
+        const copy = { ...p };
+        const id = String(copy.id || "");
+        const cat = String(copy.categoria || "");
+
+        if (cat === "Cafés y Postres") {
+            changed = true;
+            copy.categoria = id.startsWith("pos-") ? "Postres" : "Cafés";
+        } else if (cat === "Sushi y Pastas") {
+            changed = true;
+            copy.categoria = id.startsWith("sus-") ? "Sushi" : "Pastas";
+        } else if (cat === "Especiales y Frappés") {
+            changed = true;
+            copy.categoria = id === "esp-5" ? "Postres" : "Bebidas";
+        }
+
+        if (id === "pos-1" && copy.personalizable !== false) {
+            changed = true;
+            copy.personalizable = false;
+        }
+        return copy;
+    });
+    return { list: migrated, changed };
 }
+
+function migrateCategoryOrder(catList) {
+    const customExtras = Array.isArray(catList)
+        ? catList.filter(c =>
+            c &&
+            !ORDERED_CATEGORIES.includes(c) &&
+            c !== "Cafés y Postres" &&
+            c !== "Sushi y Pastas" &&
+            c !== "Especiales y Frappés"
+        )
+        : [];
+    return [...ORDERED_CATEGORIES, ...customExtras];
+}
+
+let siteConfig = safeReadStorage("rr_siteConfig", structuredClone(DEFAULT_SITE_CONFIG));
+siteConfig = {
+    ...structuredClone(DEFAULT_SITE_CONFIG),
+    ...siteConfig,
+    servicios: { ...DEFAULT_SITE_CONFIG.servicios, ...(siteConfig.servicios || {}) },
+    pagos: { ...DEFAULT_SITE_CONFIG.pagos, ...(siteConfig.pagos || {}) },
+    apariencia: { ...DEFAULT_SITE_CONFIG.apariencia, ...(siteConfig.apariencia || {}) },
+    categoriasLista: migrateCategoryOrder(siteConfig.categoriasLista)
+};
+
 if (!siteConfig.direccion || siteConfig.direccion === "Campeche, México") {
     siteConfig.direccion = DEFAULT_SITE_CONFIG.direccion;
 }
 if (!siteConfig.googleMapsUrl) {
     siteConfig.googleMapsUrl = DEFAULT_SITE_CONFIG.googleMapsUrl;
 }
+safeWriteStorage("rr_siteConfig", siteConfig);
 
-let products = JSON.parse(localStorage.getItem("rr_products")) || structuredClone(INITIAL_PRODUCTS);
-let promotions = JSON.parse(localStorage.getItem("rr_promotions")) || [];
-let orders = JSON.parse(localStorage.getItem("rr_orders")) || [];
+const storedProds = safeReadStorage("rr_products", structuredClone(INITIAL_PRODUCTS));
+const initialMigration = migrateProductCategories(storedProds);
+let products = initialMigration.list;
+if (initialMigration.changed) {
+    safeWriteStorage("rr_products", products);
+}
+
+let promotions = safeReadStorage("rr_promotions", []);
+let orders = safeReadStorage("rr_orders", []);
 
 let activeCategory = "Todos";
 let searchQuery = "";
@@ -1962,33 +2108,61 @@ let selectedVariantIdx = 0;
 let removedIngredients = new Set();
 let pickedFlavors = new Set();
 let modalQuantity = 1;
+let selectedTipPercent = 0;
 let isAdminAuthenticated = sessionStorage.getItem("rr_admin_session") === "active";
 let salesChartInstance = null;
 let lastOrderSubmitHash = "";
 
 const CATEGORY_EMOJIS = {
-    "Todos": "✨", "Cafés y Postres": "☕", "Hamburguesas": "🍔", "Alitas y Boneless": "🍗",
-    "Pizzas": "🍕", "Cortes": "🥩", "Hotdogs": "🌭", "Sushi y Pastas": "🍣",
-    "Entradas y Ensaladas": "🍟", "Especiales y Frappés": "🧋", "Bebidas": "🥤"
+    "Todos": "✨",
+    "Entradas y Ensaladas": "🍟",
+    "Alitas y Boneless": "🍗",
+    "Pizzas": "🍕",
+    "Hamburguesas": "🍔",
+    "Hotdogs": "🌭",
+    "Pastas": "🍝",
+    "Sushi": "🍣",
+    "Cortes": "🥩",
+    "Bebidas": "🥤",
+    "Cafés": "☕",
+    "Postres": "🍰"
 };
 
 function getProductImageUrl(item) {
     if (item.imgKey && GALERIA_IMAGENES[item.imgKey]) return GALERIA_IMAGENES[item.imgKey];
-    return item.imagen || "";
+    if (item.imagen && typeof item.imagen === "string" && item.imagen.trim() !== "") return item.imagen.trim();
+    return "";
+}
+
+function isProductCustomizable(item) {
+    if (!item || item.personalizable === false) return false;
+    const hasVars = Array.isArray(item.variantes) && item.variantes.length > 0;
+    const hasIngs = Array.isArray(item.ingredientes) && item.ingredientes.length > 0;
+    const hasFlavors = Boolean(item.elegirSabores && Array.isArray(item.elegirSabores.opciones) && item.elegirSabores.opciones.length > 0);
+    return hasVars || hasIngs || hasFlavors;
 }
 
 function showToast(msg) {
     const el = document.getElementById("admToast");
+    if (!el) return;
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(el._timer);
     el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
 }
 
+window.updateOpenSwitchLabel = function () {
+    const checked = document.getElementById("cfgIsOpen").checked;
+    document.getElementById("cfgOpenLabel").textContent = checked
+        ? "🟢 RESTAURANTE ABIERTO"
+        : "🔴 RESTAURANTE CERRADO";
+};
+
 async function initFirebaseSync() {
     if (!firebaseReady) {
-        document.getElementById("fbStatusBadge").textContent = "● Modo Local";
-        document.getElementById("fbStatusBadge").style.color = "#FACC15";
+        const badge = document.getElementById("fbStatusBadge");
+        badge.textContent = "● Modo Local";
+        badge.style.color = "#FACC15";
         applyAllPublicUpdates();
         return;
     }
@@ -2012,22 +2186,38 @@ async function initFirebaseSync() {
             }
         }
 
-        document.getElementById("fbStatusBadge").textContent = "● Firestore Sincronizado";
-        document.getElementById("fbStatusBadge").style.color = "#4ADE80";
+        const badge = document.getElementById("fbStatusBadge");
+        badge.textContent = "● Firestore Sincronizado";
+        badge.style.color = "#4ADE80";
 
         onSnapshot(cfgRef, (snap) => {
             if (snap.exists()) {
-                siteConfig = { ...structuredClone(DEFAULT_SITE_CONFIG), ...snap.data() };
-                localStorage.setItem("rr_siteConfig", JSON.stringify(siteConfig));
+                const remoteCfg = snap.data() || {};
+                const migratedCats = migrateCategoryOrder(remoteCfg.categoriasLista);
+                const needsOrderSync = JSON.stringify(remoteCfg.categoriasLista) !== JSON.stringify(migratedCats);
+
+                siteConfig = {
+                    ...structuredClone(DEFAULT_SITE_CONFIG),
+                    ...remoteCfg,
+                    servicios: { ...DEFAULT_SITE_CONFIG.servicios, ...(remoteCfg.servicios || {}) },
+                    pagos: { ...DEFAULT_SITE_CONFIG.pagos, ...(remoteCfg.pagos || {}) },
+                    apariencia: { ...DEFAULT_SITE_CONFIG.apariencia, ...(remoteCfg.apariencia || {}) },
+                    categoriasLista: migratedCats
+                };
+                safeWriteStorage("rr_siteConfig", siteConfig);
                 applyAllPublicUpdates();
                 if (isAdminAuthenticated) loadAdminConfigForms();
+
+                if (needsOrderSync && db) {
+                    updateDoc(cfgRef, { categoriasLista: migratedCats }).catch(() => {});
+                }
             }
         }, (err) => console.error("Error en listener config:", err));
 
         onSnapshot(promosRef, (snap) => {
             if (snap.exists()) {
-                promotions = snap.data().lista || [];
-                localStorage.setItem("rr_promotions", JSON.stringify(promotions));
+                promotions = Array.isArray(snap.data().lista) ? snap.data().lista : [];
+                safeWriteStorage("rr_promotions", promotions);
                 renderPublicPromotions();
                 if (isAdminAuthenticated) renderAdminPromotions();
             }
@@ -2035,20 +2225,34 @@ async function initFirebaseSync() {
 
         onSnapshot(collection(db, "productos"), (snap) => {
             if (!snap.empty) {
-                products = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (a.orden || 999) - (b.orden || 999));
-                localStorage.setItem("rr_products", JSON.stringify(products));
+                const rawList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                const { list: migratedList, changed } = migrateProductCategories(rawList);
+                products = migratedList.sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
+                safeWriteStorage("rr_products", products);
                 renderCategories();
                 renderMenu();
                 if (isAdminAuthenticated) renderAdminProducts();
+
+                if (changed && db) {
+                    products.forEach((p) => {
+                        const orig = rawList.find(r => r.id === p.id);
+                        if (orig && (orig.categoria !== p.categoria || orig.personalizable !== p.personalizable)) {
+                            updateDoc(doc(db, "productos", p.id), {
+                                categoria: p.categoria,
+                                personalizable: p.personalizable !== false
+                            }).catch(() => {});
+                        }
+                    });
+                }
             }
         }, (err) => console.error("Error en listener productos:", err));
 
         subscribeAdminOrders();
     } catch (err) {
         console.error("Error conectando con Firestore:", err);
-        document.getElementById("fbStatusBadge").textContent = "● Error de conexión";
-        document.getElementById("fbStatusBadge").style.color = "#F87171";
+        const badge = document.getElementById("fbStatusBadge");
+        badge.textContent = "● Error de conexión";
+        badge.style.color = "#F87171";
         showToast("⚠️ Revisa la conexión o reglas de Firestore");
     }
 }
@@ -2059,7 +2263,7 @@ function subscribeAdminOrders() {
     const q = query(collection(db, "pedidos"), orderBy("timestamp", "desc"));
     unsubOrders = onSnapshot(q, (snap) => {
         orders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-        localStorage.setItem("rr_orders", JSON.stringify(orders));
+        safeWriteStorage("rr_orders", orders);
         refreshAdminAnalyticsAndLists();
     }, (err) => {
         console.warn("Lectura de pedidos en tiempo real limitada por reglas o auth:", err.message);
@@ -2096,6 +2300,7 @@ window.logoutAdmin = function () {
 };
 
 function openAdminPanel() {
+    if (!isAdminAuthenticated) return;
     document.getElementById("adminPanelOverlay").classList.add("open");
     document.body.classList.add("admin-open");
     loadAdminConfigForms();
@@ -2112,7 +2317,8 @@ window.hideAdminPanel = function () {
 window.switchAdminTab = function (tabName, btnEl) {
     document.querySelectorAll(".adm-tab").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".adm-nav-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById(`tab-${tabName}`).classList.add("active");
+    const target = document.getElementById(`tab-${tabName}`);
+    if (target) target.classList.add("active");
     if (btnEl) btnEl.classList.add("active");
 
     const titles = {
@@ -2138,30 +2344,31 @@ function applyAllPublicUpdates() {
 
     document.getElementById("logoImg").src = GALERIA_IMAGENES.logo;
     document.getElementById("admSidebarLogo").src = GALERIA_IMAGENES.logo;
-    document.getElementById("pubBrandName").textContent = siteConfig.restaurante;
-    document.getElementById("pubTagline").textContent = siteConfig.eslogan;
-    document.getElementById("pubSparkles").textContent = ap.sparklesText;
-    document.getElementById("pubWelcomeSub").textContent = ap.welcomeText;
+    document.getElementById("pubBrandName").textContent = siteConfig.restaurante || "Rio Rosa";
+    document.getElementById("pubTagline").textContent = siteConfig.eslogan || "";
+    document.getElementById("pubSparkles").textContent = ap.sparklesText || "";
+    document.getElementById("pubWelcomeSub").textContent = ap.welcomeText || "";
 
-    const mapsLink = siteConfig.googleMapsUrl || DEFAULT_SITE_CONFIG.googleMapsUrl;
+    const rawMaps = (siteConfig.googleMapsUrl || DEFAULT_SITE_CONFIG.googleMapsUrl).trim();
+    const mapsLink = /^https?:\/\//i.test(rawMaps) ? rawMaps : DEFAULT_SITE_CONFIG.googleMapsUrl;
 
     document.getElementById("pubMetaBar").innerHTML = `
-        <span class="meta-chip">📍 ${siteConfig.direccion}</span>
-        <span class="meta-chip">🕒 ${siteConfig.horarios}</span>
-        <span class="meta-chip">📱 ${siteConfig.telefonoVisible}</span>
-        <a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="btn-maps-gold">🗺️ Cómo llegar</a>
+        <span class="meta-chip">📍 ${escapeHtml(siteConfig.direccion)}</span>
+        <span class="meta-chip">🕒 ${escapeHtml(siteConfig.horarios)}</span>
+        <span class="meta-chip">📱 ${escapeHtml(siteConfig.telefonoVisible)}</span>
+        <a href="${escapeHtml(mapsLink)}" target="_blank" rel="noopener noreferrer" class="btn-maps-gold">🗺️ Cómo llegar</a>
     `;
 
     document.getElementById("locAddressText").textContent = siteConfig.direccion;
     document.getElementById("locMapsBtn").href = mapsLink;
     document.getElementById("locMetaDetails").innerHTML = `
-        <span>🕒 ${siteConfig.horarios} (${siteConfig.diasServicio})</span>
-        <span>📱 ${siteConfig.telefonoVisible}</span>
-        ${siteConfig.redes ? `<span>✨ ${siteConfig.redes}</span>` : ""}
+        <span>🕒 ${escapeHtml(siteConfig.horarios)} (${escapeHtml(siteConfig.diasServicio)})</span>
+        <span>📱 ${escapeHtml(siteConfig.telefonoVisible)}</span>
+        ${siteConfig.redes ? `<span>✨ ${escapeHtml(siteConfig.redes)}</span>` : ""}
     `;
 
     document.getElementById("pubFooter").innerHTML = `
-        <strong>☕ ${siteConfig.restaurante} — ${siteConfig.eslogan} 🌹</strong> &bull; ${siteConfig.direccion} &bull; 📱 ${siteConfig.telefonoVisible}
+        <strong>☕ ${escapeHtml(siteConfig.restaurante)} — ${escapeHtml(siteConfig.eslogan)} 🌹</strong> &bull; ${escapeHtml(siteConfig.direccion)} &bull; 📱 ${escapeHtml(siteConfig.telefonoVisible)}
     `;
 
     const closedBanner = document.getElementById("storeClosedBanner");
@@ -2186,7 +2393,7 @@ function renderPublicPromotions() {
     const wrap = document.getElementById("publicPromosContainer");
     const today = new Date().toISOString().slice(0, 10);
     const activePromos = promotions.filter(p => {
-        if (!p.activa) return false;
+        if (!p || !p.activa) return false;
         if (p.inicio && today < p.inicio) return false;
         if (p.fin && today > p.fin) return false;
         return true;
@@ -2201,25 +2408,36 @@ function renderPublicPromotions() {
         <div class="promo-banner-card">
             <div style="font-size:2rem;">🏷️</div>
             <div>
-                ${p.descuento ? `<span class="promo-discount-pill">${p.descuento}</span>` : ""}
-                <h4 style="font-family:'Fredoka',sans-serif; color:#FFD15C; font-size:1.05rem;">${p.titulo}</h4>
-                <p style="font-size:0.8rem; color:#E4E4E7;">${p.descripcion || ""}</p>
+                ${p.descuento ? `<span class="promo-discount-pill">${escapeHtml(p.descuento)}</span>` : ""}
+                <h4 style="font-family:'Fredoka',sans-serif; color:#FFD15C; font-size:1.05rem;">${escapeHtml(p.titulo)}</h4>
+                <p style="font-size:0.8rem; color:#E4E4E7;">${escapeHtml(p.descripcion || "")}</p>
             </div>
         </div>
     `).join("");
 }
 
-function renderCategories() {
+function getOrderedActiveCategories() {
     const visibleProducts = products.filter(p => p.activo !== false);
-    const catsInUse = [...new Set(visibleProducts.map(item => item.categoria))];
-    const orderedCats = ["Todos", ...siteConfig.categoriasLista.filter(c => catsInUse.includes(c)), ...catsInUse.filter(c => !siteConfig.categoriasLista.includes(c))];
+    const catsInUse = [...new Set(visibleProducts.map(item => item.categoria).filter(Boolean))];
+    return [
+        ...siteConfig.categoriasLista.filter(c => catsInUse.includes(c)),
+        ...catsInUse.filter(c => !siteConfig.categoriasLista.includes(c))
+    ];
+}
+
+function renderCategories() {
+    const orderedCats = ["Todos", ...getOrderedActiveCategories()];
+
+    if (activeCategory !== "Todos" && !orderedCats.includes(activeCategory)) {
+        activeCategory = "Todos";
+    }
 
     const bar = document.getElementById("categoriesBar");
     bar.innerHTML = orderedCats.map(cat => {
         const icon = CATEGORY_EMOJIS[cat] || "🍽️";
         return `
-            <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
-                ${icon} ${cat}
+            <button type="button" class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${escapeJsArg(cat)}')">
+                ${icon} ${escapeHtml(cat)}
             </button>
         `;
     }).join("");
@@ -2237,46 +2455,57 @@ function renderMenu() {
 
     const filtered = visibleProducts.filter(item => {
         const matchCat = activeCategory === "Todos" || item.categoria === activeCategory;
-        const matchIng = item.ingredientes ? item.ingredientes.some(i => i.toLowerCase().includes(searchQuery)) : false;
-        const matchSearch = item.nombre.toLowerCase().includes(searchQuery) ||
-                            (item.descripcion || "").toLowerCase().includes(searchQuery) ||
-                            item.categoria.toLowerCase().includes(searchQuery) ||
-                            matchIng;
+        const matchIng = Array.isArray(item.ingredientes)
+            ? item.ingredientes.some(i => String(i).toLowerCase().includes(searchQuery))
+            : false;
+        const matchSearch = !searchQuery ||
+            String(item.nombre || "").toLowerCase().includes(searchQuery) ||
+            String(item.descripcion || "").toLowerCase().includes(searchQuery) ||
+            String(item.categoria || "").toLowerCase().includes(searchQuery) ||
+            matchIng;
         return matchCat && matchSearch;
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = `<p style="text-align:center; padding:45px; color:var(--text-muted); font-weight:600;">😕 No encontramos platillos con "${searchQuery}".</p>`;
+        container.innerHTML = `<p style="text-align:center; padding:45px; color:var(--text-muted); font-weight:600;">😕 No encontramos platillos con "${escapeHtml(searchQuery)}".</p>`;
         return;
     }
 
     const grouped = {};
     filtered.forEach(item => {
-        if (!grouped[item.categoria]) grouped[item.categoria] = [];
-        grouped[item.categoria].push(item);
+        const catName = item.categoria || "General";
+        if (!grouped[catName]) grouped[catName] = [];
+        grouped[catName].push(item);
     });
 
+    const orderedSectionKeys = [
+        ...siteConfig.categoriasLista.filter(c => grouped[c]),
+        ...Object.keys(grouped).filter(c => !siteConfig.categoriasLista.includes(c))
+    ];
+
     let html = "";
-    for (const [cat, items] of Object.entries(grouped)) {
+    for (const cat of orderedSectionKeys) {
+        const items = grouped[cat];
         const catIcon = CATEGORY_EMOJIS[cat] || "🍽️";
 
         html += `
             <div class="section-header">
                 <div class="section-badge-icon">${catIcon}</div>
-                <h2>${cat}</h2>
+                <h2>${escapeHtml(cat)}</h2>
                 <div class="section-line"></div>
             </div>
             <div class="grid">
         `;
 
         items.forEach(item => {
-            const hasVars = item.variantes && item.variantes.length > 0;
-            const basePrice = hasVars ? item.variantes[0].precio : item.precio;
-            const pricePrefix = hasVars && new Set(item.variantes.map(v => v.precio)).size > 1 ? "Desde " : "";
+            const hasVars = Array.isArray(item.variantes) && item.variantes.length > 0;
+            const basePrice = hasVars ? Number(item.variantes[0].precio) : Number(item.precio || 0);
+            const pricePrefix = hasVars && new Set(item.variantes.map(v => Number(v.precio))).size > 1 ? "Desde " : "";
             const imgUrl = getProductImageUrl(item);
             const hasImage = imgUrl && imgUrl.trim() !== "";
-            const hasCustom = (item.ingredientes && item.ingredientes.length > 0) || hasVars || item.elegirSabores;
+            const hasCustom = isProductCustomizable(item);
             const isSoldOut = item.agotado === true;
+            const safeId = escapeJsArg(item.id);
 
             html += `
                 <div class="card ${item.destacado ? 'featured-card' : ''} ${isSoldOut ? 'sold-out' : ''}">
@@ -2284,37 +2513,34 @@ function renderMenu() {
                         <div class="card-img-wrap">
                             ${item.destacado ? `<span class="badge-star">🔥 Favorito</span>` : ""}
                             ${isSoldOut ? `<span class="badge-soldout">AGOTADO</span>` : ""}
-                            <img src="${imgUrl}" alt="${item.nombre}" loading="lazy">
+                            <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.nombre)}" loading="lazy">
                         </div>
                     ` : ""}
                     <div class="card-body">
                         <div class="card-top">
-                            <h3 class="card-title">${item.destacado && !hasImage ? '🔥 ' : ''}${item.nombre}</h3>
+                            <h3 class="card-title">${item.destacado && !hasImage ? '🔥 ' : ''}${escapeHtml(item.nombre)}</h3>
                             <span class="card-price">${pricePrefix}$${basePrice}</span>
                         </div>
-                        <p class="card-desc">${item.descripcion || ""}</p>
+                        <p class="card-desc">${escapeHtml(item.descripcion || "")}</p>
 
-                        ${item.ingredientes && item.ingredientes.length > 0 ? `
+                        ${Array.isArray(item.ingredientes) && item.ingredientes.length > 0 ? `
                             <div class="ingredients-preview">
-                                ${item.ingredientes.map(ing => `<span class="ing-tag">• ${ing}</span>`).join("")}
+                                ${item.ingredientes.map(ing => `<span class="ing-tag">• ${escapeHtml(ing)}</span>`).join("")}
                             </div>
                         ` : `<div style="flex:1"></div>`}
 
                         <div class="card-actions">
                             ${isSoldOut ? `
-                                <button class="btn-quick-add" style="width:100%;" disabled>
+                                <button type="button" class="btn-quick-add" disabled>
                                     Producto Agotado
                                 </button>
                             ` : hasCustom ? `
-                                <button class="btn-customize" onclick="openCustomize('${item.id}')">
-                                    ✨ Personalizar
-                                </button>
-                                <button class="btn-quick-add" onclick="quickAdd('${item.id}')">
-                                    + Agregar
+                                <button type="button" class="btn-customize-add" onclick="openCustomize('${safeId}')">
+                                    ✨ Personalizar y agregar
                                 </button>
                             ` : `
-                                <button class="btn-quick-add" style="width:100%" onclick="quickAdd('${item.id}')">
-                                    + Agregar al pedido 🛒
+                                <button type="button" class="btn-quick-add" onclick="quickAdd('${safeId}')">
+                                    + Agregar 🛒
                                 </button>
                             `}
                         </div>
@@ -2331,12 +2557,17 @@ function renderMenu() {
 window.openCustomize = function (id) {
     currentCustomItem = products.find(p => p.id === id);
     if (!currentCustomItem || currentCustomItem.agotado) return;
+    if (!isProductCustomizable(currentCustomItem)) {
+        quickAdd(id);
+        return;
+    }
+
     selectedVariantIdx = 0;
     removedIngredients = new Set();
     pickedFlavors = new Set();
     modalQuantity = 1;
 
-    document.getElementById("custTitle").textContent = "✨ " + currentCustomItem.nombre;
+    document.getElementById("custTitle").textContent = "✨ " + (currentCustomItem.nombre || "");
     document.getElementById("custDesc").textContent = currentCustomItem.descripcion || "";
     document.getElementById("custItemNote").value = "";
     document.getElementById("modalQty").textContent = "1";
@@ -2350,15 +2581,15 @@ function renderCustomModalBody() {
     const body = document.getElementById("custDynamicBody");
     let html = "";
 
-    if (currentCustomItem.variantes && currentCustomItem.variantes.length > 0) {
+    if (Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0) {
         html += `
             <div class="custom-section">
                 <label class="custom-label">🎯 Elige una opción *</label>
                 <div class="variants-grid">
                     ${currentCustomItem.variantes.map((v, idx) => `
                         <button type="button" class="variant-pill ${idx === selectedVariantIdx ? 'selected' : ''}" onclick="selectVariant(${idx})">
-                            <div>${v.nombre}</div>
-                            <small style="opacity:0.85">$${v.precio}</small>
+                            <div>${escapeHtml(v.nombre)}</div>
+                            <small style="opacity:0.85">$${Number(v.precio || 0)}</small>
                         </button>
                     `).join("")}
                 </div>
@@ -2366,17 +2597,18 @@ function renderCustomModalBody() {
         `;
     }
 
-    if (currentCustomItem.elegirSabores) {
+    if (currentCustomItem.elegirSabores && Array.isArray(currentCustomItem.elegirSabores.opciones)) {
         const cfg = currentCustomItem.elegirSabores;
+        const max = Number(cfg.max) || 1;
         html += `
             <div class="custom-section">
-                <label class="custom-label">🎨 ${cfg.titulo} <span class="custom-hint">(${pickedFlavors.size}/${cfg.max})</span></label>
+                <label class="custom-label">🎨 ${escapeHtml(cfg.titulo || "Elige tus opciones")} <span class="custom-hint">(${pickedFlavors.size}/${max})</span></label>
                 <div class="ingredients-interactive">
                     ${cfg.opciones.map(op => {
                         const isPicked = pickedFlavors.has(op);
                         return `
-                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" onclick="toggleFlavor('${op}')">
-                                ${isPicked ? '💖 ' : '+ '}${op}
+                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" onclick="toggleFlavor('${escapeJsArg(op)}')">
+                                ${isPicked ? '💖 ' : '+ '}${escapeHtml(op)}
                             </button>
                         `;
                     }).join("")}
@@ -2385,7 +2617,7 @@ function renderCustomModalBody() {
         `;
     }
 
-    if (currentCustomItem.ingredientes && currentCustomItem.ingredientes.length > 0) {
+    if (Array.isArray(currentCustomItem.ingredientes) && currentCustomItem.ingredientes.length > 0) {
         html += `
             <div class="custom-section">
                 <label class="custom-label">
@@ -2395,9 +2627,9 @@ function renderCustomModalBody() {
                     ${currentCustomItem.ingredientes.map(ing => {
                         const isRemoved = removedIngredients.has(ing);
                         return `
-                            <button type="button" class="ing-toggle ${isRemoved ? 'removed' : ''}" onclick="toggleIngredient('${ing}')">
+                            <button type="button" class="ing-toggle ${isRemoved ? 'removed' : ''}" onclick="toggleIngredient('${escapeJsArg(ing)}')">
                                 <span>${isRemoved ? '❌' : '✅'}</span>
-                                <span>${isRemoved ? 'Sin ' + ing : ing}</span>
+                                <span>${escapeHtml(isRemoved ? 'Sin ' + ing : ing)}</span>
                             </button>
                         `;
                     }).join("")}
@@ -2414,7 +2646,7 @@ window.toggleIngredient = (ing) => {
     renderCustomModalBody();
 };
 window.toggleFlavor = (flavor) => {
-    const max = currentCustomItem.elegirSabores.max;
+    const max = Math.max(1, Number(currentCustomItem?.elegirSabores?.max) || 1);
     if (pickedFlavors.has(flavor)) pickedFlavors.delete(flavor);
     else {
         if (pickedFlavors.size >= max) pickedFlavors.delete(pickedFlavors.values().next().value);
@@ -2428,16 +2660,25 @@ window.changeModalQty = (delta) => {
     updateModalSubtotal();
 };
 
+function getCurrentUnitPrice() {
+    if (!currentCustomItem) return 0;
+    const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
+    return hasVars
+        ? Number((currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]).precio || 0)
+        : Number(currentCustomItem.precio || 0);
+}
+
 function updateModalSubtotal() {
-    const hasVars = currentCustomItem.variantes && currentCustomItem.variantes.length > 0;
-    const unitPrice = hasVars ? currentCustomItem.variantes[selectedVariantIdx].precio : currentCustomItem.precio;
+    const unitPrice = getCurrentUnitPrice();
     document.getElementById("modalSubtotal").textContent = `$${unitPrice * modalQuantity}`;
 }
 
 window.confirmAddToCart = function () {
-    const hasVars = currentCustomItem.variantes && currentCustomItem.variantes.length > 0;
-    const unitPrice = hasVars ? currentCustomItem.variantes[selectedVariantIdx].precio : currentCustomItem.precio;
-    const variantName = hasVars ? currentCustomItem.variantes[selectedVariantIdx].nombre : "";
+    if (!currentCustomItem) return;
+    const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
+    const variantObj = hasVars ? (currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]) : null;
+    const unitPrice = variantObj ? Number(variantObj.precio || 0) : Number(currentCustomItem.precio || 0);
+    const variantName = variantObj ? variantObj.nombre : "";
     pushToCart({
         id: currentCustomItem.id,
         nombre: currentCustomItem.nombre,
@@ -2449,12 +2690,13 @@ window.confirmAddToCart = function () {
         qty: modalQuantity
     });
     closeModal("customModal");
+    showToast(`✅ "${currentCustomItem.nombre}" agregado al pedido`);
 };
 
 window.quickAdd = function (id) {
     const item = products.find(p => p.id === id);
     if (!item || item.agotado) return;
-    const hasVars = item.variantes && item.variantes.length > 0;
+    const hasVars = Array.isArray(item.variantes) && item.variantes.length > 0;
     pushToCart({
         id: item.id,
         nombre: item.nombre,
@@ -2462,13 +2704,20 @@ window.quickAdd = function (id) {
         sabores: [],
         sinIngredientes: [],
         nota: "",
-        precio: hasVars ? item.variantes[0].precio : item.precio,
+        precio: hasVars ? Number(item.variantes[0].precio || 0) : Number(item.precio || 0),
         qty: 1
     });
+    showToast(`✅ "${item.nombre}" agregado al pedido`);
 };
 
 function pushToCart(entry) {
-    const key = JSON.stringify({ id: entry.id, v: entry.variante, s: entry.sabores.sort(), r: entry.sinIngredientes.sort(), n: entry.nota });
+    const key = JSON.stringify({
+        id: entry.id,
+        v: entry.variante,
+        s: [...entry.sabores].sort(),
+        r: [...entry.sinIngredientes].sort(),
+        n: entry.nota
+    });
     const existing = cart.find(c => c.key === key);
     if (existing) existing.qty += entry.qty;
     else cart.push({ ...entry, key });
@@ -2476,6 +2725,7 @@ function pushToCart(entry) {
 }
 
 window.changeCartQty = function (idx, delta) {
+    if (!cart[idx]) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
     updateCartUI();
@@ -2501,16 +2751,16 @@ function renderCartItems() {
     list.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
             <div>
-                <h4>${item.nombre}</h4>
-                <div class="cart-item-meta">${item.variante ? item.variante + " • " : ""}$${item.precio} c/u</div>
-                ${item.sabores.length > 0 ? `<div class="cart-item-meta">🎨 <strong>Sabores:</strong> ${item.sabores.join(", ")}</div>` : ""}
-                ${item.sinIngredientes.length > 0 ? `<div class="cart-item-removed">❌ Sin: ${item.sinIngredientes.join(", ")}</div>` : ""}
-                ${item.nota ? `<div class="cart-item-meta">📝 <em>"${item.nota}"</em></div>` : ""}
+                <h4>${escapeHtml(item.nombre)}</h4>
+                <div class="cart-item-meta">${item.variante ? escapeHtml(item.variante) + " • " : ""}$${Number(item.precio)} c/u</div>
+                ${item.sabores.length > 0 ? `<div class="cart-item-meta">🎨 <strong>Sabores:</strong> ${escapeHtml(item.sabores.join(", "))}</div>` : ""}
+                ${item.sinIngredientes.length > 0 ? `<div class="cart-item-removed">❌ Sin: ${escapeHtml(item.sinIngredientes.join(", "))}</div>` : ""}
+                ${item.nota ? `<div class="cart-item-meta">📝 <em>"${escapeHtml(item.nota)}"</em></div>` : ""}
             </div>
             <div class="qty-stepper" style="padding:4px 8px; gap:8px;">
-                <button onclick="changeCartQty(${idx}, -1)">-</button>
+                <button type="button" onclick="changeCartQty(${idx}, -1)">-</button>
                 <strong>${item.qty}</strong>
-                <button onclick="changeCartQty(${idx}, 1)">+</button>
+                <button type="button" onclick="changeCartQty(${idx}, 1)">+</button>
             </div>
         </div>
     `).join("");
@@ -2541,9 +2791,19 @@ function populateCheckoutOptions() {
     if (pay.tarjeta) payOpts += `<option value="Tarjeta">💳 Tarjeta</option>`;
     paySel.innerHTML = payOpts || `<option value="Efectivo">💵 Efectivo</option>`;
 
-    document.getElementById("driverTip").value = srv.propinaSugerida || 0;
+    const allowedTips = [0, 5, 10, 15];
+    const defaultPercent = allowedTips.includes(Number(srv.propinaSugerida)) ? Number(srv.propinaSugerida) : 0;
+    selectTipPercent(defaultPercent, false);
     updateCheckoutFields();
 }
+
+window.selectTipPercent = function (percent, refreshTotals = true) {
+    selectedTipPercent = Number(percent) || 0;
+    document.querySelectorAll("#tipPercentOptions .tip-pill").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.dataset.percent) === selectedTipPercent);
+    });
+    if (refreshTotals) renderCartTotals();
+};
 
 window.updateCheckoutFields = function () {
     const type = document.getElementById("deliveryType").value;
@@ -2558,24 +2818,40 @@ window.renderCartTotals = function () {
     const subtotal = cart.reduce((sum, item) => sum + (item.precio * item.qty), 0);
     const type = document.getElementById("deliveryType").value;
     const srv = siteConfig.servicios || DEFAULT_SITE_CONFIG.servicios;
-    const shipping = 0;
-    const tip = (type === "Servicio a domicilio") ? Math.max(0, Number(document.getElementById("driverTip").value || 0)) : 0;
+    const shipping = (type === "Servicio a domicilio") ? Math.max(0, Number(srv.costoEnvio || 0)) : 0;
+    const tip = (type === "Servicio a domicilio" && selectedTipPercent > 0)
+        ? Math.round((subtotal * selectedTipPercent) / 100)
+        : 0;
     const total = subtotal + shipping + tip;
 
     document.getElementById("checkoutBreakdown").innerHTML = `
         <div class="summary-line"><span>Subtotal productos:</span><strong>$${subtotal}</strong></div>
         ${shipping > 0 ? `<div class="summary-line"><span>Costo de envío:</span><strong>$${shipping}</strong></div>` : ""}
-        ${tip > 0 ? `<div class="summary-line"><span>Propina repartidor:</span><strong>$${tip}</strong></div>` : ""}
+        ${tip > 0 ? `<div class="summary-line"><span>Propina repartidor (${selectedTipPercent}%):</span><strong>$${tip}</strong></div>` : ""}
         <div class="summary-line total"><span>Total a pagar:</span><span>$${total}</span></div>
     `;
-    return { subtotal, shipping, tip, total };
+    return { subtotal, shipping, tip, tipPercent: selectedTipPercent, total };
 };
+
+function openWhatsAppUrl(phone, text) {
+    const cleanPhone = String(phone || DEFAULT_SITE_CONFIG.whatsapp).replace(/\D/g, "");
+    const encoded = encodeURIComponent(text);
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    const waUrl = isIOS
+        ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`
+        : `https://wa.me/${cleanPhone}?text=${encoded}`;
+
+    // En iOS Safari, window.open tras operaciones async es bloqueado; location.href garantiza abrir WhatsApp
+    window.location.href = waUrl;
+}
 
 window.processAndSendOrder = async function () {
     if (cart.length === 0) return;
 
     if (!siteConfig.abierto && siteConfig.bloquearSiCerrado) {
-        alert("Lo sentimos, el restaurante se encuentra CERRADO en este momento.");
+        showToast("🔴 Lo sentimos, el restaurante está CERRADO en este momento.");
         return;
     }
 
@@ -2587,13 +2863,28 @@ window.processAndSendOrder = async function () {
     const notes = document.getElementById("orderNotes").value.trim();
     const srv = siteConfig.servicios || DEFAULT_SITE_CONFIG.servicios;
 
-    if (!name) { alert("Por favor escribe tu nombre."); return; }
-    if (delivery === "Servicio a domicilio" && !address) { alert("Por favor escribe tu dirección de entrega."); return; }
-    if (delivery === "Comer en cafetería" && srv.pedirMesa && !tableNum) { alert("Por favor indica tu número de mesa."); return; }
+    if (!name) {
+        showToast("⚠️ Por favor escribe tu nombre.");
+        document.getElementById("clientName").focus();
+        return;
+    }
+    if (delivery === "Servicio a domicilio" && !address) {
+        showToast("⚠️ Por favor escribe tu dirección de entrega.");
+        document.getElementById("clientAddress").focus();
+        return;
+    }
+    if (delivery === "Comer en cafetería" && srv.pedirMesa && !tableNum) {
+        showToast("⚠️ Por favor indica tu número de mesa.");
+        document.getElementById("tableNumber").focus();
+        return;
+    }
 
-    const { subtotal, shipping, tip, total } = renderCartTotals();
-    const orderHash = JSON.stringify({ name, cart, delivery, total });
-    if (orderHash === lastOrderSubmitHash) return;
+    const { subtotal, shipping, tip, tipPercent, total } = renderCartTotals();
+    const orderHash = JSON.stringify({ name, cart, delivery, address, tableNum, payMethod, notes, total });
+    if (orderHash === lastOrderSubmitHash) {
+        showToast("⏳ Este pedido ya fue enviado hace unos segundos.");
+        return;
+    }
     lastOrderSubmitHash = orderHash;
     setTimeout(() => { lastOrderSubmitHash = ""; }, 10000);
 
@@ -2618,6 +2909,7 @@ window.processAndSendOrder = async function () {
         subtotal,
         costoEnvio: shipping,
         propina: tip,
+        propinaPorcentaje: delivery === "Servicio a domicilio" ? tipPercent : 0,
         total,
         tipoServicio: delivery,
         direccion: delivery === "Servicio a domicilio" ? address : "",
@@ -2630,8 +2922,28 @@ window.processAndSendOrder = async function () {
     const existsLocal = orders.some(o => o.numeroPedido === orderNumber);
     if (!existsLocal) {
         orders.unshift(orderRecord);
-        localStorage.setItem("rr_orders", JSON.stringify(orders));
+        safeWriteStorage("rr_orders", orders);
+        if (isAdminAuthenticated) refreshAdminAnalyticsAndLists();
     }
+
+    let msg = `Hola *${siteConfig.restaurante}* ☕🌹\n*Pedido #${orderNumber}*\n\n`;
+    cart.forEach(item => {
+        msg += `• *${item.qty}x ${item.nombre}*${item.variante ? ` (${item.variante})` : ""} — $${item.precio * item.qty}\n`;
+        if (item.sabores.length > 0) msg += `   ↳ Sabores: ${item.sabores.join(", ")}\n`;
+        if (item.sinIngredientes.length > 0) msg += `   ↳ *SIN:* ${item.sinIngredientes.join(", ")}\n`;
+        if (item.nota) msg += `   ↳ Nota: ${item.nota}\n`;
+    });
+
+    msg += `\n*Subtotal:* $${subtotal}\n`;
+    if (shipping > 0) msg += `*Envío:* $${shipping}\n`;
+    if (tip > 0) msg += `*Propina repartidor (${tipPercent}%):* $${tip}\n`;
+    msg += `*TOTAL:* $${total}\n`;
+    msg += `*Pago:* ${payMethod}\n`;
+    msg += `*Cliente:* ${name}\n`;
+    msg += `*Servicio:* ${delivery}\n`;
+    if (delivery === "Servicio a domicilio") msg += `*Dirección:* ${address}\n`;
+    if (delivery === "Comer en cafetería" && tableNum) msg += `*Mesa:* ${tableNum}\n`;
+    if (notes) msg += `*Notas:* ${notes}\n`;
 
     if (firebaseReady && db) {
         try {
@@ -2641,49 +2953,11 @@ window.processAndSendOrder = async function () {
         }
     }
 
-    let msg = `Hola *${siteConfig.restaurante}* ☕🌹
-*Pedido #${orderNumber}*
-
-`;
-    cart.forEach(item => {
-        msg += `• *${item.qty}x ${item.nombre}*${item.variante ? ` (${item.variante})` : ""} — $${item.precio * item.qty}
-`;
-        if (item.sabores.length > 0) msg += `   ↳ Sabores: ${item.sabores.join(", ")}
-`;
-        if (item.sinIngredientes.length > 0) msg += `   ↳ *SIN:* ${item.sinIngredientes.join(", ")}
-`;
-        if (item.nota) msg += `   ↳ Nota: ${item.nota}
-`;
-    });
-
-    msg += `
-*Subtotal:* $${subtotal}
-`;
-    if (shipping > 0) msg += `*Envío:* $${shipping}
-`;
-    if (tip > 0) msg += `*Propina repartidor:* $${tip}
-`;
-    msg += `*TOTAL:* $${total}
-`;
-    msg += `*Pago:* ${payMethod}
-`;
-    msg += `*Cliente:* ${name}
-`;
-    msg += `*Servicio:* ${delivery}
-`;
-    if (delivery === "Servicio a domicilio") msg += `*Dirección:* ${address}
-`;
-    if (delivery === "Comer en cafetería" && tableNum) msg += `*Mesa:* ${tableNum}
-`;
-    if (notes) msg += `*Notas:* ${notes}
-`;
-
     cart = [];
     updateCartUI();
     closeModal("cartModal");
 
-    const url = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
+    openWhatsAppUrl(siteConfig.whatsapp, msg);
 };
 
 function refreshAdminAnalyticsAndLists() {
@@ -2694,10 +2968,10 @@ function refreshAdminAnalyticsAndLists() {
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
     const validOrders = orders.filter(o => o.estado !== "Cancelado");
-    const dayOrders = validOrders.filter(o => o.timestamp >= startOfDay);
-    const yesterdayOrders = validOrders.filter(o => o.timestamp >= startOfYesterday && o.timestamp < startOfDay);
-    const weekOrders = validOrders.filter(o => o.timestamp >= startOfWeek);
-    const monthOrders = validOrders.filter(o => o.timestamp >= startOfMonth);
+    const dayOrders = validOrders.filter(o => Number(o.timestamp) >= startOfDay);
+    const yesterdayOrders = validOrders.filter(o => Number(o.timestamp) >= startOfYesterday && Number(o.timestamp) < startOfDay);
+    const weekOrders = validOrders.filter(o => Number(o.timestamp) >= startOfWeek);
+    const monthOrders = validOrders.filter(o => Number(o.timestamp) >= startOfMonth);
 
     const sumTotal = (arr) => arr.reduce((acc, o) => acc + Number(o.total || 0), 0);
     const daySum = sumTotal(dayOrders);
@@ -2723,6 +2997,7 @@ function refreshAdminAnalyticsAndLists() {
     const productCounts = {};
     validOrders.forEach(o => {
         (o.items || []).forEach(it => {
+            if (!it || !it.nombre) return;
             productCounts[it.nombre] = (productCounts[it.nombre] || 0) + Number(it.cantidad || 1);
         });
     });
@@ -2731,7 +3006,7 @@ function refreshAdminAnalyticsAndLists() {
         ? `<p style="color:#64748B; font-size:0.85rem;">Aún no hay ventas registradas.</p>`
         : topArr.map(([name, qty], i) => `
             <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F1F5F9; font-size:0.88rem;">
-                <span><strong>#${i + 1}</strong> ${name}</span>
+                <span><strong>#${i + 1}</strong> ${escapeHtml(name)}</span>
                 <span style="background:#FEF3C7; color:#B45309; padding:2px 8px; border-radius:99px; font-weight:800;">${qty} vendidos</span>
             </div>
         `).join("");
@@ -2754,12 +3029,18 @@ function renderSalesChart() {
         const end = start + 86400000;
         labels.push(d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric" }));
         const totalDay = orders
-            .filter(o => o.estado !== "Cancelado" && o.timestamp >= start && o.timestamp < end)
+            .filter(o => o.estado !== "Cancelado" && Number(o.timestamp) >= start && Number(o.timestamp) < end)
             .reduce((s, o) => s + Number(o.total || 0), 0);
         values.push(totalDay);
     }
 
-    if (salesChartInstance) salesChartInstance.destroy();
+    if (salesChartInstance) {
+        salesChartInstance.destroy();
+        salesChartInstance = null;
+    }
+
+    const primaryColor = getComputedStyle(document.documentElement).getPropertyValue("--rose-pop").trim() || "#E11D48";
+
     salesChartInstance = new Chart(ctx, {
         type: "bar",
         data: {
@@ -2767,7 +3048,7 @@ function renderSalesChart() {
             datasets: [{
                 label: "Ventas ($ MXN)",
                 data: values,
-                backgroundColor: "#E11D48",
+                backgroundColor: primaryColor,
                 borderRadius: 8
             }]
         },
@@ -2789,34 +3070,36 @@ window.renderAdminOrders = function () {
         return;
     }
 
-    wrap.innerHTML = list.map((o, idx) => {
-        const stClass = "st-" + o.estado.replace(/\s+/g, "-");
+    wrap.innerHTML = list.map((o) => {
+        const realIdx = orders.findIndex(item => (item.docId || item.numeroPedido) === (o.docId || o.numeroPedido));
+        const safeEstado = escapeHtml(o.estado || "Pendiente");
+        const stClass = "st-" + safeEstado.replace(/\s+/g, "-");
         return `
             <div class="kpi-card" style="border-left:4px solid var(--rose-pop);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong>#${o.numeroPedido}</strong>
-                    <span class="status-pill ${stClass}">${o.estado}</span>
+                    <strong>#${escapeHtml(o.numeroPedido)}</strong>
+                    <span class="status-pill ${stClass}">${safeEstado}</span>
                 </div>
                 <div style="font-size:0.8rem; color:#64748B; margin-bottom:8px;">
-                    🕒 ${o.fechaTexto} &bull; 👤 <strong>${o.cliente}</strong>
+                    🕒 ${escapeHtml(o.fechaTexto)} &bull; 👤 <strong>${escapeHtml(o.cliente)}</strong>
                 </div>
                 <div style="background:#F8FAFC; padding:8px 10px; border-radius:10px; font-size:0.82rem; margin-bottom:10px;">
                     ${(o.items || []).map(it => `
                         <div style="margin-bottom:4px;">
-                            <strong>${it.cantidad}x ${it.nombre}</strong> ${it.variante ? `(${it.variante})` : ""}
-                            ${it.sabores && it.sabores.length ? `<br><span style="color:#0284C7;">Sabores: ${it.sabores.join(", ")}</span>` : ""}
-                            ${it.sinIngredientes && it.sinIngredientes.length ? `<br><span style="color:#DC2626;">SIN: ${it.sinIngredientes.join(", ")}</span>` : ""}
-                            ${it.nota ? `<br><em>Nota: ${it.nota}</em>` : ""}
+                            <strong>${Number(it.cantidad || 1)}x ${escapeHtml(it.nombre)}</strong> ${it.variante ? `(${escapeHtml(it.variante)})` : ""}
+                            ${it.sabores && it.sabores.length ? `<br><span style="color:#0284C7;">Sabores: ${escapeHtml(it.sabores.join(", "))}</span>` : ""}
+                            ${it.sinIngredientes && it.sinIngredientes.length ? `<br><span style="color:#DC2626;">SIN: ${escapeHtml(it.sinIngredientes.join(", "))}</span>` : ""}
+                            ${it.nota ? `<br><em>Nota: ${escapeHtml(it.nota)}</em>` : ""}
                         </div>
                     `).join("")}
                 </div>
                 <div style="font-size:0.8rem; margin-bottom:10px;">
-                    <div><strong>Servicio:</strong> ${o.tipoServicio} ${o.mesa ? `(Mesa ${o.mesa})` : ""}</div>
-                    ${o.direccion ? `<div><strong>Dirección:</strong> ${o.direccion}</div>` : ""}
-                    <div><strong>Pago:</strong> ${o.metodoPago} | <strong>Subtotal:</strong> $${o.subtotal} ${o.propina ? `| <strong>Propina:</strong> $${o.propina}` : ""}</div>
-                    <div style="font-size:1rem; font-weight:800; color:#0F172A; margin-top:4px;">Total: $${o.total}</div>
+                    <div><strong>Servicio:</strong> ${escapeHtml(o.tipoServicio)} ${o.mesa ? `(Mesa ${escapeHtml(o.mesa)})` : ""}</div>
+                    ${o.direccion ? `<div><strong>Dirección:</strong> ${escapeHtml(o.direccion)}</div>` : ""}
+                    <div><strong>Pago:</strong> ${escapeHtml(o.metodoPago)} | <strong>Subtotal:</strong> $${Number(o.subtotal || 0)} ${Number(o.costoEnvio) > 0 ? `| <strong>Envío:</strong> $${Number(o.costoEnvio)}` : ""} ${Number(o.propina) > 0 ? `| <strong>Propina:</strong> $${Number(o.propina)}` : ""}</div>
+                    <div style="font-size:1rem; font-weight:800; color:#0F172A; margin-top:4px;">Total: $${Number(o.total || 0)}</div>
                 </div>
-                <select class="note-input" style="padding:7px;" onchange="updateOrderStatus('${o.docId || o.numeroPedido}', ${idx}, this.value)">
+                <select class="note-input" style="padding:7px;" onchange="updateOrderStatus('${escapeJsArg(o.docId || o.numeroPedido)}', ${realIdx}, this.value)">
                     ${["Pendiente", "Confirmado", "En preparación", "Listo para entregar", "Completado", "Cancelado"].map(st => `
                         <option value="${st}" ${o.estado === st ? "selected" : ""}>Estado: ${st}</option>
                     `).join("")}
@@ -2827,8 +3110,8 @@ window.renderAdminOrders = function () {
 };
 
 window.updateOrderStatus = async function (docId, idx, newStatus) {
-    if (orders[idx]) orders[idx].estado = newStatus;
-    localStorage.setItem("rr_orders", JSON.stringify(orders));
+    if (idx >= 0 && orders[idx]) orders[idx].estado = newStatus;
+    safeWriteStorage("rr_orders", orders);
     if (firebaseReady && db && docId) {
         await updateDoc(doc(db, "pedidos", docId), { estado: newStatus }).catch(err => console.error(err));
     }
@@ -2848,12 +3131,13 @@ window.renderSalesHistory = function () {
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
     const filtered = orders.filter(o => {
-        if (period === "day" && o.timestamp < startOfDay) return false;
-        if (period === "week" && o.timestamp < startOfWeek) return false;
-        if (period === "month" && o.timestamp < startOfMonth) return false;
-        if (exactDate && !(o.fechaISO || "").startsWith(exactDate)) return false;
+        const ts = Number(o.timestamp || 0);
+        if (period === "day" && ts < startOfDay) return false;
+        if (period === "week" && ts < startOfWeek) return false;
+        if (period === "month" && ts < startOfMonth) return false;
+        if (exactDate && !String(o.fechaISO || "").startsWith(exactDate)) return false;
         if (payFilter !== "Todos" && o.metodoPago !== payFilter) return false;
-        if (search && !o.numeroPedido.toLowerCase().includes(search) && !o.cliente.toLowerCase().includes(search)) return false;
+        if (search && !String(o.numeroPedido || "").toLowerCase().includes(search) && !String(o.cliente || "").toLowerCase().includes(search)) return false;
         return true;
     });
 
@@ -2861,32 +3145,58 @@ window.renderSalesHistory = function () {
     document.getElementById("histCount").textContent = filtered.length;
     document.getElementById("histTotalAmount").textContent = `$${totalSum}`;
 
-    document.getElementById("salesHistoryBody").innerHTML = filtered.map(o => `
-        <tr>
-            <td><strong>${o.numeroPedido}</strong></td>
-            <td>${o.fechaTexto}</td>
-            <td>${o.cliente}</td>
-            <td>${(o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(", ")}</td>
-            <td>${o.tipoServicio}</td>
-            <td>${o.metodoPago}</td>
-            <td><strong>$${o.total}</strong></td>
-            <td><span class="status-pill st-${o.estado.replace(/\s+/g, "-")}">${o.estado}</span></td>
-        </tr>
-    `).join("");
+    document.getElementById("salesHistoryBody").innerHTML = filtered.map(o => {
+        const safeEstado = escapeHtml(o.estado || "Pendiente");
+        return `
+            <tr>
+                <td><strong>${escapeHtml(o.numeroPedido)}</strong></td>
+                <td>${escapeHtml(o.fechaTexto)}</td>
+                <td>${escapeHtml(o.cliente)}</td>
+                <td>${escapeHtml((o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(", "))}</td>
+                <td>${escapeHtml(o.tipoServicio)}</td>
+                <td>${escapeHtml(o.metodoPago)}</td>
+                <td><strong>$${Number(o.total || 0)}</strong></td>
+                <td><span class="status-pill st-${safeEstado.replace(/\s+/g, "-")}">${safeEstado}</span></td>
+            </tr>
+        `;
+    }).join("");
 };
 
+function sanitizeCsvCell(val) {
+    const str = String(val ?? "").replace(/"/g, '""');
+    const safe = /^[=+\-@]/.test(str) ? "'" + str : str;
+    return `"${safe}"`;
+}
+
 window.exportSalesCSV = function () {
-    if (orders.length === 0) { alert("No hay ventas registradas para exportar."); return; }
+    if (orders.length === 0) {
+        showToast("⚠️ No hay ventas registradas para exportar.");
+        return;
+    }
     let csv = "NumeroPedido,Fecha,Cliente,Productos,Servicio,MetodoPago,Subtotal,Envio,Propina,Total,Estado\n";
     orders.forEach(o => {
-        const prods = (o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(" | ").replace(/,/g, " ");
-        csv += `"${o.numeroPedido}","${o.fechaTexto}","${o.cliente}","${prods}","${o.tipoServicio}","${o.metodoPago}",${o.subtotal},${o.costoEnvio || 0},${o.propina || 0},${o.total},"${o.estado}"\n`;
+        const prods = (o.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(" | ");
+        csv += [
+            sanitizeCsvCell(o.numeroPedido),
+            sanitizeCsvCell(o.fechaTexto),
+            sanitizeCsvCell(o.cliente),
+            sanitizeCsvCell(prods),
+            sanitizeCsvCell(o.tipoServicio),
+            sanitizeCsvCell(o.metodoPago),
+            Number(o.subtotal || 0),
+            Number(o.costoEnvio || 0),
+            Number(o.propina || 0),
+            Number(o.total || 0),
+            sanitizeCsvCell(o.estado)
+        ].join(",") + "\n";
     });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
+    const objectUrl = URL.createObjectURL(blob);
+    link.href = objectUrl;
     link.download = `Reporte_Ventas_RioRosa_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
 };
 
 window.renderAdminProducts = function () {
@@ -2895,34 +3205,39 @@ window.renderAdminProducts = function () {
     const currentFilter = catFilterSel.value || "Todas";
 
     catFilterSel.innerHTML = `<option value="Todas">Todas las categorías</option>` +
-        siteConfig.categoriasLista.map(c => `<option value="${c}" ${c === currentFilter ? "selected" : ""}>${c}</option>`).join("");
+        siteConfig.categoriasLista.map(c => `<option value="${escapeHtml(c)}" ${c === currentFilter ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
 
     const list = products.filter(p => {
         const matchCat = currentFilter === "Todas" || p.categoria === currentFilter;
-        const matchText = p.nombre.toLowerCase().includes(search) || (p.descripcion || "").toLowerCase().includes(search);
+        const matchText = !search ||
+            String(p.nombre || "").toLowerCase().includes(search) ||
+            String(p.descripcion || "").toLowerCase().includes(search);
         return matchCat && matchText;
     });
 
-    document.getElementById("admProductsBody").innerHTML = list.map(p => `
-        <tr>
-            <td><strong>#${p.orden || 1}</strong></td>
-            <td><strong>${p.nombre}</strong><br><small style="color:#64748B;">${(p.ingredientes || []).slice(0, 4).join(", ")}</small></td>
-            <td>${p.categoria}</td>
-            <td><strong>$${p.precio}</strong></td>
-            <td>
-                <button class="adm-btn ${p.agotado ? 'danger' : 'success'}" onclick="toggleSoldOut('${p.id}')">
-                    ${p.agotado ? '🚫 AGOTADO' : '✅ Disponible'}
-                </button>
-                <button class="adm-btn" onclick="toggleProductActive('${p.id}')">
-                    ${p.activo !== false ? '👁️ Visible' : '🙈 Oculto'}
-                </button>
-            </td>
-            <td style="white-space:nowrap;">
-                <button class="adm-btn primary" onclick="openProductEditor('${p.id}')">✏️ Editar</button>
-                <button class="adm-btn danger" onclick="deleteProduct('${p.id}')">🗑️</button>
-            </td>
-        </tr>
-    `).join("");
+    document.getElementById("admProductsBody").innerHTML = list.map(p => {
+        const safeId = escapeJsArg(p.id);
+        return `
+            <tr>
+                <td><strong>#${Number(p.orden) || 1}</strong></td>
+                <td><strong>${escapeHtml(p.nombre)}</strong><br><small style="color:#64748B;">${escapeHtml((p.ingredientes || []).slice(0, 4).join(", "))}</small></td>
+                <td>${escapeHtml(p.categoria)}</td>
+                <td><strong>$${Number(p.precio || 0)}</strong></td>
+                <td>
+                    <button type="button" class="adm-btn ${p.agotado ? 'danger' : 'success'}" onclick="toggleSoldOut('${safeId}')">
+                        ${p.agotado ? '🚫 AGOTADO' : '✅ Disponible'}
+                    </button>
+                    <button type="button" class="adm-btn" onclick="toggleProductActive('${safeId}')">
+                        ${p.activo !== false ? '👁️ Visible' : '🙈 Oculto'}
+                    </button>
+                </td>
+                <td style="white-space:nowrap;">
+                    <button type="button" class="adm-btn primary" onclick="openProductEditor('${safeId}')">✏️ Editar</button>
+                    <button type="button" class="adm-btn danger" id="del-btn-${safeId}" onclick="deleteProduct('${safeId}', this)">🗑️</button>
+                </td>
+            </tr>
+        `;
+    }).join("");
 };
 
 window.toggleSoldOut = async function (id) {
@@ -2943,7 +3258,7 @@ window.toggleProductActive = async function (id) {
 
 window.openProductEditor = function (id) {
     const catSel = document.getElementById("editProdCategory");
-    catSel.innerHTML = siteConfig.categoriasLista.map(c => `<option value="${c}">${c}</option>`).join("");
+    catSel.innerHTML = siteConfig.categoriasLista.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
 
     if (!id) {
         document.getElementById("prodEditorTitle").textContent = "➕ Nuevo Producto";
@@ -2954,22 +3269,28 @@ window.openProductEditor = function (id) {
         document.getElementById("editProdDesc").value = "";
         document.getElementById("editProdIngredients").value = "";
         document.getElementById("editProdVariants").value = "";
+        document.getElementById("editProdCustomizable").checked = true;
         document.getElementById("editProdFeatured").checked = false;
         document.getElementById("editProdSoldOut").checked = false;
         document.getElementById("editProdActive").checked = true;
     } else {
         const p = products.find(x => x.id === id);
+        if (!p) return;
         document.getElementById("prodEditorTitle").textContent = "✏️ Editar Producto";
         document.getElementById("editProdId").value = p.id;
-        document.getElementById("editProdName").value = p.nombre;
-        catSel.value = p.categoria;
-        document.getElementById("editProdPrice").value = p.precio;
-        document.getElementById("editProdOrder").value = p.orden || 1;
+        document.getElementById("editProdName").value = p.nombre || "";
+        if (!siteConfig.categoriasLista.includes(p.categoria) && p.categoria) {
+            catSel.innerHTML += `<option value="${escapeHtml(p.categoria)}">${escapeHtml(p.categoria)}</option>`;
+        }
+        catSel.value = p.categoria || siteConfig.categoriasLista[0] || "";
+        document.getElementById("editProdPrice").value = Number(p.precio || 0);
+        document.getElementById("editProdOrder").value = Number(p.orden) || 1;
         document.getElementById("editProdDesc").value = p.descripcion || "";
         document.getElementById("editProdIngredients").value = (p.ingredientes || []).join(", ");
         document.getElementById("editProdVariants").value = (p.variantes || []).map(v => `${v.nombre}:${v.precio}`).join(", ");
-        document.getElementById("editProdFeatured").checked = !!p.destacado;
-        document.getElementById("editProdSoldOut").checked = !!p.agotado;
+        document.getElementById("editProdCustomizable").checked = p.personalizable !== false;
+        document.getElementById("editProdFeatured").checked = Boolean(p.destacado);
+        document.getElementById("editProdSoldOut").checked = Boolean(p.agotado);
         document.getElementById("editProdActive").checked = p.activo !== false;
     }
     document.getElementById("prodEditorModal").classList.add("open");
@@ -2979,21 +3300,24 @@ window.saveProductFromModal = async function () {
     const id = document.getElementById("editProdId").value || ("prod-" + Date.now());
     const nombre = document.getElementById("editProdName").value.trim();
     const categoria = document.getElementById("editProdCategory").value;
-    const precio = Number(document.getElementById("editProdPrice").value);
-    const orden = Number(document.getElementById("editProdOrder").value) || 1;
+    const rawPrice = document.getElementById("editProdPrice").value;
+    const precio = Number(rawPrice);
+    const orden = Math.max(1, Number(document.getElementById("editProdOrder").value) || 1);
     const descripcion = document.getElementById("editProdDesc").value.trim();
     const ingRaw = document.getElementById("editProdIngredients").value.trim();
     const varRaw = document.getElementById("editProdVariants").value.trim();
 
-    if (!nombre || isNaN(precio)) {
-        alert("El nombre y el precio son obligatorios.");
+    if (!nombre || rawPrice === "" || isNaN(precio) || precio < 0) {
+        showToast("⚠️ El nombre y un precio válido son obligatorios.");
         return;
     }
 
     const ingredientes = ingRaw ? ingRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
     const variantes = varRaw ? varRaw.split(",").map(pair => {
-        const [vName, vPrice] = pair.split(":");
-        return { nombre: (vName || "").trim(), precio: Number(vPrice || precio) };
+        const colonIdx = pair.indexOf(":");
+        const vName = colonIdx >= 0 ? pair.slice(0, colonIdx).trim() : pair.trim();
+        const vPrice = colonIdx >= 0 ? Number(pair.slice(colonIdx + 1).trim()) : precio;
+        return { nombre: vName, precio: isNaN(vPrice) ? precio : vPrice };
     }).filter(v => v.nombre) : [];
 
     const existing = products.find(p => p.id === id) || {};
@@ -3007,6 +3331,7 @@ window.saveProductFromModal = async function () {
         descripcion,
         ingredientes,
         variantes,
+        personalizable: document.getElementById("editProdCustomizable").checked,
         destacado: document.getElementById("editProdFeatured").checked,
         agotado: document.getElementById("editProdSoldOut").checked,
         activo: document.getElementById("editProdActive").checked
@@ -3015,7 +3340,7 @@ window.saveProductFromModal = async function () {
     const idx = products.findIndex(p => p.id === id);
     if (idx >= 0) products[idx] = updated;
     else products.push(updated);
-    products.sort((a, b) => (a.orden || 999) - (b.orden || 999));
+    products.sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
 
     await persistProduct(updated);
     closeModal("prodEditorModal");
@@ -3023,7 +3348,7 @@ window.saveProductFromModal = async function () {
 };
 
 async function persistProduct(prod) {
-    localStorage.setItem("rr_products", JSON.stringify(products));
+    safeWriteStorage("rr_products", products);
     renderCategories();
     renderMenu();
     renderAdminProducts();
@@ -3032,10 +3357,21 @@ async function persistProduct(prod) {
     }
 }
 
-window.deleteProduct = async function (id) {
-    if (!confirm("¿Eliminar este producto permanentemente?")) return;
+window.deleteProduct = async function (id, btnEl) {
+    if (btnEl && btnEl.dataset.armed !== "1") {
+        btnEl.dataset.armed = "1";
+        btnEl.textContent = "¿Confirmar?";
+        setTimeout(() => {
+            if (btnEl && btnEl.isConnected) {
+                btnEl.dataset.armed = "";
+                btnEl.textContent = "🗑️";
+            }
+        }, 3000);
+        return;
+    }
+
     products = products.filter(p => p.id !== id);
-    localStorage.setItem("rr_products", JSON.stringify(products));
+    safeWriteStorage("rr_products", products);
     renderCategories();
     renderMenu();
     renderAdminProducts();
@@ -3053,36 +3389,83 @@ window.openCategoryManager = function () {
 function renderCategoryManagerList() {
     document.getElementById("catManagerList").innerHTML = siteConfig.categoriasLista.map((c, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #E2E8F0; gap:8px;">
-            <input type="text" class="note-input" style="padding:6px 10px;" value="${c}" onchange="renameCategory(${idx}, this.value)">
-            <button class="adm-btn danger" onclick="removeCategory(${idx})">✕</button>
+            <input type="text" class="note-input" style="padding:6px 10px;" value="${escapeHtml(c)}" onchange="renameCategory(${idx}, this.value)">
+            <button type="button" class="adm-btn danger" onclick="removeCategory(${idx})">✕</button>
         </div>
     `).join("");
 }
 
 window.addNewCategory = async function () {
     const val = document.getElementById("newCatName").value.trim();
-    if (!val || siteConfig.categoriasLista.includes(val)) return;
+    if (!val) return;
+    if (siteConfig.categoriasLista.includes(val)) {
+        showToast("⚠️ Esa categoría ya existe");
+        return;
+    }
     siteConfig.categoriasLista.push(val);
     document.getElementById("newCatName").value = "";
     await saveSiteConfigToDb();
     renderCategoryManagerList();
+    renderAdminProducts();
     showToast("✅ Categoría agregada");
 };
 
 window.renameCategory = async function (idx, newName) {
     const oldName = siteConfig.categoriasLista[idx];
-    newName = newName.trim();
+    newName = String(newName || "").trim();
     if (!newName || oldName === newName) return;
+    if (siteConfig.categoriasLista.includes(newName)) {
+        showToast("⚠️ Ya existe una categoría con ese nombre");
+        renderCategoryManagerList();
+        return;
+    }
     siteConfig.categoriasLista[idx] = newName;
-    products.forEach(p => { if (p.categoria === oldName) p.categoria = newName; });
+    if (activeCategory === oldName) activeCategory = newName;
+    let changedProds = false;
+    products.forEach(p => {
+        if (p.categoria === oldName) {
+            p.categoria = newName;
+            changedProds = true;
+        }
+    });
+    if (changedProds) {
+        safeWriteStorage("rr_products", products);
+        if (firebaseReady && db) {
+            for (const p of products.filter(x => x.categoria === newName)) {
+                await setDoc(doc(db, "productos", p.id), p).catch(err => console.error(err));
+            }
+        }
+    }
     await saveSiteConfigToDb();
+    renderAdminProducts();
     showToast("✅ Categoría renombrada");
 };
 
 window.removeCategory = async function (idx) {
+    const removedCat = siteConfig.categoriasLista[idx];
+    if (!removedCat) return;
     siteConfig.categoriasLista.splice(idx, 1);
+    const fallbackCat = siteConfig.categoriasLista[0] || "General";
+    if (!siteConfig.categoriasLista.includes(fallbackCat)) {
+        siteConfig.categoriasLista.unshift(fallbackCat);
+    }
+    if (activeCategory === removedCat) activeCategory = "Todos";
+
+    const affected = products.filter(p => p.categoria === removedCat);
+    if (affected.length > 0) {
+        affected.forEach(p => { p.categoria = fallbackCat; });
+        safeWriteStorage("rr_products", products);
+        if (firebaseReady && db) {
+            for (const p of affected) {
+                await setDoc(doc(db, "productos", p.id), p).catch(err => console.error(err));
+            }
+        }
+    }
+
     await saveSiteConfigToDb();
     renderCategoryManagerList();
+    renderAdminProducts();
+    showToast(`🗑️ Categoría "${removedCat}" eliminada`);
 };
 
 window.renderAdminPromotions = function () {
@@ -3095,15 +3478,15 @@ window.renderAdminPromotions = function () {
         <div class="kpi-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span class="status-pill ${pr.activa ? 'st-Completado' : 'st-Cancelado'}">${pr.activa ? 'ACTIVA' : 'INACTIVA'}</span>
-                <strong>${pr.descuento || ''}</strong>
+                <strong>${escapeHtml(pr.descuento || '')}</strong>
             </div>
-            <h4>${pr.titulo}</h4>
-            <p style="font-size:0.82rem; color:#64748B; margin:4px 0 8px;">${pr.descripcion || ''}</p>
-            <small style="display:block; color:#475569; margin-bottom:10px;">Vigencia: ${pr.inicio || 'Siempre'} al ${pr.fin || 'Indefinido'}</small>
+            <h4>${escapeHtml(pr.titulo)}</h4>
+            <p style="font-size:0.82rem; color:#64748B; margin:4px 0 8px;">${escapeHtml(pr.descripcion || '')}</p>
+            <small style="display:block; color:#475569; margin-bottom:10px;">Vigencia: ${escapeHtml(pr.inicio || 'Siempre')} al ${escapeHtml(pr.fin || 'Indefinido')}</small>
             <div style="display:flex; gap:6px;">
-                <button class="adm-btn" onclick="togglePromoActive(${idx})">${pr.activa ? 'Pausar' : 'Activar'}</button>
-                <button class="adm-btn primary" onclick="openPromoModal(${idx})">Editar</button>
-                <button class="adm-btn danger" onclick="deletePromo(${idx})">Eliminar</button>
+                <button type="button" class="adm-btn" onclick="togglePromoActive(${idx})">${pr.activa ? 'Pausar' : 'Activar'}</button>
+                <button type="button" class="adm-btn primary" onclick="openPromoModal(${idx})">Editar</button>
+                <button type="button" class="adm-btn danger" onclick="deletePromo(${idx})">Eliminar</button>
             </div>
         </div>
     `).join("");
@@ -3121,14 +3504,15 @@ window.openPromoModal = function (idx) {
         document.getElementById("promoActive").checked = true;
     } else {
         const pr = promotions[idx];
+        if (!pr) return;
         document.getElementById("promoModalTitle").textContent = "Editar Promoción";
         document.getElementById("editPromoId").value = idx;
-        document.getElementById("promoTitle").value = pr.titulo;
+        document.getElementById("promoTitle").value = pr.titulo || "";
         document.getElementById("promoDesc").value = pr.descripcion || "";
         document.getElementById("promoBadge").value = pr.descuento || "";
         document.getElementById("promoStart").value = pr.inicio || "";
         document.getElementById("promoEnd").value = pr.fin || "";
-        document.getElementById("promoActive").checked = !!pr.activa;
+        document.getElementById("promoActive").checked = Boolean(pr.activa);
     }
     document.getElementById("promoModal").classList.add("open");
 };
@@ -3136,7 +3520,10 @@ window.openPromoModal = function (idx) {
 window.savePromoFromModal = async function () {
     const idxStr = document.getElementById("editPromoId").value;
     const titulo = document.getElementById("promoTitle").value.trim();
-    if (!titulo) { alert("Escribe el título de la promoción."); return; }
+    if (!titulo) {
+        showToast("⚠️ Escribe el título de la promoción.");
+        return;
+    }
 
     const item = {
         titulo,
@@ -3156,18 +3543,20 @@ window.savePromoFromModal = async function () {
 };
 
 window.togglePromoActive = async function (idx) {
+    if (!promotions[idx]) return;
     promotions[idx].activa = !promotions[idx].activa;
     await savePromotionsToDb();
 };
 
 window.deletePromo = async function (idx) {
+    if (idx < 0 || !promotions[idx]) return;
     promotions.splice(idx, 1);
     await savePromotionsToDb();
     showToast("🗑️ Promoción eliminada");
 };
 
 async function savePromotionsToDb() {
-    localStorage.setItem("rr_promotions", JSON.stringify(promotions));
+    safeWriteStorage("rr_promotions", promotions);
     renderPublicPromotions();
     renderAdminPromotions();
     if (firebaseReady && db) {
@@ -3176,8 +3565,8 @@ async function savePromotionsToDb() {
 }
 
 function loadAdminConfigForms() {
-    document.getElementById("cfgIsOpen").checked = !!siteConfig.abierto;
-    document.getElementById("cfgOpenLabel").textContent = siteConfig.abierto ? "🟢 RESTAURANTE ABIERTO" : "🔴 RESTAURANTE CERRADO";
+    document.getElementById("cfgIsOpen").checked = Boolean(siteConfig.abierto);
+    updateOpenSwitchLabel();
     document.getElementById("cfgName").value = siteConfig.restaurante || "";
     document.getElementById("cfgTagline").value = siteConfig.eslogan || "";
     document.getElementById("cfgWhatsapp").value = siteConfig.whatsapp || "";
@@ -3188,20 +3577,22 @@ function loadAdminConfigForms() {
     document.getElementById("cfgDays").value = siteConfig.diasServicio || "";
     document.getElementById("cfgSocial").value = siteConfig.redes || "";
     document.getElementById("cfgDesc").value = siteConfig.descripcion || "";
-    document.getElementById("cfgBlockWhenClosed").checked = !!siteConfig.bloquearSiCerrado;
+    document.getElementById("cfgBlockWhenClosed").checked = Boolean(siteConfig.bloquearSiCerrado);
 
     const srv = siteConfig.servicios || DEFAULT_SITE_CONFIG.servicios;
-    document.getElementById("srvDeliveryEnabled").checked = !!srv.domicilioActivo;
-    document.getElementById("srvDeliveryCost").value = srv.costoEnvio || 0;
-    document.getElementById("srvSuggestedTip").value = srv.propinaSugerida || 0;
-    document.getElementById("srvDineInEnabled").checked = !!srv.comerEnLocalActivo;
-    document.getElementById("srvTableNumberEnabled").checked = !!srv.pedirMesa;
-    document.getElementById("srvPickupEnabled").checked = !!srv.recogerActivo;
+    document.getElementById("srvDeliveryEnabled").checked = Boolean(srv.domicilioActivo);
+    document.getElementById("srvDeliveryCost").value = Number(srv.costoEnvio || 0);
+    const allowedTips = ["0", "5", "10", "15"];
+    const tipVal = String(srv.propinaSugerida ?? 0);
+    document.getElementById("srvSuggestedTip").value = allowedTips.includes(tipVal) ? tipVal : "0";
+    document.getElementById("srvDineInEnabled").checked = Boolean(srv.comerEnLocalActivo);
+    document.getElementById("srvTableNumberEnabled").checked = Boolean(srv.pedirMesa);
+    document.getElementById("srvPickupEnabled").checked = Boolean(srv.recogerActivo);
 
     const pay = siteConfig.pagos || DEFAULT_SITE_CONFIG.pagos;
-    document.getElementById("payCash").checked = !!pay.efectivo;
-    document.getElementById("payTransfer").checked = !!pay.transferencia;
-    document.getElementById("payCard").checked = !!pay.tarjeta;
+    document.getElementById("payCash").checked = Boolean(pay.efectivo);
+    document.getElementById("payTransfer").checked = Boolean(pay.transferencia);
+    document.getElementById("payCard").checked = Boolean(pay.tarjeta);
 
     const ap = siteConfig.apariencia || DEFAULT_SITE_CONFIG.apariencia;
     document.getElementById("uiPrimaryColor").value = ap.primaryColor || "#E11D48";
@@ -3219,7 +3610,8 @@ window.saveRestaurantConfig = async function () {
     siteConfig.whatsapp = document.getElementById("cfgWhatsapp").value.trim();
     siteConfig.telefonoVisible = document.getElementById("cfgPhone").value.trim();
     siteConfig.direccion = document.getElementById("cfgAddress").value.trim();
-    siteConfig.googleMapsUrl = document.getElementById("cfgMapsUrl").value.trim() || DEFAULT_SITE_CONFIG.googleMapsUrl;
+    const rawMaps = document.getElementById("cfgMapsUrl").value.trim();
+    siteConfig.googleMapsUrl = /^https?:\/\//i.test(rawMaps) ? rawMaps : DEFAULT_SITE_CONFIG.googleMapsUrl;
     siteConfig.horarios = document.getElementById("cfgHours").value.trim();
     siteConfig.diasServicio = document.getElementById("cfgDays").value.trim();
     siteConfig.redes = document.getElementById("cfgSocial").value.trim();
@@ -3234,8 +3626,8 @@ window.saveRestaurantConfig = async function () {
 window.saveServicesAndPayments = async function () {
     siteConfig.servicios = {
         domicilioActivo: document.getElementById("srvDeliveryEnabled").checked,
-        costoEnvio: Number(document.getElementById("srvDeliveryCost").value || 0),
-        propinaSugerida: Number(document.getElementById("srvSuggestedTip").value || 0),
+        costoEnvio: Math.max(0, Number(document.getElementById("srvDeliveryCost").value || 0)),
+        propinaSugerida: Math.max(0, Number(document.getElementById("srvSuggestedTip").value || 0)),
         comerEnLocalActivo: document.getElementById("srvDineInEnabled").checked,
         pedirMesa: document.getElementById("srvTableNumberEnabled").checked,
         recogerActivo: document.getElementById("srvPickupEnabled").checked
@@ -3246,6 +3638,7 @@ window.saveServicesAndPayments = async function () {
         tarjeta: document.getElementById("payCard").checked
     };
     await saveSiteConfigToDb();
+    if (cart.length > 0) populateCheckoutOptions();
     showToast("✅ Servicios y métodos de pago actualizados");
 };
 
@@ -3259,11 +3652,14 @@ window.saveAppearanceConfig = async function () {
         showDoodles: document.getElementById("uiShowDoodles").checked
     };
     await saveSiteConfigToDb();
+    if (document.getElementById("tab-dashboard").classList.contains("active")) {
+        renderSalesChart();
+    }
     showToast("✅ Apariencia del sitio actualizada");
 };
 
 async function saveSiteConfigToDb() {
-    localStorage.setItem("rr_siteConfig", JSON.stringify(siteConfig));
+    safeWriteStorage("rr_siteConfig", siteConfig);
     applyAllPublicUpdates();
     if (firebaseReady && db) {
         await setDoc(doc(db, "config", "general"), siteConfig).catch(err => console.error(err));
@@ -3271,7 +3667,8 @@ async function saveSiteConfigToDb() {
 }
 
 window.closeModal = function (modalId) {
-    document.getElementById(modalId).classList.remove("open");
+    const modal = document.getElementById(modalId);
+    if (modal) modal.classList.remove("open");
 };
 
 window.closeModalOutside = function (e, modalId) {
