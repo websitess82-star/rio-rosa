@@ -572,6 +572,91 @@
             border-color: var(--gold-main);
         }
 
+        /* Tarjeta de datos bancarios para Transferencia */
+        .bank-transfer-card {
+            display: none;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #121216 0%, #202026 100%);
+            border: 2px solid var(--gold-main);
+            border-radius: 16px;
+            padding: 14px 16px;
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(13, 13, 16, 0.18);
+        }
+        .bank-transfer-card.visible {
+            display: block;
+            animation: fadeInBank 0.22s ease;
+        }
+        @keyframes fadeInBank {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bank-card-header {
+            border-bottom: 1px dashed rgba(255, 209, 92, 0.35);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .bank-card-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            letter-spacing: 0.5px;
+        }
+        .bank-card-subtitle {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #FDA4AF;
+            letter-spacing: 0.8px;
+            margin-top: 2px;
+        }
+        .bank-detail-row {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .bank-detail-label {
+            color: #A1A1AA;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: block;
+        }
+        .bank-detail-value {
+            color: #FAFAFA;
+            font-weight: 700;
+        }
+        .bank-card-number-box {
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 209, 92, 0.45);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .bank-card-number {
+            font-family: monospace;
+            font-size: 1.02rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold-bright);
+        }
+        .btn-copy-card {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
+            color: var(--black-luxe);
+            border: none;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .btn-copy-card:hover { transform: translateY(-1px); }
+
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -705,6 +790,10 @@
             background: var(--rose-pop);
             color: white;
             border-color: var(--rose-pop);
+        }
+        .flavor-toggle:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .note-input {
@@ -1165,7 +1254,7 @@
                 <h3>📍 Ubicación y Contacto</h3>
                 <p id="locAddressText">C. 27 #14, entre 16 y 18, Guadalupe, 24460, Seybaplaya, Campeche, México.</p>
                 <div class="location-meta" id="locMetaDetails">
-                    <span>🕒 Mar - Dom: 6:00 PM - 11:00 PM</span>
+                    <span>🕒 Mar - Dom: 6:00 p. m. – 11:00 p. m. | Lunes: CERRADO</span>
                     <span>📱 982 129 2558</span>
                 </div>
             </div>
@@ -1185,7 +1274,7 @@
     </button>
 
     <div class="modal-overlay" id="customModal" onclick="closeModalOutside(event, 'customModal')">
-        <div class="modal-sheet">
+        <div class="modal-sheet" id="customModalSheet">
             <div class="modal-header">
                 <div>
                     <h3 id="custTitle">Producto</h3>
@@ -1228,22 +1317,22 @@
 
             <div class="custom-section" style="margin-top:14px;">
                 <label class="custom-label">👤 Tu Nombre *</label>
-                <input type="text" class="note-input" id="clientName" placeholder="Ej. Ian Vera">
+                <input type="text" class="note-input" id="clientName" placeholder="Ej. Ian Vera" oninput="saveCheckoutDraft()">
             </div>
 
             <div class="custom-section">
                 <label class="custom-label">🛵 Tipo de Servicio *</label>
-                <select class="note-input" id="deliveryType" onchange="updateCheckoutFields()"></select>
+                <select class="note-input" id="deliveryType" onchange="updateCheckoutFields(); saveCheckoutDraft();"></select>
             </div>
 
             <div class="custom-section" id="addressGroup" style="display: none;">
                 <label class="custom-label">📍 Dirección de entrega *</label>
-                <input type="text" class="note-input" id="clientAddress" placeholder="Calle, número, colonia y referencias">
+                <input type="text" class="note-input" id="clientAddress" placeholder="Calle, número, colonia y referencias" oninput="saveCheckoutDraft()">
             </div>
 
             <div class="custom-section" id="tableGroup" style="display: none;">
                 <label class="custom-label">🪑 Número de Mesa *</label>
-                <input type="text" class="note-input" id="tableNumber" placeholder="Ej. Mesa 4">
+                <input type="text" class="note-input" id="tableNumber" placeholder="Ej. Mesa 4" oninput="saveCheckoutDraft()">
             </div>
 
             <div class="custom-section" id="tipGroup" style="display: none;">
@@ -1258,12 +1347,37 @@
 
             <div class="custom-section">
                 <label class="custom-label">💳 Método de Pago *</label>
-                <select class="note-input" id="paymentMethod"></select>
+                <select class="note-input" id="paymentMethod" onchange="updatePaymentDetailsVisibility(); saveCheckoutDraft();"></select>
+
+                <!-- Interfaz visual desplegable con datos de transferencia -->
+                <div class="bank-transfer-card" id="bankTransferCard" aria-live="polite">
+                    <div class="bank-card-header">
+                        <div class="bank-card-title">RIO ROSA</div>
+                        <div class="bank-card-subtitle">DATOS PARA TRANSFERENCIA</div>
+                    </div>
+                    <div class="bank-detail-row">
+                        <span class="bank-detail-label">Titular:</span>
+                        <span class="bank-detail-value">Jesús Ortega Ramírez</span>
+                    </div>
+                    <div class="bank-detail-row">
+                        <span class="bank-detail-label">Banco:</span>
+                        <span class="bank-detail-value">Banorte</span>
+                    </div>
+                    <div class="bank-detail-row" style="margin-bottom:0;">
+                        <span class="bank-detail-label">Número de tarjeta:</span>
+                        <div class="bank-card-number-box">
+                            <span class="bank-card-number" id="bankCardNumberText">4189140095690771</span>
+                            <button type="button" class="btn-copy-card" id="btnCopyCardNumber" onclick="copyBankCardNumber()">
+                                📋 Copiar número
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="custom-section">
                 <label class="custom-label">💬 Notas generales <span class="custom-hint">(opcional)</span></label>
-                <input type="text" class="note-input" id="orderNotes" placeholder="Ej. Cubiertos, servilletas, pagaré con billete de $500...">
+                <input type="text" class="note-input" id="orderNotes" placeholder="Ej. Cubiertos, servilletas, pagaré con billete de $500..." oninput="saveCheckoutDraft()">
             </div>
 
             <div class="checkout-summary-box" id="checkoutBreakdown"></div>
@@ -1529,19 +1643,31 @@
                 <section id="tab-restaurante" class="adm-tab">
                     <div class="adm-panel-card">
                         <h3 style="margin-bottom:16px;">🏪 Información General y Estado del Local</h3>
-                        <div class="switch-row" style="background:#FEF2F2; border-color:#FECACA;">
+                        <div class="switch-row" style="background:#FEF2F2; border-color:#FECACA; flex-wrap:wrap; gap:10px;">
                             <div>
-                                <strong id="cfgOpenLabel" style="font-size:1rem;">🟢 RESTAURANTE ABIERTO</strong>
-                                <div style="font-size:0.8rem; color:#64748B;">Si lo apagas, se mostrará el aviso de CERRADO en el menú público</div>
+                                <strong id="cfgOpenLabel" style="font-size:1rem;">🕒 MODO AUTOMÁTICO (POR HORARIO)</strong>
+                                <div style="font-size:0.8rem; color:#64748B;">Elige si el local abre/cierra según el horario o si deseas forzarlo manualmente</div>
                             </div>
-                            <input type="checkbox" id="cfgIsOpen" style="width:24px; height:24px;" onchange="updateOpenSwitchLabel()">
+                            <select id="cfgStoreMode" class="note-input" style="max-width:255px; font-weight:700;" onchange="updateOpenSwitchLabel()">
+                                <option value="auto">🕒 Automático (Según Horario)</option>
+                                <option value="open">🟢 Abrir Manualmente (Forzar Abierto)</option>
+                                <option value="closed">🔴 Cerrar Manualmente (Forzar Cerrado)</option>
+                            </select>
                         </div>
                         <div class="switch-row">
                             <div>
                                 <strong>Bloquear pedidos cuando esté cerrado</strong>
-                                <div style="font-size:0.8rem; color:#64748B;">Impide enviar pedidos mientras el interruptor esté en CERRADO</div>
+                                <div style="font-size:0.8rem; color:#64748B;">Impide enviar pedidos mientras el restaurante esté cerrado</div>
                             </div>
                             <input type="checkbox" id="cfgBlockWhenClosed" style="width:20px; height:20px;">
+                        </div>
+
+                        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:14px; margin:14px 0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                                <strong style="font-size:0.92rem; color:#0F172A;">📅 Configuración de Horarios Semanales (Zona America/Merida)</strong>
+                                <button type="button" class="adm-btn dark" onclick="syncScheduleSummaryTexts()">🔄 Actualizar texto público con estos horarios</button>
+                            </div>
+                            <div id="weeklyScheduleEditor" style="display:flex; flex-direction:column; gap:8px;"></div>
                         </div>
 
                         <div class="form-grid-2" style="margin-top:14px;">
@@ -1570,11 +1696,11 @@
                                 <input type="url" id="cfgMapsUrl" class="note-input">
                             </div>
                             <div>
-                                <label class="custom-label">Horarios de Atención</label>
+                                <label class="custom-label">Texto Visible de Horarios</label>
                                 <input type="text" id="cfgHours" class="note-input">
                             </div>
                             <div>
-                                <label class="custom-label">Días de Servicio</label>
+                                <label class="custom-label">Texto Visible de Días de Servicio</label>
                                 <input type="text" id="cfgDays" class="note-input">
                             </div>
                             <div>
@@ -1873,6 +1999,21 @@ const GALERIA_IMAGENES = {
     juguito: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80"
 };
 
+const CATEGORY_EMOJIS = {
+    "Todos": "✨",
+    "Entradas y Ensaladas": "🍟",
+    "Alitas y Boneless": "🍗",
+    "Pizzas": "🍕",
+    "Hamburguesas": "🍔",
+    "Hotdogs": "🌭",
+    "Pastas": "🍝",
+    "Sushi": "🍣",
+    "Cortes": "🥩",
+    "Bebidas": "🥤",
+    "Cafés": "☕",
+    "Postres": "🍰"
+};
+
 const SECRET_ADMIN_COMMAND = "/adminriorosa1928";
 
 const ORDERED_CATEGORIES = [
@@ -1889,6 +2030,16 @@ const ORDERED_CATEGORIES = [
     "Postres"
 ];
 
+const DEFAULT_WEEKLY_SCHEDULE = {
+    Mon: { label: "Lunes", enabled: false, open: "18:00", close: "23:00" },
+    Tue: { label: "Martes", enabled: true, open: "18:00", close: "23:00" },
+    Wed: { label: "Miércoles", enabled: true, open: "18:00", close: "23:00" },
+    Thu: { label: "Jueves", enabled: true, open: "18:00", close: "23:00" },
+    Fri: { label: "Viernes", enabled: true, open: "18:00", close: "23:00" },
+    Sat: { label: "Sábado", enabled: true, open: "18:00", close: "23:00" },
+    Sun: { label: "Domingo", enabled: true, open: "18:00", close: "23:00" }
+};
+
 const DEFAULT_SITE_CONFIG = {
     restaurante: "Rio Rosa",
     eslogan: "Más que un café ☕✨",
@@ -1896,11 +2047,13 @@ const DEFAULT_SITE_CONFIG = {
     telefonoVisible: "982 129 2558",
     direccion: "C. 27 #14, entre 16 y 18, Guadalupe, 24460, Seybaplaya, Campeche, México.",
     googleMapsUrl: "https://maps.app.goo.gl/pQtCKkVW1GEfua2f8",
-    horarios: "Mar - Dom: 6:00 PM - 11:00 PM",
-    diasServicio: "Martes a Domingo",
+    horarios: "Mar - Dom: 6:00 p. m. – 11:00 p. m. | Lunes: CERRADO",
+    diasServicio: "Martes a Domingo (Lunes Cerrado)",
     redes: "@riorosacafe",
     descripcion: "Cafetería y cocina de especialidad.",
     abierto: true,
+    modoApertura: "auto",
+    horarioSemanal: structuredClone(DEFAULT_WEEKLY_SCHEDULE),
     bloquearSiCerrado: true,
     categoriasLista: [...ORDERED_CATEGORIES],
     servicios: {
@@ -1925,6 +2078,29 @@ const DEFAULT_SITE_CONFIG = {
         showDoodles: true
     }
 };
+
+const PERLAS_EXPLOSIVAS_EXTRA = {
+    titulo: "Perlas Explosivas (Extra +$15)",
+    max: 1,
+    precioExtra: 15,
+    opciones: [
+        "Perlas explosivas: Blueberry",
+        "Perlas explosivas: Chamoy",
+        "Perlas explosivas: Piña Colada",
+        "Perlas explosivas: Fresa"
+    ]
+};
+
+const SODAS_ITALIANAS_PARES = [
+    { nombre: "473 ml - Blueberry", precio: 59 },
+    { nombre: "946 ml - Blueberry", precio: 79 },
+    { nombre: "473 ml - Fresa", precio: 59 },
+    { nombre: "946 ml - Fresa", precio: 79 },
+    { nombre: "473 ml - Mango", precio: 59 },
+    { nombre: "946 ml - Mango", precio: 79 },
+    { nombre: "473 ml - Taro", precio: 59 },
+    { nombre: "946 ml - Taro", precio: 79 }
+];
 
 const INITIAL_PRODUCTS = [
     // 1. Entradas y Ensaladas
@@ -1981,7 +2157,7 @@ const INITIAL_PRODUCTS = [
     { id: "sus-1", orden: 39, categoria: "Sushi", nombre: "Sushi (10 rollos)", destacado: true, agotado: false, activo: true, descripcion: "Rollo de arroz con alga nori y proteína a elegir.", precio: 149, variantes: [{ nombre: "Proteína: Arrachera", precio: 149 }, { nombre: "Proteína: Camarón", precio: 149 }, { nombre: "Proteína: Pollo", precio: 149 }], ingredientes: ["Queso Philadelphia", "Zanahoria", "Pepino", "Alga nori"], imgKey: "sushi_rollos" },
 
     // 8. Cortes
-    { id: "cor-1", orden: 40, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ - Término 1/2", precio: 299 }, { nombre: "Salsa BBQ - Término 3/4", precio: 299 }, { nombre: "Salsa BBQ - Bien Cocido", precio: 299 }, { nombre: "Salsa BBQ Picante - Término 1/2", precio: 299 }, { nombre: "Salsa BBQ Picante - Término 3/4", precio: 299 }, { nombre: "Salsa BBQ Picante - Bien Cocido", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
+    { id: "cor-1", orden: 40, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ — Término 1/2", precio: 299 }, { nombre: "Salsa BBQ — Término 3/4", precio: 299 }, { nombre: "Salsa BBQ — Bien Cocido", precio: 299 }, { nombre: "BBQ Picante — Término 1/2", precio: 299 }, { nombre: "BBQ Picante — Término 3/4", precio: 299 }, { nombre: "BBQ Picante — Bien Cocido", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
     { id: "cor-2", orden: 41, categoria: "Cortes", nombre: "Rib-Eye (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte fino a la parrilla con guarniciones.", precio: 349, variantes: [{ nombre: "Término 1/2", precio: 349 }, { nombre: "Término 3/4", precio: 349 }, { nombre: "Bien Cocido", precio: 349 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "rib_eye" },
     { id: "cor-3", orden: 42, categoria: "Cortes", nombre: "New York (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte jugoso a la parrilla con guarniciones.", precio: 349, variantes: [{ nombre: "Término 1/2", precio: 349 }, { nombre: "Término 3/4", precio: 349 }, { nombre: "Bien Cocido", precio: 349 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "new_york" },
     { id: "cor-4", orden: 43, categoria: "Cortes", nombre: "T-Bone (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte clásico con hueso a la parrilla.", precio: 339, variantes: [{ nombre: "Término 1/2", precio: 339 }, { nombre: "Término 3/4", precio: 339 }, { nombre: "Bien Cocido", precio: 339 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "t_bone" },
@@ -1990,8 +2166,8 @@ const INITIAL_PRODUCTS = [
     { id: "cor-7", orden: 46, categoria: "Cortes", nombre: "Pechuga a la Plancha", destacado: false, agotado: false, activo: true, descripcion: "Pechuga de pollo sazonada a la plancha.", precio: 149, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "pechuga_plancha" },
 
     // 9. Bebidas
-    { id: "esp-1", orden: 47, categoria: "Bebidas", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], extrasOpcionales: { titulo: "Perlas Explosivas (Opcional +$15)", precio: 15, opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"] }, ingredientes: ["Hielo"], imgKey: "extintor_soda" },
-    { id: "esp-2", orden: 48, categoria: "Bebidas", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: [{ nombre: "473 ml - Blueberry", precio: 59 }, { nombre: "946 ml - Blueberry", precio: 79 }, { nombre: "473 ml - Fresa", precio: 59 }, { nombre: "946 ml - Fresa", precio: 79 }, { nombre: "473 ml - Mango", precio: 59 }, { nombre: "946 ml - Mango", precio: 79 }, { nombre: "473 ml - Taro", precio: 59 }, { nombre: "946 ml - Taro", precio: 79 }], extrasOpcionales: { titulo: "Perlas Explosivas (Opcional +$15)", precio: 15, opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"] }, ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
+    { id: "esp-1", orden: 47, categoria: "Bebidas", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], elegirSabores: structuredClone(PERLAS_EXPLOSIVAS_EXTRA), ingredientes: ["Hielo"], imgKey: "extintor_soda" },
+    { id: "esp-2", orden: 48, categoria: "Bebidas", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: structuredClone(SODAS_ITALIANAS_PARES), elegirSabores: structuredClone(PERLAS_EXPLOSIVAS_EXTRA), ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
     { id: "esp-6", orden: 51, categoria: "Bebidas", nombre: "Frappés", destacado: false, agotado: false, activo: true, descripcion: "Frappé cremoso preparado al momento.", precio: 85, variantes: [{ nombre: "Taro", precio: 85 }, { nombre: "Oreo", precio: 85 }, { nombre: "Mazapán", precio: 85 }, { nombre: "Cappuccino", precio: 85 }, { nombre: "Moka", precio: 85 }, { nombre: "Caramelo", precio: 85 }, { nombre: "Bubulubu", precio: 85 }, { nombre: "Chocolate Blanco", precio: 85 }, { nombre: "Mango", precio: 85 }, { nombre: "Fresa", precio: 85 }, { nombre: "ICEE Cereza", precio: 89 }, { nombre: "ICEE Mora Azul", precio: 89 }, { nombre: "Fresas con Crema", precio: 89 }], ingredientes: ["Crema batida", "Topping"], imgKey: "frappes" },
     { id: "beb-1", orden: 52, categoria: "Bebidas", nombre: "Limonada de Sabor", destacado: true, agotado: false, activo: true, descripcion: "Limonada fresca preparada con fruta y escarchado.", precio: 75, variantes: [{ nombre: "Fresa", precio: 75 }, { nombre: "Mango", precio: 75 }], ingredientes: ["Escarchado de chamoy", "Fruta picada", "Hielo"], imgKey: "limonada_sabor" },
     { id: "beb-2", orden: 53, categoria: "Bebidas", nombre: "Sangría Preparada", destacado: false, agotado: false, activo: true, descripcion: "Preparada con salsas negras y limón.", precio: 69, ingredientes: ["Escarchado chamoy y tajín", "Salsa inglesa", "Jugo Maggi", "Salsa Valentina", "Limón", "Hielo"], imgKey: "sangria_preparada" },
@@ -2027,29 +2203,29 @@ const INITIAL_PRODUCTS = [
     { id: "pos-4", orden: 79, categoria: "Postres", nombre: "Copa de Helado", destacado: false, agotado: false, activo: true, descripcion: "Elige el sabor de tu copa de helado.", precio: 59, variantes: [{ nombre: "Vainilla", precio: 59 }, { nombre: "Chocolate", precio: 59 }, { nombre: "Fresa", precio: 59 }, { nombre: "Napolitano", precio: 59 }], ingredientes: ["Jarabe de chocolate", "Crema batida"], imgKey: "copa_helado" }
 ];
 
-function applyRequestedMenuRules(prodList) {
+function getProductImageUrl(item) {
+    if (!item) return "";
+    if (item.imgKey && GALERIA_IMAGENES[item.imgKey]) return GALERIA_IMAGENES[item.imgKey];
+    if (item.imagen && typeof item.imagen === "string" && item.imagen.trim() !== "") return item.imagen.trim();
+    return "";
+}
+
+function migrateProductCategories(prodList) {
     if (!Array.isArray(prodList)) return { list: structuredClone(INITIAL_PRODUCTS), changed: false };
     let changed = false;
 
-    const filtered = prodList.filter(p => {
-        if (p && (p.id === "esp-3" || p.id === "esp-4" || p.id === "esp-5")) {
+    const filteredList = prodList.filter(p => {
+        if (!p || typeof p !== "object") return false;
+        const id = String(p.id || "");
+        const nombre = String(p.nombre || "").trim().toLowerCase();
+        if (id === "esp-4" || id === "esp-5" || id === "esp-3" || nombre === "icee" || nombre === "fresas con crema" || nombre.startsWith("perlas explosivas")) {
             changed = true;
             return false;
         }
         return true;
     });
 
-    const donenessTerms = ["Término 1/2", "Término 3/4", "Bien Cocido"];
-    const burgerIdsWithDoneness = ["ham-2", "ham-3"];
-    const steakIdsWithDoneness = ["cor-2", "cor-3", "cor-4", "cor-5", "cor-6"];
-    const perlasExtraConfig = {
-        titulo: "Perlas Explosivas (Opcional +$15)",
-        precio: 15,
-        opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"]
-    };
-
-    const migrated = filtered.map(p => {
-        if (!p || typeof p !== "object") return p;
+    const migrated = filteredList.map(p => {
         const copy = { ...p };
         const id = String(copy.id || "");
         const cat = String(copy.categoria || "");
@@ -2062,7 +2238,7 @@ function applyRequestedMenuRules(prodList) {
             copy.categoria = id.startsWith("sus-") ? "Sushi" : "Pastas";
         } else if (cat === "Especiales y Frappés") {
             changed = true;
-            copy.categoria = id === "esp-5" ? "Postres" : "Bebidas";
+            copy.categoria = "Bebidas";
         }
 
         if (id === "pos-1" && copy.personalizable !== false) {
@@ -2070,75 +2246,67 @@ function applyRequestedMenuRules(prodList) {
             copy.personalizable = false;
         }
 
-        if (id === "esp-1" || id === "esp-2") {
-            if (JSON.stringify(copy.extrasOpcionales || null) !== JSON.stringify(perlasExtraConfig)) {
-                copy.extrasOpcionales = perlasExtraConfig;
-                changed = true;
-            }
-        }
-
+        // Integrar ICEE y Fresas con Crema en Frappés respetando precios
         if (id === "esp-6") {
-            const vars = Array.isArray(copy.variantes) ? [...copy.variantes] : [];
+            const currentVars = Array.isArray(copy.variantes) ? [...copy.variantes] : [];
             const extraFlavors = [
                 { nombre: "ICEE Cereza", precio: 89 },
                 { nombre: "ICEE Mora Azul", precio: 89 },
                 { nombre: "Fresas con Crema", precio: 89 }
             ];
-            extraFlavors.forEach(itemFlavor => {
-                const idx = vars.findIndex(v => String(v.nombre).toLowerCase() === itemFlavor.nombre.toLowerCase());
-                if (idx === -1) {
-                    vars.push(itemFlavor);
-                    changed = true;
-                } else if (Number(vars[idx].precio) !== 89) {
-                    vars[idx] = { ...vars[idx], precio: 89 };
+            extraFlavors.forEach(ef => {
+                if (!currentVars.some(v => String(v.nombre).toLowerCase() === ef.nombre.toLowerCase())) {
+                    currentVars.push(ef);
                     changed = true;
                 }
             });
-            copy.variantes = vars;
+            copy.variantes = currentVars;
         }
 
-        if (burgerIdsWithDoneness.includes(id) || steakIdsWithDoneness.includes(id)) {
-            const basePrice = Number(copy.precio || (id === "ham-2" ? 189 : id === "ham-3" ? 159 : 299));
-            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
-            const hasAllTerms = donenessTerms.every(t => currentVars.some(v => v.nombre === t));
-            if (!hasAllTerms) {
-                copy.variantes = donenessTerms.map(t => ({ nombre: t, precio: basePrice }));
-                changed = true;
-            }
-        }
-
-        if (id === "cor-1") {
-            const basePrice = Number(copy.precio || 299);
-            const expectedCostillasVars = [
-                { nombre: "Salsa BBQ - Término 1/2", precio: basePrice },
-                { nombre: "Salsa BBQ - Término 3/4", precio: basePrice },
-                { nombre: "Salsa BBQ - Bien Cocido", precio: basePrice },
-                { nombre: "Salsa BBQ Picante - Término 1/2", precio: basePrice },
-                { nombre: "Salsa BBQ Picante - Término 3/4", precio: basePrice },
-                { nombre: "Salsa BBQ Picante - Bien Cocido", precio: basePrice }
-            ];
-            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
-            const hasAllCostillas = expectedCostillasVars.every(ev => currentVars.some(cv => cv.nombre === ev.nombre));
-            if (!hasAllCostillas) {
-                copy.variantes = expectedCostillasVars;
-                changed = true;
-            }
-        }
-
+        // Sodas Italianas en pares horizontales + Perlas Explosivas opcionales
         if (id === "esp-2") {
-            const expectedSodaVars = [
-                { nombre: "473 ml - Blueberry", precio: 59 },
-                { nombre: "946 ml - Blueberry", precio: 79 },
-                { nombre: "473 ml - Fresa", precio: 59 },
-                { nombre: "946 ml - Fresa", precio: 79 },
-                { nombre: "473 ml - Mango", precio: 59 },
-                { nombre: "946 ml - Mango", precio: 79 },
-                { nombre: "473 ml - Taro", precio: 59 },
-                { nombre: "946 ml - Taro", precio: 79 }
-            ];
+            if (JSON.stringify(copy.variantes) !== JSON.stringify(SODAS_ITALIANAS_PARES)) {
+                copy.variantes = structuredClone(SODAS_ITALIANAS_PARES);
+                changed = true;
+            }
+            if (!copy.elegirSabores || copy.elegirSabores.precioExtra !== 15) {
+                copy.elegirSabores = structuredClone(PERLAS_EXPLOSIVAS_EXTRA);
+                changed = true;
+            }
+        }
+
+        // Extintor con Perlas Explosivas opcionales
+        if (id === "esp-1") {
+            if (!copy.elegirSabores || copy.elegirSabores.precioExtra !== 15) {
+                copy.elegirSabores = structuredClone(PERLAS_EXPLOSIVAS_EXTRA);
+                changed = true;
+            }
+        }
+
+        // Términos de carne en Arrachera Suprema, Sirloin Burger y Cortes (excepto Pechuga)
+        const meatTerms = ["Término 1/2", "Término 3/4", "Bien Cocido"];
+        if (["ham-2", "ham-3", "cor-2", "cor-3", "cor-4", "cor-5", "cor-6"].includes(id)) {
             const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
-            if (JSON.stringify(currentVars) !== JSON.stringify(expectedSodaVars)) {
-                copy.variantes = expectedSodaVars;
+            const hasTerms = currentVars.some(v => String(v.nombre).includes("Término 1/2"));
+            if (!hasTerms) {
+                const baseP = Number(copy.precio || 0);
+                copy.variantes = meatTerms.map(t => ({ nombre: t, precio: baseP }));
+                changed = true;
+            }
+        }
+        if (id === "cor-1") {
+            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
+            const hasTerms = currentVars.some(v => String(v.nombre).includes("Término 1/2"));
+            if (!hasTerms) {
+                const baseP = Number(copy.precio || 299);
+                copy.variantes = [
+                    { nombre: "Salsa BBQ — Término 1/2", precio: baseP },
+                    { nombre: "Salsa BBQ — Término 3/4", precio: baseP },
+                    { nombre: "Salsa BBQ — Bien Cocido", precio: baseP },
+                    { nombre: "BBQ Picante — Término 1/2", precio: baseP },
+                    { nombre: "BBQ Picante — Término 3/4", precio: baseP },
+                    { nombre: "BBQ Picante — Bien Cocido", precio: baseP }
+                ];
                 changed = true;
             }
         }
@@ -2162,10 +2330,30 @@ function migrateCategoryOrder(catList) {
     return [...ORDERED_CATEGORIES, ...customExtras];
 }
 
+function normalizeWeeklySchedule(rawSched) {
+    const base = structuredClone(DEFAULT_WEEKLY_SCHEDULE);
+    if (!rawSched || typeof rawSched !== "object") return base;
+    for (const dayKey of Object.keys(base)) {
+        if (rawSched[dayKey] && typeof rawSched[dayKey] === "object") {
+            base[dayKey] = {
+                ...base[dayKey],
+                enabled: Boolean(rawSched[dayKey].enabled),
+                open: String(rawSched[dayKey].open || base[dayKey].open),
+                close: String(rawSched[dayKey].close || base[dayKey].close)
+            };
+        }
+    }
+    return base;
+}
+
 let siteConfig = safeReadStorage("rr_siteConfig", structuredClone(DEFAULT_SITE_CONFIG));
 siteConfig = {
     ...structuredClone(DEFAULT_SITE_CONFIG),
     ...siteConfig,
+    modoApertura: ["auto", "open", "closed"].includes(siteConfig.modoApertura)
+        ? siteConfig.modoApertura
+        : (siteConfig.abierto === false ? "closed" : "auto"),
+    horarioSemanal: normalizeWeeklySchedule(siteConfig.horarioSemanal),
     servicios: { ...DEFAULT_SITE_CONFIG.servicios, ...(siteConfig.servicios || {}) },
     pagos: { ...DEFAULT_SITE_CONFIG.pagos, ...(siteConfig.pagos || {}) },
     apariencia: { ...DEFAULT_SITE_CONFIG.apariencia, ...(siteConfig.apariencia || {}) },
@@ -2178,7 +2366,7 @@ if (!siteConfig.direccion || siteConfig.direccion === "Campeche, México") {
 if (!siteConfig.googleMapsUrl) {
     siteConfig.googleMapsUrl = DEFAULT_SITE_CONFIG.googleMapsUrl;
 }
-if (!siteConfig.horarios || siteConfig.horarios === "Lun - Dom: 2:00 PM - 11:00 PM") {
+if (!siteConfig.horarios || /lun\s*-\s*dom/i.test(siteConfig.horarios)) {
     siteConfig.horarios = DEFAULT_SITE_CONFIG.horarios;
 }
 if (!siteConfig.diasServicio || siteConfig.diasServicio === "Lunes a Domingo") {
@@ -2187,7 +2375,7 @@ if (!siteConfig.diasServicio || siteConfig.diasServicio === "Lunes a Domingo") {
 safeWriteStorage("rr_siteConfig", siteConfig);
 
 const storedProds = safeReadStorage("rr_products", structuredClone(INITIAL_PRODUCTS));
-const initialMigration = applyRequestedMenuRules(storedProds);
+const initialMigration = migrateProductCategories(storedProds);
 let products = initialMigration.list;
 if (initialMigration.changed) {
     safeWriteStorage("rr_products", products);
@@ -2203,32 +2391,140 @@ let currentCustomItem = null;
 let selectedVariantIdx = 0;
 let removedIngredients = new Set();
 let pickedFlavors = new Set();
-let pickedExtraOption = "";
 let modalQuantity = 1;
 let selectedTipPercent = 0;
 let isAdminAuthenticated = sessionStorage.getItem("rr_admin_session") === "active";
 let salesChartInstance = null;
 let lastOrderSubmitHash = "";
 
-const CATEGORY_EMOJIS = {
-    "Todos": "✨",
-    "Entradas y Ensaladas": "🍟",
-    "Alitas y Boneless": "🍗",
-    "Pizzas": "🍕",
-    "Hamburguesas": "🍔",
-    "Hotdogs": "🌭",
-    "Pastas": "🍝",
-    "Sushi": "🍣",
-    "Cortes": "🥩",
-    "Bebidas": "🥤",
-    "Cafés": "☕",
-    "Postres": "🍰"
+// Persistencia del formulario de checkout durante la sesión de compra
+const CHECKOUT_DRAFT_KEY = "rr_checkout_draft";
+function loadCheckoutDraft() {
+    return safeReadStorage(CHECKOUT_DRAFT_KEY, {
+        clientName: "",
+        deliveryType: "",
+        clientAddress: "",
+        tableNumber: "",
+        tipPercent: null,
+        paymentMethod: "",
+        orderNotes: ""
+    });
+}
+
+window.saveCheckoutDraft = function () {
+    const delEl = document.getElementById("deliveryType");
+    const payEl = document.getElementById("paymentMethod");
+    const draft = {
+        clientName: document.getElementById("clientName")?.value ?? "",
+        deliveryType: delEl ? delEl.value : "",
+        clientAddress: document.getElementById("clientAddress")?.value ?? "",
+        tableNumber: document.getElementById("tableNumber")?.value ?? "",
+        tipPercent: selectedTipPercent,
+        paymentMethod: payEl ? payEl.value : "",
+        orderNotes: document.getElementById("orderNotes")?.value ?? ""
+    };
+    safeWriteStorage(CHECKOUT_DRAFT_KEY, draft);
 };
 
-function getProductImageUrl(item) {
-    if (item.imgKey && GALERIA_IMAGENES[item.imgKey]) return GALERIA_IMAGENES[item.imgKey];
-    if (item.imagen && typeof item.imagen === "string" && item.imagen.trim() !== "") return item.imagen.trim();
-    return "";
+window.updatePaymentDetailsVisibility = function () {
+    const paySel = document.getElementById("paymentMethod");
+    const bankCard = document.getElementById("bankTransferCard");
+    if (!paySel || !bankCard) return;
+    if (paySel.value === "Transferencia") {
+        bankCard.classList.add("visible");
+    } else {
+        bankCard.classList.remove("visible");
+    }
+};
+
+window.copyBankCardNumber = function () {
+    const cardNum = "4189140095690771";
+    const btn = document.getElementById("btnCopyCardNumber");
+
+    const onCopied = () => {
+        if (btn) {
+            const orig = btn.textContent;
+            btn.textContent = "✅ ¡Copiado!";
+            setTimeout(() => { btn.textContent = orig; }, 2200);
+        }
+        showToast("📋 Número de tarjeta copiado al portapapeles");
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cardNum).then(onCopied).catch(() => {
+            fallbackCopyText(cardNum);
+            onCopied();
+        });
+    } else {
+        fallbackCopyText(cardNum);
+        onCopied();
+    }
+};
+
+function fallbackCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+}
+
+// Cálculo automático de apertura/cierre en zona America/Merida según modo y horario semanal
+function parseTimeToMinutes(hhmm) {
+    const [hStr, mStr] = String(hhmm || "00:00").split(":");
+    const h = Number(hStr);
+    const m = Number(mStr);
+    if (isNaN(h) || isNaN(m)) return 0;
+    return (h * 60) + m;
+}
+
+function format12HourES(hhmm) {
+    const [hStr, mStr] = String(hhmm || "00:00").split(":");
+    let h = Number(hStr);
+    const m = String(mStr || "00").padStart(2, "0");
+    if (isNaN(h)) return hhmm;
+    const suffix = h >= 12 ? "p. m." : "a. m.";
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${h12}:${m} ${suffix}`;
+}
+
+function isStoreOpenInMerida() {
+    const mode = siteConfig.modoApertura || (siteConfig.abierto === false ? "closed" : "auto");
+    if (mode === "open") return true;
+    if (mode === "closed") return false;
+
+    try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Merida",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(now);
+
+        const weekday = parts.find(p => p.type === "weekday")?.value || "";
+        const hour = Number(parts.find(p => p.type === "hour")?.value ?? -1);
+        const minute = Number(parts.find(p => p.type === "minute")?.value ?? 0);
+
+        const sched = normalizeWeeklySchedule(siteConfig.horarioSemanal);
+        const dayRule = sched[weekday];
+        if (!dayRule || !dayRule.enabled) return false;
+
+        const currentMinutes = (hour * 60) + minute;
+        const openMinutes = parseTimeToMinutes(dayRule.open);
+        const closeMinutes = parseTimeToMinutes(dayRule.close);
+
+        if (closeMinutes > openMinutes) {
+            return currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+        }
+        return currentMinutes >= openMinutes || currentMinutes < closeMinutes;
+    } catch (_) {
+        return Boolean(siteConfig.abierto);
+    }
 }
 
 function isProductCustomizable(item) {
@@ -2236,8 +2532,7 @@ function isProductCustomizable(item) {
     const hasVars = Array.isArray(item.variantes) && item.variantes.length > 0;
     const hasIngs = Array.isArray(item.ingredientes) && item.ingredientes.length > 0;
     const hasFlavors = Boolean(item.elegirSabores && Array.isArray(item.elegirSabores.opciones) && item.elegirSabores.opciones.length > 0);
-    const hasExtras = Boolean(item.extrasOpcionales && Array.isArray(item.extrasOpcionales.opciones) && item.extrasOpcionales.opciones.length > 0);
-    return hasVars || hasIngs || hasFlavors || hasExtras;
+    return hasVars || hasIngs || hasFlavors;
 }
 
 function showToast(msg) {
@@ -2250,10 +2545,99 @@ function showToast(msg) {
 }
 
 window.updateOpenSwitchLabel = function () {
-    const checked = document.getElementById("cfgIsOpen").checked;
-    document.getElementById("cfgOpenLabel").textContent = checked
-        ? "🟢 RESTAURANTE ABIERTO"
-        : "🔴 RESTAURANTE CERRADO";
+    const modeSel = document.getElementById("cfgStoreMode");
+    const mode = modeSel ? modeSel.value : "auto";
+    const labelEl = document.getElementById("cfgOpenLabel");
+    if (!labelEl) return;
+    if (mode === "open") {
+        labelEl.textContent = "🟢 ABIERTO MANUALMENTE (Ignora horario)";
+    } else if (mode === "closed") {
+        labelEl.textContent = "🔴 CERRADO MANUALMENTE (Ignora horario)";
+    } else {
+        labelEl.textContent = "🕒 MODO AUTOMÁTICO (Según horario configurado)";
+    }
+};
+
+function renderWeeklyScheduleEditor() {
+    const wrap = document.getElementById("weeklyScheduleEditor");
+    if (!wrap) return;
+    const sched = normalizeWeeklySchedule(siteConfig.horarioSemanal);
+    const orderedDays = ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"];
+    wrap.innerHTML = orderedDays.map(dayKey => {
+        const d = sched[dayKey];
+        return `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:white; padding:8px 12px; border-radius:10px; border:1px solid #E2E8F0;">
+                <label style="display:flex; align-items:center; gap:8px; min-width:125px; font-weight:700; font-size:0.85rem; cursor:pointer;">
+                    <input type="checkbox" id="sched-en-${dayKey}" ${d.enabled ? "checked" : ""} style="width:18px; height:18px;">
+                    <span>${escapeHtml(d.label)}</span>
+                </label>
+                <div style="display:flex; align-items:center; gap:6px; font-size:0.82rem;">
+                    <span>Abre:</span>
+                    <input type="time" id="sched-open-${dayKey}" class="note-input" style="padding:5px 8px; width:auto;" value="${escapeHtml(d.open)}">
+                    <span>Cierra:</span>
+                    <input type="time" id="sched-close-${dayKey}" class="note-input" style="padding:5px 8px; width:auto;" value="${escapeHtml(d.close)}">
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function readWeeklyScheduleFromForm() {
+    const sched = normalizeWeeklySchedule(siteConfig.horarioSemanal);
+    for (const dayKey of Object.keys(sched)) {
+        const enEl = document.getElementById(`sched-en-${dayKey}`);
+        const opEl = document.getElementById(`sched-open-${dayKey}`);
+        const clEl = document.getElementById(`sched-close-${dayKey}`);
+        if (enEl && opEl && clEl) {
+            sched[dayKey].enabled = enEl.checked;
+            sched[dayKey].open = opEl.value || sched[dayKey].open;
+            sched[dayKey].close = clEl.value || sched[dayKey].close;
+        }
+    }
+    return sched;
+}
+
+window.syncScheduleSummaryTexts = function () {
+    const sched = readWeeklyScheduleFromForm();
+    const orderedDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const shortNames = { Mon: "Lun", Tue: "Mar", Wed: "Mié", Thu: "Jue", Fri: "Vie", Sat: "Sáb", Sun: "Dom" };
+
+    const openDays = orderedDays.filter(k => sched[k].enabled);
+    const closedDays = orderedDays.filter(k => !sched[k].enabled);
+
+    if (openDays.length === 0) {
+        document.getElementById("cfgHours").value = "CERRADO TEMPORALMENTE";
+        document.getElementById("cfgDays").value = "Sin servicio";
+        showToast("🔄 Textos actualizados");
+        return;
+    }
+
+    const firstRule = sched[openDays[0]];
+    const sameHoursAll = openDays.every(k => sched[k].open === firstRule.open && sched[k].close === firstRule.close);
+
+    let daysText = "";
+    if (openDays.length === 6 && closedDays[0] === "Mon") {
+        daysText = "Mar - Dom";
+        document.getElementById("cfgDays").value = "Martes a Domingo (Lunes Cerrado)";
+    } else if (openDays.length === 7) {
+        daysText = "Lun - Dom";
+        document.getElementById("cfgDays").value = "Lunes a Domingo";
+    } else {
+        daysText = openDays.map(k => shortNames[k]).join(", ");
+        document.getElementById("cfgDays").value = openDays.map(k => sched[k].label).join(", ");
+    }
+
+    const closedSuffix = closedDays.length > 0
+        ? ` | ${closedDays.map(k => sched[k].label).join(", ")}: CERRADO`
+        : "";
+
+    if (sameHoursAll) {
+        document.getElementById("cfgHours").value = `${daysText}: ${format12HourES(firstRule.open)} – ${format12HourES(firstRule.close)}${closedSuffix}`;
+    } else {
+        const detailed = openDays.map(k => `${shortNames[k]} ${format12HourES(sched[k].open)}-${format12HourES(sched[k].close)}`).join(", ");
+        document.getElementById("cfgHours").value = `${detailed}${closedSuffix}`;
+    }
+    showToast("🔄 Textos visibles actualizados con tus horarios");
 };
 
 async function initFirebaseSync() {
@@ -2293,10 +2677,18 @@ async function initFirebaseSync() {
                 const remoteCfg = snap.data() || {};
                 const migratedCats = migrateCategoryOrder(remoteCfg.categoriasLista);
                 const needsOrderSync = JSON.stringify(remoteCfg.categoriasLista) !== JSON.stringify(migratedCats);
+                const hasOldHours = !remoteCfg.horarios || /lun\s*-\s*dom/i.test(remoteCfg.horarios);
+                const hasOldDays = !remoteCfg.diasServicio || remoteCfg.diasServicio === "Lunes a Domingo";
 
                 siteConfig = {
                     ...structuredClone(DEFAULT_SITE_CONFIG),
                     ...remoteCfg,
+                    horarios: hasOldHours ? DEFAULT_SITE_CONFIG.horarios : remoteCfg.horarios,
+                    diasServicio: hasOldDays ? DEFAULT_SITE_CONFIG.diasServicio : remoteCfg.diasServicio,
+                    modoApertura: ["auto", "open", "closed"].includes(remoteCfg.modoApertura)
+                        ? remoteCfg.modoApertura
+                        : (remoteCfg.abierto === false ? "closed" : "auto"),
+                    horarioSemanal: normalizeWeeklySchedule(remoteCfg.horarioSemanal),
                     servicios: { ...DEFAULT_SITE_CONFIG.servicios, ...(remoteCfg.servicios || {}) },
                     pagos: { ...DEFAULT_SITE_CONFIG.pagos, ...(remoteCfg.pagos || {}) },
                     apariencia: { ...DEFAULT_SITE_CONFIG.apariencia, ...(remoteCfg.apariencia || {}) },
@@ -2306,8 +2698,12 @@ async function initFirebaseSync() {
                 applyAllPublicUpdates();
                 if (isAdminAuthenticated) loadAdminConfigForms();
 
-                if (needsOrderSync && db) {
-                    updateDoc(cfgRef, { categoriasLista: migratedCats }).catch(() => {});
+                if ((needsOrderSync || hasOldHours || hasOldDays) && db) {
+                    updateDoc(cfgRef, {
+                        categoriasLista: migratedCats,
+                        horarios: siteConfig.horarios,
+                        diasServicio: siteConfig.diasServicio
+                    }).catch(() => {});
                 }
             }
         }, (err) => console.error("Error en listener config:", err));
@@ -2324,7 +2720,7 @@ async function initFirebaseSync() {
         onSnapshot(collection(db, "productos"), (snap) => {
             if (!snap.empty) {
                 const rawList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                const { list: migratedList, changed } = applyRequestedMenuRules(rawList);
+                const { list: migratedList, changed } = migrateProductCategories(rawList);
                 products = migratedList.sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
                 safeWriteStorage("rr_products", products);
                 renderCategories();
@@ -2332,26 +2728,15 @@ async function initFirebaseSync() {
                 if (isAdminAuthenticated) renderAdminProducts();
 
                 if (changed && db) {
-                    ["esp-3", "esp-4", "esp-5"].forEach(removedId => {
-                        if (rawList.some(r => r.id === removedId)) {
-                            deleteDoc(doc(db, "productos", removedId)).catch(() => {});
+                    ["esp-3", "esp-4", "esp-5"].forEach(oldId => {
+                        if (rawList.some(r => r.id === oldId)) {
+                            deleteDoc(doc(db, "productos", oldId)).catch(() => {});
                         }
                     });
                     products.forEach((p) => {
                         const orig = rawList.find(r => r.id === p.id);
-                        if (orig && (
-                            orig.categoria !== p.categoria ||
-                            orig.personalizable !== p.personalizable ||
-                            JSON.stringify(orig.variantes || []) !== JSON.stringify(p.variantes || []) ||
-                            JSON.stringify(orig.extrasOpcionales || null) !== JSON.stringify(p.extrasOpcionales || null)
-                        )) {
-                            const updatePayload = {
-                                categoria: p.categoria,
-                                personalizable: p.personalizable !== false,
-                                variantes: p.variantes || []
-                            };
-                            if (p.extrasOpcionales) updatePayload.extrasOpcionales = p.extrasOpcionales;
-                            updateDoc(doc(db, "productos", p.id), updatePayload).catch(() => {});
+                        if (orig && JSON.stringify(orig) !== JSON.stringify(p)) {
+                            setDoc(doc(db, "productos", p.id), p).catch(() => {});
                         }
                     });
                 }
@@ -2482,9 +2867,10 @@ function applyAllPublicUpdates() {
         <strong>☕ ${escapeHtml(siteConfig.restaurante)} — ${escapeHtml(siteConfig.eslogan)} 🌹</strong> &bull; ${escapeHtml(siteConfig.direccion)} &bull; 📱 ${escapeHtml(siteConfig.telefonoVisible)}
     `;
 
+    const currentlyOpen = isStoreOpenInMerida();
     const closedBanner = document.getElementById("storeClosedBanner");
     const topPill = document.getElementById("topStoreStatusPill");
-    if (!siteConfig.abierto) {
+    if (!currentlyOpen) {
         closedBanner.classList.add("visible");
         document.getElementById("bannerScheduleText").textContent = siteConfig.horarios;
         topPill.textContent = "CERRADO";
@@ -2569,11 +2955,15 @@ function renderMenu() {
         const matchIng = Array.isArray(item.ingredientes)
             ? item.ingredientes.some(i => String(i).toLowerCase().includes(searchQuery))
             : false;
+        const matchVar = Array.isArray(item.variantes)
+            ? item.variantes.some(v => String(v.nombre).toLowerCase().includes(searchQuery))
+            : false;
         const matchSearch = !searchQuery ||
             String(item.nombre || "").toLowerCase().includes(searchQuery) ||
             String(item.descripcion || "").toLowerCase().includes(searchQuery) ||
             String(item.categoria || "").toLowerCase().includes(searchQuery) ||
-            matchIng;
+            matchIng ||
+            matchVar;
         return matchCat && matchSearch;
     });
 
@@ -2676,7 +3066,6 @@ window.openCustomize = function (id) {
     selectedVariantIdx = 0;
     removedIngredients = new Set();
     pickedFlavors = new Set();
-    pickedExtraOption = "";
     modalQuantity = 1;
 
     document.getElementById("custTitle").textContent = "✨ " + (currentCustomItem.nombre || "");
@@ -2686,7 +3075,10 @@ window.openCustomize = function (id) {
 
     renderCustomModalBody();
     updateModalSubtotal();
-    document.getElementById("customModal").classList.add("open");
+    const modalEl = document.getElementById("customModal");
+    modalEl.classList.add("open");
+    const sheetEl = document.getElementById("customModalSheet");
+    if (sheetEl) sheetEl.scrollTop = 0;
 };
 
 function renderCustomModalBody() {
@@ -2711,36 +3103,17 @@ function renderCustomModalBody() {
 
     if (currentCustomItem.elegirSabores && Array.isArray(currentCustomItem.elegirSabores.opciones)) {
         const cfg = currentCustomItem.elegirSabores;
-        const max = Number(cfg.max) || 1;
-        const limitReached = pickedFlavors.size >= max;
+        const max = Math.max(1, Number(cfg.max) || 1);
+        const reachedMax = pickedFlavors.size >= max;
         html += `
             <div class="custom-section">
                 <label class="custom-label">🎨 ${escapeHtml(cfg.titulo || "Elige tus opciones")} <span class="custom-hint">(${pickedFlavors.size}/${max})</span></label>
                 <div class="ingredients-interactive">
                     ${cfg.opciones.map(op => {
                         const isPicked = pickedFlavors.has(op);
-                        const isBlocked = !isPicked && limitReached;
+                        const isDisabled = !isPicked && reachedMax;
                         return `
-                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" ${isBlocked ? 'disabled style="opacity:0.45; cursor:not-allowed;"' : ''} onclick="toggleFlavor('${escapeJsArg(op)}')">
-                                ${isPicked ? '💖 ' : '+ '}${escapeHtml(op)}
-                            </button>
-                        `;
-                    }).join("")}
-                </div>
-            </div>
-        `;
-    }
-
-    if (currentCustomItem.extrasOpcionales && Array.isArray(currentCustomItem.extrasOpcionales.opciones)) {
-        const extCfg = currentCustomItem.extrasOpcionales;
-        html += `
-            <div class="custom-section">
-                <label class="custom-label">🫧 ${escapeHtml(extCfg.titulo || "Extras opcionales")} <span class="custom-hint">(toca para agregar o quitar)</span></label>
-                <div class="ingredients-interactive">
-                    ${extCfg.opciones.map(op => {
-                        const isPicked = pickedExtraOption === op;
-                        return `
-                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" onclick="toggleExtraOption('${escapeJsArg(op)}')">
+                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" ${isDisabled ? 'disabled' : ''} onclick="toggleFlavor('${escapeJsArg(op)}')">
                                 ${isPicked ? '💖 ' : '+ '}${escapeHtml(op)}
                             </button>
                         `;
@@ -2773,31 +3146,44 @@ function renderCustomModalBody() {
     body.innerHTML = html;
 }
 
-window.selectVariant = (idx) => { selectedVariantIdx = idx; renderCustomModalBody(); updateModalSubtotal(); };
-window.toggleFlavor = (op) => {
-    const cfg = currentCustomItem && currentCustomItem.elegirSabores;
-    if (!cfg) return;
-    const max = Number(cfg.max) || 1;
-    if (pickedFlavors.has(op)) {
-        pickedFlavors.delete(op);
-    } else {
-        if (pickedFlavors.size >= max) {
-            showToast(`⚠️ Máximo ${max} opciones permitidas`);
-            return;
-        }
-        pickedFlavors.add(op);
-    }
-    renderCustomModalBody();
-};
-window.toggleIngredient = (ing) => {
-    removedIngredients.has(ing) ? removedIngredients.delete(ing) : removedIngredients.add(ing);
-    renderCustomModalBody();
-};
-window.toggleExtraOption = (op) => {
-    pickedExtraOption = (pickedExtraOption === op) ? "" : op;
+window.selectVariant = (idx) => {
+    const sheetEl = document.getElementById("customModalSheet");
+    const savedScroll = sheetEl ? sheetEl.scrollTop : 0;
+    selectedVariantIdx = idx;
     renderCustomModalBody();
     updateModalSubtotal();
+    if (sheetEl) sheetEl.scrollTop = savedScroll;
 };
+
+window.toggleIngredient = (ing) => {
+    const sheetEl = document.getElementById("customModalSheet");
+    const savedScroll = sheetEl ? sheetEl.scrollTop : 0;
+    removedIngredients.has(ing) ? removedIngredients.delete(ing) : removedIngredients.add(ing);
+    renderCustomModalBody();
+    if (sheetEl) sheetEl.scrollTop = savedScroll;
+};
+
+window.toggleFlavor = (flavor) => {
+    if (!currentCustomItem || !currentCustomItem.elegirSabores) return;
+    const sheetEl = document.getElementById("customModalSheet");
+    const savedScroll = sheetEl ? sheetEl.scrollTop : 0;
+    const max = Math.max(1, Number(currentCustomItem.elegirSabores.max) || 1);
+
+    if (pickedFlavors.has(flavor)) {
+        pickedFlavors.delete(flavor);
+    } else {
+        if (pickedFlavors.size >= max) {
+            showToast(`⚠️ Máximo ${max} ${max === 1 ? "opción permitida" : "opciones permitidas"}`);
+            return;
+        }
+        pickedFlavors.add(flavor);
+    }
+
+    renderCustomModalBody();
+    updateModalSubtotal();
+    if (sheetEl) sheetEl.scrollTop = savedScroll;
+};
+
 window.changeModalQty = (delta) => {
     modalQuantity = Math.max(1, modalQuantity + delta);
     document.getElementById("modalQty").textContent = modalQuantity;
@@ -2810,10 +3196,9 @@ function getCurrentUnitPrice() {
     const base = hasVars
         ? Number((currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]).precio || 0)
         : Number(currentCustomItem.precio || 0);
-    const extraPrice = (pickedExtraOption && currentCustomItem.extrasOpcionales)
-        ? Number(currentCustomItem.extrasOpcionales.precio || 0)
-        : 0;
-    return base + extraPrice;
+    const extraPerFlavor = Number(currentCustomItem?.elegirSabores?.precioExtra || 0);
+    const extraTotal = extraPerFlavor > 0 ? (pickedFlavors.size * extraPerFlavor) : 0;
+    return base + extraTotal;
 }
 
 function updateModalSubtotal() {
@@ -2823,29 +3208,29 @@ function updateModalSubtotal() {
 
 window.confirmAddToCart = function () {
     if (!currentCustomItem) return;
-    const modalSheet = document.querySelector("#customModal .modal-sheet");
-    const savedScrollTop = modalSheet ? modalSheet.scrollTop : 0;
+    const sheetEl = document.getElementById("customModalSheet");
+    const savedScroll = sheetEl ? sheetEl.scrollTop : 0;
 
     const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
     const variantObj = hasVars ? (currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]) : null;
     const unitPrice = getCurrentUnitPrice();
     const variantName = variantObj ? variantObj.nombre : "";
-    const saboresList = Array.from(pickedFlavors);
-    if (pickedExtraOption) {
-        saboresList.push(`Perlas explosivas: ${pickedExtraOption}`);
-    }
+    const selectedSabores = Array.from(pickedFlavors);
+
     pushToCart({
         id: currentCustomItem.id,
         nombre: currentCustomItem.nombre,
         variante: variantName,
-        sabores: saboresList,
+        sabores: selectedSabores,
         sinIngredientes: Array.from(removedIngredients),
         nota: document.getElementById("custItemNote").value.trim(),
         precio: unitPrice,
         qty: modalQuantity
     });
-    if (modalSheet) modalSheet.scrollTop = savedScrollTop;
-    showToast(`✅ "${currentCustomItem.nombre}" agregado al pedido`);
+
+    if (sheetEl) sheetEl.scrollTop = savedScroll;
+    const saboresText = selectedSabores.length > 0 ? ` (${selectedSabores.join(", ")})` : "";
+    showToast(`✅ ${modalQuantity}x "${currentCustomItem.nombre}"${saboresText} agregado al carrito`);
 };
 
 window.quickAdd = function (id) {
@@ -2908,7 +3293,7 @@ function renderCartItems() {
             <div>
                 <h4>${escapeHtml(item.nombre)}</h4>
                 <div class="cart-item-meta">${item.variante ? escapeHtml(item.variante) + " • " : ""}$${Number(item.precio)} c/u</div>
-                ${item.sabores.length > 0 ? `<div class="cart-item-meta">🎨 <strong>Sabores:</strong> ${escapeHtml(item.sabores.join(", "))}</div>` : ""}
+                ${item.sabores.length > 0 ? `<div class="cart-item-meta">🎨 <strong>Sabores / Extras:</strong> ${escapeHtml(item.sabores.join(", "))}</div>` : ""}
                 ${item.sinIngredientes.length > 0 ? `<div class="cart-item-removed">❌ Sin: ${escapeHtml(item.sinIngredientes.join(", "))}</div>` : ""}
                 ${item.nota ? `<div class="cart-item-meta">📝 <em>"${escapeHtml(item.nota)}"</em></div>` : ""}
             </div>
@@ -2931,25 +3316,47 @@ window.openCart = function () {
 function populateCheckoutOptions() {
     const srv = siteConfig.servicios || DEFAULT_SITE_CONFIG.servicios;
     const pay = siteConfig.pagos || DEFAULT_SITE_CONFIG.pagos;
+    const draft = loadCheckoutDraft();
 
     const delSel = document.getElementById("deliveryType");
-    let delOpts = "";
-    if (srv.recogerActivo) delOpts += `<option value="Recoger en sucursal">🏪 Recoger en sucursal</option>`;
-    if (srv.domicilioActivo) delOpts += `<option value="Servicio a domicilio">🛵 Servicio a domicilio</option>`;
-    if (srv.comerEnLocalActivo) delOpts += `<option value="Comer en cafetería">☕ Comer en cafetería</option>`;
-    delSel.innerHTML = delOpts || `<option value="Recoger en sucursal">🏪 Recoger en sucursal</option>`;
+    const availableDelOpts = [];
+    if (srv.recogerActivo) availableDelOpts.push({ val: "Recoger en sucursal", label: "🏪 Recoger en sucursal" });
+    if (srv.domicilioActivo) availableDelOpts.push({ val: "Servicio a domicilio", label: "🛵 Servicio a domicilio" });
+    if (srv.comerEnLocalActivo) availableDelOpts.push({ val: "Comer en cafetería", label: "☕ Comer en cafetería" });
+    if (availableDelOpts.length === 0) availableDelOpts.push({ val: "Recoger en sucursal", label: "🏪 Recoger en sucursal" });
+
+    delSel.innerHTML = availableDelOpts.map(o => `<option value="${escapeHtml(o.val)}">${escapeHtml(o.label)}</option>`).join("");
+    if (draft.deliveryType && availableDelOpts.some(o => o.val === draft.deliveryType)) {
+        delSel.value = draft.deliveryType;
+    }
 
     const paySel = document.getElementById("paymentMethod");
-    let payOpts = "";
-    if (pay.efectivo) payOpts += `<option value="Efectivo">💵 Efectivo</option>`;
-    if (pay.transferencia) payOpts += `<option value="Transferencia">🏦 Transferencia</option>`;
-    if (pay.tarjeta) payOpts += `<option value="Tarjeta">💳 Tarjeta</option>`;
-    paySel.innerHTML = payOpts || `<option value="Efectivo">💵 Efectivo</option>`;
+    const availablePayOpts = [];
+    if (pay.efectivo) availablePayOpts.push({ val: "Efectivo", label: "💵 Efectivo" });
+    if (pay.transferencia) availablePayOpts.push({ val: "Transferencia", label: "🏦 Transferencia" });
+    if (pay.tarjeta) availablePayOpts.push({ val: "Tarjeta", label: "💳 Tarjeta" });
+    if (availablePayOpts.length === 0) availablePayOpts.push({ val: "Efectivo", label: "💵 Efectivo" });
+
+    paySel.innerHTML = availablePayOpts.map(o => `<option value="${escapeHtml(o.val)}">${escapeHtml(o.label)}</option>`).join("");
+    if (draft.paymentMethod && availablePayOpts.some(o => o.val === draft.paymentMethod)) {
+        paySel.value = draft.paymentMethod;
+    }
+
+    if (typeof draft.clientName === "string") document.getElementById("clientName").value = draft.clientName;
+    if (typeof draft.clientAddress === "string") document.getElementById("clientAddress").value = draft.clientAddress;
+    if (typeof draft.tableNumber === "string") document.getElementById("tableNumber").value = draft.tableNumber;
+    if (typeof draft.orderNotes === "string") document.getElementById("orderNotes").value = draft.orderNotes;
 
     const allowedTips = [0, 5, 10, 15];
-    const defaultPercent = allowedTips.includes(Number(srv.propinaSugerida)) ? Number(srv.propinaSugerida) : 0;
+    const hasDraftTip = draft.tipPercent !== null && draft.tipPercent !== undefined && allowedTips.includes(Number(draft.tipPercent));
+    const defaultPercent = hasDraftTip
+        ? Number(draft.tipPercent)
+        : (allowedTips.includes(Number(srv.propinaSugerida)) ? Number(srv.propinaSugerida) : 0);
+
     selectTipPercent(defaultPercent, false);
     updateCheckoutFields();
+    updatePaymentDetailsVisibility();
+    saveCheckoutDraft();
 }
 
 window.selectTipPercent = function (percent, refreshTotals = true) {
@@ -2957,6 +3364,7 @@ window.selectTipPercent = function (percent, refreshTotals = true) {
     document.querySelectorAll("#tipPercentOptions .tip-pill").forEach(btn => {
         btn.classList.toggle("selected", Number(btn.dataset.percent) === selectedTipPercent);
     });
+    saveCheckoutDraft();
     if (refreshTotals) renderCartTotals();
 };
 
@@ -2998,14 +3406,14 @@ function openWhatsAppUrl(phone, text) {
         ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`
         : `https://wa.me/${cleanPhone}?text=${encoded}`;
 
-    // En iOS Safari, window.open tras operaciones async es bloqueado; location.href garantiza abrir WhatsApp
     window.location.href = waUrl;
 }
 
 window.processAndSendOrder = async function () {
     if (cart.length === 0) return;
 
-    if (!siteConfig.abierto && siteConfig.bloquearSiCerrado) {
+    const currentlyOpen = isStoreOpenInMerida();
+    if (!currentlyOpen && siteConfig.bloquearSiCerrado) {
         showToast("🔴 Lo sentimos, el restaurante está CERRADO en este momento.");
         return;
     }
@@ -3033,6 +3441,8 @@ window.processAndSendOrder = async function () {
         document.getElementById("tableNumber").focus();
         return;
     }
+
+    saveCheckoutDraft();
 
     const { subtotal, shipping, tip, tipPercent, total } = renderCartTotals();
     const orderHash = JSON.stringify({ name, cart, delivery, address, tableNum, payMethod, notes, total });
@@ -3084,7 +3494,7 @@ window.processAndSendOrder = async function () {
     let msg = `Hola *${siteConfig.restaurante}* ☕🌹\n*Pedido #${orderNumber}*\n\n`;
     cart.forEach(item => {
         msg += `• *${item.qty}x ${item.nombre}*${item.variante ? ` (${item.variante})` : ""} — $${item.precio * item.qty}\n`;
-        if (item.sabores.length > 0) msg += `   ↳ Sabores: ${item.sabores.join(", ")}\n`;
+        if (item.sabores.length > 0) msg += `   ↳ Sabores / Extras: ${item.sabores.join(", ")}\n`;
         if (item.sinIngredientes.length > 0) msg += `   ↳ *SIN:* ${item.sinIngredientes.join(", ")}\n`;
         if (item.nota) msg += `   ↳ Nota: ${item.nota}\n`;
     });
@@ -3242,7 +3652,7 @@ window.renderAdminOrders = function () {
                     ${(o.items || []).map(it => `
                         <div style="margin-bottom:4px;">
                             <strong>${Number(it.cantidad || 1)}x ${escapeHtml(it.nombre)}</strong> ${it.variante ? `(${escapeHtml(it.variante)})` : ""}
-                            ${it.sabores && it.sabores.length ? `<br><span style="color:#0284C7;">Sabores: ${escapeHtml(it.sabores.join(", "))}</span>` : ""}
+                            ${it.sabores && it.sabores.length ? `<br><span style="color:#0284C7;">Sabores / Extras: ${escapeHtml(it.sabores.join(", "))}</span>` : ""}
                             ${it.sinIngredientes && it.sinIngredientes.length ? `<br><span style="color:#DC2626;">SIN: ${escapeHtml(it.sinIngredientes.join(", "))}</span>` : ""}
                             ${it.nota ? `<br><em>Nota: ${escapeHtml(it.nota)}</em>` : ""}
                         </div>
@@ -3720,8 +4130,12 @@ async function savePromotionsToDb() {
 }
 
 function loadAdminConfigForms() {
-    document.getElementById("cfgIsOpen").checked = Boolean(siteConfig.abierto);
+    const currentMode = ["auto", "open", "closed"].includes(siteConfig.modoApertura)
+        ? siteConfig.modoApertura
+        : (siteConfig.abierto === false ? "closed" : "auto");
+    document.getElementById("cfgStoreMode").value = currentMode;
     updateOpenSwitchLabel();
+    renderWeeklyScheduleEditor();
     document.getElementById("cfgName").value = siteConfig.restaurante || "";
     document.getElementById("cfgTagline").value = siteConfig.eslogan || "";
     document.getElementById("cfgWhatsapp").value = siteConfig.whatsapp || "";
@@ -3759,7 +4173,10 @@ function loadAdminConfigForms() {
 }
 
 window.saveRestaurantConfig = async function () {
-    siteConfig.abierto = document.getElementById("cfgIsOpen").checked;
+    const mode = document.getElementById("cfgStoreMode").value || "auto";
+    siteConfig.modoApertura = mode;
+    siteConfig.horarioSemanal = readWeeklyScheduleFromForm();
+    siteConfig.abierto = isStoreOpenInMerida();
     siteConfig.restaurante = document.getElementById("cfgName").value.trim() || "Rio Rosa";
     siteConfig.eslogan = document.getElementById("cfgTagline").value.trim();
     siteConfig.whatsapp = document.getElementById("cfgWhatsapp").value.trim();
@@ -3829,6 +4246,11 @@ window.closeModal = function (modalId) {
 window.closeModalOutside = function (e, modalId) {
     if (e.target.id === modalId) closeModal(modalId);
 };
+
+// Re-evaluación periódica cada 60 segundos del horario en America/Merida
+setInterval(() => {
+    applyAllPublicUpdates();
+}, 60000);
 
 applyAllPublicUpdates();
 initFirebaseSync();
