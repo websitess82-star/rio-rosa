@@ -1165,7 +1165,7 @@
                 <h3>📍 Ubicación y Contacto</h3>
                 <p id="locAddressText">C. 27 #14, entre 16 y 18, Guadalupe, 24460, Seybaplaya, Campeche, México.</p>
                 <div class="location-meta" id="locMetaDetails">
-                    <span>🕒 Lun - Dom: 2:00 PM - 11:00 PM</span>
+                    <span>🕒 Mar - Dom: 6:00 PM - 11:00 PM</span>
                     <span>📱 982 129 2558</span>
                 </div>
             </div>
@@ -1896,8 +1896,8 @@ const DEFAULT_SITE_CONFIG = {
     telefonoVisible: "982 129 2558",
     direccion: "C. 27 #14, entre 16 y 18, Guadalupe, 24460, Seybaplaya, Campeche, México.",
     googleMapsUrl: "https://maps.app.goo.gl/pQtCKkVW1GEfua2f8",
-    horarios: "Lun - Dom: 2:00 PM - 11:00 PM",
-    diasServicio: "Lunes a Domingo",
+    horarios: "Mar - Dom: 6:00 PM - 11:00 PM",
+    diasServicio: "Martes a Domingo",
     redes: "@riorosacafe",
     descripcion: "Cafetería y cocina de especialidad.",
     abierto: true,
@@ -1956,8 +1956,8 @@ const INITIAL_PRODUCTS = [
 
     // 4. Hamburguesas
     { id: "ham-1", orden: 22, categoria: "Hamburguesas", nombre: "Rosa Burger", destacado: true, agotado: false, activo: true, descripcion: "Nuestra hamburguesa especial de la casa acompañada con papas a la francesa.", precio: 149, ingredientes: ["Doble carne de res", "Tocino", "Queso amarillo", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "rosa_burger" },
-    { id: "ham-2", orden: 23, categoria: "Hamburguesas", nombre: "Arrachera Suprema", destacado: true, agotado: false, activo: true, descripcion: "Corte de arrachera con guacamole y tocino, acompañada con papas a la francesa.", precio: 189, ingredientes: ["Carne de arrachera", "Queso amarillo", "Tocino", "Cebolla caramelizada", "Guacamole", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "arrachera_suprema" },
-    { id: "ham-3", orden: 24, categoria: "Hamburguesas", nombre: "Sirloin Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa jugosa de Sirloin acompañada con papas a la francesa.", precio: 159, ingredientes: ["Carne Sirloin", "Queso amarillo", "Tocino", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "sirloin_burger" },
+    { id: "ham-2", orden: 23, categoria: "Hamburguesas", nombre: "Arrachera Suprema", destacado: true, agotado: false, activo: true, descripcion: "Corte de arrachera con guacamole y tocino, acompañada con papas a la francesa.", precio: 189, variantes: [{ nombre: "Término 1/2", precio: 189 }, { nombre: "Término 3/4", precio: 189 }, { nombre: "Bien Cocido", precio: 189 }], ingredientes: ["Carne de arrachera", "Queso amarillo", "Tocino", "Cebolla caramelizada", "Guacamole", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "arrachera_suprema" },
+    { id: "ham-3", orden: 24, categoria: "Hamburguesas", nombre: "Sirloin Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa jugosa de Sirloin acompañada con papas a la francesa.", precio: 159, variantes: [{ nombre: "Término 1/2", precio: 159 }, { nombre: "Término 3/4", precio: 159 }, { nombre: "Bien Cocido", precio: 159 }], ingredientes: ["Carne Sirloin", "Queso amarillo", "Tocino", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "sirloin_burger" },
     { id: "ham-4", orden: 25, categoria: "Hamburguesas", nombre: "Pastor Burger", destacado: false, agotado: false, activo: true, descripcion: "Con nuestra carne al pastor y piña, acompañada con papas a la francesa.", precio: 169, ingredientes: ["Carne al pastor", "Piña", "Queso mozzarella", "Cebolla morada", "Tomate", "Lechuga", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "pastor_burger" },
     { id: "ham-5", orden: 26, categoria: "Hamburguesas", nombre: "Cheese Burger", destacado: false, agotado: false, activo: true, descripcion: "Hamburguesa con tocino bañada en queso cheddar y papas a la francesa.", precio: 149, ingredientes: ["Carne de res", "Tocino", "Queso amarillo", "Baño de queso cheddar", "Cebolla morada", "Lechuga", "Tomate", "Pepinillos", "Papas a la francesa"], imgKey: "cheese_burger" },
     { id: "ham-6", orden: 27, categoria: "Hamburguesas", nombre: "Honolulu", destacado: false, agotado: false, activo: true, descripcion: "Jugosa hamburguesa tropical con jamón y piña caramelizada.", precio: 130, ingredientes: ["Carne de res", "Jamón", "Queso amarillo", "Piña caramelizada", "Lechuga", "Tomate", "Cebolla morada", "Pepinillos", "Aderezo", "Papas a la francesa"], imgKey: "honolulu_burger" },
@@ -1981,20 +1981,18 @@ const INITIAL_PRODUCTS = [
     { id: "sus-1", orden: 39, categoria: "Sushi", nombre: "Sushi (10 rollos)", destacado: true, agotado: false, activo: true, descripcion: "Rollo de arroz con alga nori y proteína a elegir.", precio: 149, variantes: [{ nombre: "Proteína: Arrachera", precio: 149 }, { nombre: "Proteína: Camarón", precio: 149 }, { nombre: "Proteína: Pollo", precio: 149 }], ingredientes: ["Queso Philadelphia", "Zanahoria", "Pepino", "Alga nori"], imgKey: "sushi_rollos" },
 
     // 8. Cortes
-    { id: "cor-1", orden: 40, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ", precio: 299 }, { nombre: "Salsa BBQ Picante", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
-    { id: "cor-2", orden: 41, categoria: "Cortes", nombre: "Rib-Eye (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte fino a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "rib_eye" },
-    { id: "cor-3", orden: 42, categoria: "Cortes", nombre: "New York (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte jugoso a la parrilla con guarniciones.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "new_york" },
-    { id: "cor-4", orden: 43, categoria: "Cortes", nombre: "T-Bone (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte clásico con hueso a la parrilla.", precio: 339, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "t_bone" },
-    { id: "cor-5", orden: 44, categoria: "Cortes", nombre: "Sirloin (400 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte magro de 400 gr a la parrilla.", precio: 349, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "sirloin_corte" },
-    { id: "cor-6", orden: 45, categoria: "Cortes", nombre: "Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Arrachera marinada a la parrilla.", precio: 299, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "arrachera_corte" },
+    { id: "cor-1", orden: 40, categoria: "Cortes", nombre: "Costillas a la BBQ (680 gr)", destacado: true, agotado: false, activo: true, descripcion: "Costillas de cerdo importado bañadas en salsa a elección.", precio: 299, variantes: [{ nombre: "Salsa BBQ - Término 1/2", precio: 299 }, { nombre: "Salsa BBQ - Término 3/4", precio: 299 }, { nombre: "Salsa BBQ - Bien Cocido", precio: 299 }, { nombre: "Salsa BBQ Picante - Término 1/2", precio: 299 }, { nombre: "Salsa BBQ Picante - Término 3/4", precio: 299 }, { nombre: "Salsa BBQ Picante - Bien Cocido", precio: 299 }], ingredientes: ["Papas a la francesa"], imgKey: "costillas_bbq" },
+    { id: "cor-2", orden: 41, categoria: "Cortes", nombre: "Rib-Eye (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte fino a la parrilla con guarniciones.", precio: 349, variantes: [{ nombre: "Término 1/2", precio: 349 }, { nombre: "Término 3/4", precio: 349 }, { nombre: "Bien Cocido", precio: 349 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "rib_eye" },
+    { id: "cor-3", orden: 42, categoria: "Cortes", nombre: "New York (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte jugoso a la parrilla con guarniciones.", precio: 349, variantes: [{ nombre: "Término 1/2", precio: 349 }, { nombre: "Término 3/4", precio: 349 }, { nombre: "Bien Cocido", precio: 349 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "new_york" },
+    { id: "cor-4", orden: 43, categoria: "Cortes", nombre: "T-Bone (350 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte clásico con hueso a la parrilla.", precio: 339, variantes: [{ nombre: "Término 1/2", precio: 339 }, { nombre: "Término 3/4", precio: 339 }, { nombre: "Bien Cocido", precio: 339 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "t_bone" },
+    { id: "cor-5", orden: 44, categoria: "Cortes", nombre: "Sirloin (400 gr)", destacado: false, agotado: false, activo: true, descripcion: "Corte magro de 400 gr a la parrilla.", precio: 349, variantes: [{ nombre: "Término 1/2", precio: 349 }, { nombre: "Término 3/4", precio: 349 }, { nombre: "Bien Cocido", precio: 349 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "sirloin_corte" },
+    { id: "cor-6", orden: 45, categoria: "Cortes", nombre: "Arrachera", destacado: false, agotado: false, activo: true, descripcion: "Arrachera marinada a la parrilla.", precio: 299, variantes: [{ nombre: "Término 1/2", precio: 299 }, { nombre: "Término 3/4", precio: 299 }, { nombre: "Bien Cocido", precio: 299 }], ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "arrachera_corte" },
     { id: "cor-7", orden: 46, categoria: "Cortes", nombre: "Pechuga a la Plancha", destacado: false, agotado: false, activo: true, descripcion: "Pechuga de pollo sazonada a la plancha.", precio: 149, ingredientes: ["Cebolla caramelizada", "Chile jalapeño asado", "Guacamole"], imgKey: "pechuga_plancha" },
 
     // 9. Bebidas
-    { id: "esp-1", orden: 47, categoria: "Bebidas", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], ingredientes: ["Hielo"], imgKey: "extintor_soda" },
-    { id: "esp-2", orden: 48, categoria: "Bebidas", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: [{ nombre: "473 ml - Blueberry", precio: 59 }, { nombre: "473 ml - Fresa", precio: 59 }, { nombre: "473 ml - Mango", precio: 59 }, { nombre: "473 ml - Taro", precio: 59 }, { nombre: "946 ml - Blueberry", precio: 79 }, { nombre: "946 ml - Fresa", precio: 79 }, { nombre: "946 ml - Mango", precio: 79 }, { nombre: "946 ml - Taro", precio: 79 }], ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
-    { id: "esp-3", orden: 49, categoria: "Bebidas", nombre: "Perlas Explosivas (Extra)", destacado: false, agotado: false, activo: true, descripcion: "Porción extra de perlas explosivas para tu bebida.", precio: 15, variantes: [{ nombre: "Blueberry", precio: 15 }, { nombre: "Chamoy", precio: 15 }, { nombre: "Piña Colada", precio: 15 }, { nombre: "Fresa", precio: 15 }], ingredientes: [], imgKey: "perlas_explosivas" },
-    { id: "esp-4", orden: 50, categoria: "Bebidas", nombre: "ICEE", destacado: false, agotado: false, activo: true, descripcion: "Bebida frozen clásica.", precio: 89, variantes: [{ nombre: "Cereza", precio: 89 }, { nombre: "Mora Azul", precio: 89 }], ingredientes: [], imgKey: "icee" },
-    { id: "esp-6", orden: 51, categoria: "Bebidas", nombre: "Frappés", destacado: false, agotado: false, activo: true, descripcion: "Frappé cremoso preparado al momento.", precio: 85, variantes: [{ nombre: "Taro", precio: 85 }, { nombre: "Oreo", precio: 85 }, { nombre: "Mazapán", precio: 85 }, { nombre: "Cappuccino", precio: 85 }, { nombre: "Moka", precio: 85 }, { nombre: "Caramelo", precio: 85 }, { nombre: "Bubulubu", precio: 85 }, { nombre: "Chocolate Blanco", precio: 85 }, { nombre: "Mango", precio: 85 }, { nombre: "Fresa", precio: 85 }], ingredientes: ["Crema batida", "Topping"], imgKey: "frappes" },
+    { id: "esp-1", orden: 47, categoria: "Bebidas", nombre: "Extintor de Soda Italiana (2 Litros)", destacado: true, agotado: false, activo: true, descripcion: "Extintor de 2 litros de soda italiana para compartir.", precio: 149, variantes: [{ nombre: "Blueberry", precio: 149 }, { nombre: "Manzana Verde", precio: 149 }, { nombre: "Fresa", precio: 149 }, { nombre: "Pitahaya", precio: 149 }, { nombre: "Chicle Azul", precio: 149 }, { nombre: "Mango", precio: 149 }, { nombre: "Piña Colada", precio: 149 }, { nombre: "Kiwi", precio: 149 }, { nombre: "Cereza", precio: 149 }, { nombre: "Taro", precio: 149 }], extrasOpcionales: { titulo: "Perlas Explosivas (Opcional +$15)", precio: 15, opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"] }, ingredientes: ["Hielo"], imgKey: "extintor_soda" },
+    { id: "esp-2", orden: 48, categoria: "Bebidas", nombre: "Sodas Italianas", destacado: false, agotado: false, activo: true, descripcion: "Soda italiana burbujeante en dos tamaños.", precio: 59, variantes: [{ nombre: "473 ml - Blueberry", precio: 59 }, { nombre: "946 ml - Blueberry", precio: 79 }, { nombre: "473 ml - Fresa", precio: 59 }, { nombre: "946 ml - Fresa", precio: 79 }, { nombre: "473 ml - Mango", precio: 59 }, { nombre: "946 ml - Mango", precio: 79 }, { nombre: "473 ml - Taro", precio: 59 }, { nombre: "946 ml - Taro", precio: 79 }], extrasOpcionales: { titulo: "Perlas Explosivas (Opcional +$15)", precio: 15, opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"] }, ingredientes: ["Hielo"], imgKey: "sodas_italianas" },
+    { id: "esp-6", orden: 51, categoria: "Bebidas", nombre: "Frappés", destacado: false, agotado: false, activo: true, descripcion: "Frappé cremoso preparado al momento.", precio: 85, variantes: [{ nombre: "Taro", precio: 85 }, { nombre: "Oreo", precio: 85 }, { nombre: "Mazapán", precio: 85 }, { nombre: "Cappuccino", precio: 85 }, { nombre: "Moka", precio: 85 }, { nombre: "Caramelo", precio: 85 }, { nombre: "Bubulubu", precio: 85 }, { nombre: "Chocolate Blanco", precio: 85 }, { nombre: "Mango", precio: 85 }, { nombre: "Fresa", precio: 85 }, { nombre: "ICEE Cereza", precio: 89 }, { nombre: "ICEE Mora Azul", precio: 89 }, { nombre: "Fresas con Crema", precio: 89 }], ingredientes: ["Crema batida", "Topping"], imgKey: "frappes" },
     { id: "beb-1", orden: 52, categoria: "Bebidas", nombre: "Limonada de Sabor", destacado: true, agotado: false, activo: true, descripcion: "Limonada fresca preparada con fruta y escarchado.", precio: 75, variantes: [{ nombre: "Fresa", precio: 75 }, { nombre: "Mango", precio: 75 }], ingredientes: ["Escarchado de chamoy", "Fruta picada", "Hielo"], imgKey: "limonada_sabor" },
     { id: "beb-2", orden: 53, categoria: "Bebidas", nombre: "Sangría Preparada", destacado: false, agotado: false, activo: true, descripcion: "Preparada con salsas negras y limón.", precio: 69, ingredientes: ["Escarchado chamoy y tajín", "Salsa inglesa", "Jugo Maggi", "Salsa Valentina", "Limón", "Hielo"], imgKey: "sangria_preparada" },
     { id: "beb-3", orden: 54, categoria: "Bebidas", nombre: "Sangría", destacado: false, agotado: false, activo: true, descripcion: "Sangría clásica fría.", precio: 39, ingredientes: ["Hielo"], imgKey: "sangria" },
@@ -2026,14 +2024,31 @@ const INITIAL_PRODUCTS = [
     { id: "pos-1", orden: 76, categoria: "Postres", nombre: "Cheesecake de Zarzamora", destacado: false, agotado: false, activo: true, personalizable: false, descripcion: "Rebanada cremosa con mermelada artesanal de zarzamora.", precio: 59, ingredientes: ["Cobertura de zarzamora", "Crema batida"], imgKey: "cheesecake" },
     { id: "pos-2", orden: 77, categoria: "Postres", nombre: "Pastel Imposible", destacado: false, agotado: false, activo: true, descripcion: "Clásico chocoflan casero bañado en cajeta/caramelo.", precio: 49, ingredientes: ["Caramelo líquido"], imgKey: "pastel_imposible" },
     { id: "pos-3", orden: 78, categoria: "Postres", nombre: "Pastel de Chocolate", destacado: false, agotado: false, activo: true, descripcion: "Rebanada de pastel húmedo de chocolate.", precio: 69, ingredientes: ["Betún de chocolate"], imgKey: "pastel_chocolate" },
-    { id: "pos-4", orden: 79, categoria: "Postres", nombre: "Copa de Helado", destacado: false, agotado: false, activo: true, descripcion: "Elige el sabor de tu copa de helado.", precio: 59, variantes: [{ nombre: "Vainilla", precio: 59 }, { nombre: "Chocolate", precio: 59 }, { nombre: "Fresa", precio: 59 }, { nombre: "Napolitano", precio: 59 }], ingredientes: ["Jarabe de chocolate", "Crema batida"], imgKey: "copa_helado" },
-    { id: "esp-5", orden: 80, categoria: "Postres", nombre: "Fresas con Crema", destacado: true, agotado: false, activo: true, descripcion: "Fresas frescas bañadas en nuestra crema especial.", precio: 89, ingredientes: ["Crema batida", "Topping dulce"], imgKey: "fresas_crema" }
+    { id: "pos-4", orden: 79, categoria: "Postres", nombre: "Copa de Helado", destacado: false, agotado: false, activo: true, descripcion: "Elige el sabor de tu copa de helado.", precio: 59, variantes: [{ nombre: "Vainilla", precio: 59 }, { nombre: "Chocolate", precio: 59 }, { nombre: "Fresa", precio: 59 }, { nombre: "Napolitano", precio: 59 }], ingredientes: ["Jarabe de chocolate", "Crema batida"], imgKey: "copa_helado" }
 ];
 
-function migrateProductCategories(prodList) {
+function applyRequestedMenuRules(prodList) {
     if (!Array.isArray(prodList)) return { list: structuredClone(INITIAL_PRODUCTS), changed: false };
     let changed = false;
-    const migrated = prodList.map(p => {
+
+    const filtered = prodList.filter(p => {
+        if (p && (p.id === "esp-3" || p.id === "esp-4" || p.id === "esp-5")) {
+            changed = true;
+            return false;
+        }
+        return true;
+    });
+
+    const donenessTerms = ["Término 1/2", "Término 3/4", "Bien Cocido"];
+    const burgerIdsWithDoneness = ["ham-2", "ham-3"];
+    const steakIdsWithDoneness = ["cor-2", "cor-3", "cor-4", "cor-5", "cor-6"];
+    const perlasExtraConfig = {
+        titulo: "Perlas Explosivas (Opcional +$15)",
+        precio: 15,
+        opciones: ["Blueberry", "Chamoy", "Piña Colada", "Fresa"]
+    };
+
+    const migrated = filtered.map(p => {
         if (!p || typeof p !== "object") return p;
         const copy = { ...p };
         const id = String(copy.id || "");
@@ -2054,8 +2069,83 @@ function migrateProductCategories(prodList) {
             changed = true;
             copy.personalizable = false;
         }
+
+        if (id === "esp-1" || id === "esp-2") {
+            if (JSON.stringify(copy.extrasOpcionales || null) !== JSON.stringify(perlasExtraConfig)) {
+                copy.extrasOpcionales = perlasExtraConfig;
+                changed = true;
+            }
+        }
+
+        if (id === "esp-6") {
+            const vars = Array.isArray(copy.variantes) ? [...copy.variantes] : [];
+            const extraFlavors = [
+                { nombre: "ICEE Cereza", precio: 89 },
+                { nombre: "ICEE Mora Azul", precio: 89 },
+                { nombre: "Fresas con Crema", precio: 89 }
+            ];
+            extraFlavors.forEach(itemFlavor => {
+                const idx = vars.findIndex(v => String(v.nombre).toLowerCase() === itemFlavor.nombre.toLowerCase());
+                if (idx === -1) {
+                    vars.push(itemFlavor);
+                    changed = true;
+                } else if (Number(vars[idx].precio) !== 89) {
+                    vars[idx] = { ...vars[idx], precio: 89 };
+                    changed = true;
+                }
+            });
+            copy.variantes = vars;
+        }
+
+        if (burgerIdsWithDoneness.includes(id) || steakIdsWithDoneness.includes(id)) {
+            const basePrice = Number(copy.precio || (id === "ham-2" ? 189 : id === "ham-3" ? 159 : 299));
+            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
+            const hasAllTerms = donenessTerms.every(t => currentVars.some(v => v.nombre === t));
+            if (!hasAllTerms) {
+                copy.variantes = donenessTerms.map(t => ({ nombre: t, precio: basePrice }));
+                changed = true;
+            }
+        }
+
+        if (id === "cor-1") {
+            const basePrice = Number(copy.precio || 299);
+            const expectedCostillasVars = [
+                { nombre: "Salsa BBQ - Término 1/2", precio: basePrice },
+                { nombre: "Salsa BBQ - Término 3/4", precio: basePrice },
+                { nombre: "Salsa BBQ - Bien Cocido", precio: basePrice },
+                { nombre: "Salsa BBQ Picante - Término 1/2", precio: basePrice },
+                { nombre: "Salsa BBQ Picante - Término 3/4", precio: basePrice },
+                { nombre: "Salsa BBQ Picante - Bien Cocido", precio: basePrice }
+            ];
+            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
+            const hasAllCostillas = expectedCostillasVars.every(ev => currentVars.some(cv => cv.nombre === ev.nombre));
+            if (!hasAllCostillas) {
+                copy.variantes = expectedCostillasVars;
+                changed = true;
+            }
+        }
+
+        if (id === "esp-2") {
+            const expectedSodaVars = [
+                { nombre: "473 ml - Blueberry", precio: 59 },
+                { nombre: "946 ml - Blueberry", precio: 79 },
+                { nombre: "473 ml - Fresa", precio: 59 },
+                { nombre: "946 ml - Fresa", precio: 79 },
+                { nombre: "473 ml - Mango", precio: 59 },
+                { nombre: "946 ml - Mango", precio: 79 },
+                { nombre: "473 ml - Taro", precio: 59 },
+                { nombre: "946 ml - Taro", precio: 79 }
+            ];
+            const currentVars = Array.isArray(copy.variantes) ? copy.variantes : [];
+            if (JSON.stringify(currentVars) !== JSON.stringify(expectedSodaVars)) {
+                copy.variantes = expectedSodaVars;
+                changed = true;
+            }
+        }
+
         return copy;
     });
+
     return { list: migrated, changed };
 }
 
@@ -2088,10 +2178,16 @@ if (!siteConfig.direccion || siteConfig.direccion === "Campeche, México") {
 if (!siteConfig.googleMapsUrl) {
     siteConfig.googleMapsUrl = DEFAULT_SITE_CONFIG.googleMapsUrl;
 }
+if (!siteConfig.horarios || siteConfig.horarios === "Lun - Dom: 2:00 PM - 11:00 PM") {
+    siteConfig.horarios = DEFAULT_SITE_CONFIG.horarios;
+}
+if (!siteConfig.diasServicio || siteConfig.diasServicio === "Lunes a Domingo") {
+    siteConfig.diasServicio = DEFAULT_SITE_CONFIG.diasServicio;
+}
 safeWriteStorage("rr_siteConfig", siteConfig);
 
 const storedProds = safeReadStorage("rr_products", structuredClone(INITIAL_PRODUCTS));
-const initialMigration = migrateProductCategories(storedProds);
+const initialMigration = applyRequestedMenuRules(storedProds);
 let products = initialMigration.list;
 if (initialMigration.changed) {
     safeWriteStorage("rr_products", products);
@@ -2107,6 +2203,7 @@ let currentCustomItem = null;
 let selectedVariantIdx = 0;
 let removedIngredients = new Set();
 let pickedFlavors = new Set();
+let pickedExtraOption = "";
 let modalQuantity = 1;
 let selectedTipPercent = 0;
 let isAdminAuthenticated = sessionStorage.getItem("rr_admin_session") === "active";
@@ -2139,7 +2236,8 @@ function isProductCustomizable(item) {
     const hasVars = Array.isArray(item.variantes) && item.variantes.length > 0;
     const hasIngs = Array.isArray(item.ingredientes) && item.ingredientes.length > 0;
     const hasFlavors = Boolean(item.elegirSabores && Array.isArray(item.elegirSabores.opciones) && item.elegirSabores.opciones.length > 0);
-    return hasVars || hasIngs || hasFlavors;
+    const hasExtras = Boolean(item.extrasOpcionales && Array.isArray(item.extrasOpcionales.opciones) && item.extrasOpcionales.opciones.length > 0);
+    return hasVars || hasIngs || hasFlavors || hasExtras;
 }
 
 function showToast(msg) {
@@ -2226,7 +2324,7 @@ async function initFirebaseSync() {
         onSnapshot(collection(db, "productos"), (snap) => {
             if (!snap.empty) {
                 const rawList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                const { list: migratedList, changed } = migrateProductCategories(rawList);
+                const { list: migratedList, changed } = applyRequestedMenuRules(rawList);
                 products = migratedList.sort((a, b) => (Number(a.orden) || 999) - (Number(b.orden) || 999));
                 safeWriteStorage("rr_products", products);
                 renderCategories();
@@ -2234,13 +2332,26 @@ async function initFirebaseSync() {
                 if (isAdminAuthenticated) renderAdminProducts();
 
                 if (changed && db) {
+                    ["esp-3", "esp-4", "esp-5"].forEach(removedId => {
+                        if (rawList.some(r => r.id === removedId)) {
+                            deleteDoc(doc(db, "productos", removedId)).catch(() => {});
+                        }
+                    });
                     products.forEach((p) => {
                         const orig = rawList.find(r => r.id === p.id);
-                        if (orig && (orig.categoria !== p.categoria || orig.personalizable !== p.personalizable)) {
-                            updateDoc(doc(db, "productos", p.id), {
+                        if (orig && (
+                            orig.categoria !== p.categoria ||
+                            orig.personalizable !== p.personalizable ||
+                            JSON.stringify(orig.variantes || []) !== JSON.stringify(p.variantes || []) ||
+                            JSON.stringify(orig.extrasOpcionales || null) !== JSON.stringify(p.extrasOpcionales || null)
+                        )) {
+                            const updatePayload = {
                                 categoria: p.categoria,
-                                personalizable: p.personalizable !== false
-                            }).catch(() => {});
+                                personalizable: p.personalizable !== false,
+                                variantes: p.variantes || []
+                            };
+                            if (p.extrasOpcionales) updatePayload.extrasOpcionales = p.extrasOpcionales;
+                            updateDoc(doc(db, "productos", p.id), updatePayload).catch(() => {});
                         }
                     });
                 }
@@ -2565,6 +2676,7 @@ window.openCustomize = function (id) {
     selectedVariantIdx = 0;
     removedIngredients = new Set();
     pickedFlavors = new Set();
+    pickedExtraOption = "";
     modalQuantity = 1;
 
     document.getElementById("custTitle").textContent = "✨ " + (currentCustomItem.nombre || "");
@@ -2617,6 +2729,25 @@ function renderCustomModalBody() {
         `;
     }
 
+    if (currentCustomItem.extrasOpcionales && Array.isArray(currentCustomItem.extrasOpcionales.opciones)) {
+        const extCfg = currentCustomItem.extrasOpcionales;
+        html += `
+            <div class="custom-section">
+                <label class="custom-label">🫧 ${escapeHtml(extCfg.titulo || "Extras opcionales")} <span class="custom-hint">(toca para agregar o quitar)</span></label>
+                <div class="ingredients-interactive">
+                    ${extCfg.opciones.map(op => {
+                        const isPicked = pickedExtraOption === op;
+                        return `
+                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" onclick="toggleExtraOption('${escapeJsArg(op)}')">
+                                ${isPicked ? '💖 ' : '+ '}${escapeHtml(op)}
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        `;
+    }
+
     if (Array.isArray(currentCustomItem.ingredientes) && currentCustomItem.ingredientes.length > 0) {
         html += `
             <div class="custom-section">
@@ -2645,14 +2776,10 @@ window.toggleIngredient = (ing) => {
     removedIngredients.has(ing) ? removedIngredients.delete(ing) : removedIngredients.add(ing);
     renderCustomModalBody();
 };
-window.toggleFlavor = (flavor) => {
-    const max = Math.max(1, Number(currentCustomItem?.elegirSabores?.max) || 1);
-    if (pickedFlavors.has(flavor)) pickedFlavors.delete(flavor);
-    else {
-        if (pickedFlavors.size >= max) pickedFlavors.delete(pickedFlavors.values().next().value);
-        pickedFlavors.add(flavor);
-    }
+window.toggleExtraOption = (op) => {
+    pickedExtraOption = (pickedExtraOption === op) ? "" : op;
     renderCustomModalBody();
+    updateModalSubtotal();
 };
 window.changeModalQty = (delta) => {
     modalQuantity = Math.max(1, modalQuantity + delta);
@@ -2663,9 +2790,13 @@ window.changeModalQty = (delta) => {
 function getCurrentUnitPrice() {
     if (!currentCustomItem) return 0;
     const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
-    return hasVars
+    const base = hasVars
         ? Number((currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]).precio || 0)
         : Number(currentCustomItem.precio || 0);
+    const extraPrice = (pickedExtraOption && currentCustomItem.extrasOpcionales)
+        ? Number(currentCustomItem.extrasOpcionales.precio || 0)
+        : 0;
+    return base + extraPrice;
 }
 
 function updateModalSubtotal() {
@@ -2677,13 +2808,17 @@ window.confirmAddToCart = function () {
     if (!currentCustomItem) return;
     const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
     const variantObj = hasVars ? (currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]) : null;
-    const unitPrice = variantObj ? Number(variantObj.precio || 0) : Number(currentCustomItem.precio || 0);
+    const unitPrice = getCurrentUnitPrice();
     const variantName = variantObj ? variantObj.nombre : "";
+    const saboresList = Array.from(pickedFlavors);
+    if (pickedExtraOption) {
+        saboresList.push(`Perlas explosivas: ${pickedExtraOption}`);
+    }
     pushToCart({
         id: currentCustomItem.id,
         nombre: currentCustomItem.nombre,
         variante: variantName,
-        sabores: Array.from(pickedFlavors),
+        sabores: saboresList,
         sinIngredientes: Array.from(removedIngredients),
         nota: document.getElementById("custItemNote").value.trim(),
         precio: unitPrice,
