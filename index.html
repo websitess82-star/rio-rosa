@@ -2712,14 +2712,16 @@ function renderCustomModalBody() {
     if (currentCustomItem.elegirSabores && Array.isArray(currentCustomItem.elegirSabores.opciones)) {
         const cfg = currentCustomItem.elegirSabores;
         const max = Number(cfg.max) || 1;
+        const limitReached = pickedFlavors.size >= max;
         html += `
             <div class="custom-section">
                 <label class="custom-label">🎨 ${escapeHtml(cfg.titulo || "Elige tus opciones")} <span class="custom-hint">(${pickedFlavors.size}/${max})</span></label>
                 <div class="ingredients-interactive">
                     ${cfg.opciones.map(op => {
                         const isPicked = pickedFlavors.has(op);
+                        const isBlocked = !isPicked && limitReached;
                         return `
-                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" onclick="toggleFlavor('${escapeJsArg(op)}')">
+                            <button type="button" class="flavor-toggle ${isPicked ? 'picked' : ''}" ${isBlocked ? 'disabled style="opacity:0.45; cursor:not-allowed;"' : ''} onclick="toggleFlavor('${escapeJsArg(op)}')">
                                 ${isPicked ? '💖 ' : '+ '}${escapeHtml(op)}
                             </button>
                         `;
@@ -2772,6 +2774,21 @@ function renderCustomModalBody() {
 }
 
 window.selectVariant = (idx) => { selectedVariantIdx = idx; renderCustomModalBody(); updateModalSubtotal(); };
+window.toggleFlavor = (op) => {
+    const cfg = currentCustomItem && currentCustomItem.elegirSabores;
+    if (!cfg) return;
+    const max = Number(cfg.max) || 1;
+    if (pickedFlavors.has(op)) {
+        pickedFlavors.delete(op);
+    } else {
+        if (pickedFlavors.size >= max) {
+            showToast(`⚠️ Máximo ${max} opciones permitidas`);
+            return;
+        }
+        pickedFlavors.add(op);
+    }
+    renderCustomModalBody();
+};
 window.toggleIngredient = (ing) => {
     removedIngredients.has(ing) ? removedIngredients.delete(ing) : removedIngredients.add(ing);
     renderCustomModalBody();
@@ -2806,6 +2823,9 @@ function updateModalSubtotal() {
 
 window.confirmAddToCart = function () {
     if (!currentCustomItem) return;
+    const modalSheet = document.querySelector("#customModal .modal-sheet");
+    const savedScrollTop = modalSheet ? modalSheet.scrollTop : 0;
+
     const hasVars = Array.isArray(currentCustomItem.variantes) && currentCustomItem.variantes.length > 0;
     const variantObj = hasVars ? (currentCustomItem.variantes[selectedVariantIdx] || currentCustomItem.variantes[0]) : null;
     const unitPrice = getCurrentUnitPrice();
@@ -2824,7 +2844,7 @@ window.confirmAddToCart = function () {
         precio: unitPrice,
         qty: modalQuantity
     });
-    closeModal("customModal");
+    if (modalSheet) modalSheet.scrollTop = savedScrollTop;
     showToast(`✅ "${currentCustomItem.nombre}" agregado al pedido`);
 };
 
